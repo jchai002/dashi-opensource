@@ -1,0 +1,53 @@
+<% supports_api = %w[facebook instagram].include?(adaptation.target_platform) %>
+
+<%# API publish button (FB/IG only, requires OAuth token) %>
+<% if supports_api && platform_conn %>
+  <% if has_api_access %>
+    <%= button_to t("cross_posts.adaptation_card.post_to", platform: t("platforms.#{adaptation.target_platform}")),
+        publish_cross_post_path(item, adaptation_id: adaptation.id),
+        method: :post, class: "btn btn-sm btn-primary w-full sm:w-auto" %>
+  <% else %>
+    <div class="tooltip" data-tip="<%= t("common.no_oauth_hint", platform: t("platforms.#{adaptation.target_platform}")) %>">
+      <button type="button" class="btn btn-sm btn-primary w-full sm:w-auto" disabled>
+        <%= t("cross_posts.adaptation_card.post_to", platform: t("platforms.#{adaptation.target_platform}")) %>
+      </button>
+    </div>
+  <% end %>
+<% end %>
+
+<%# Extension publish button (all platforms except FB without a page) %>
+<% if adaptation.target_platform == "facebook" && local_assigns.fetch(:all_conns, []).empty? %>
+  <div class="tooltip" data-tip="<%= t("common.no_page_added", platform: t("platforms.facebook")) %>">
+    <button type="button" class="btn btn-sm btn-secondary w-full sm:w-auto" disabled>
+      <%= t("common.post_via_browser") %>
+    </button>
+  </div>
+<% else %>
+  <div class="w-full sm:w-auto sm:inline" data-controller="cross-post"
+       data-cross-post-platform-value="<%= adaptation.target_platform %>"
+       data-cross-post-text-value="<%= adaptation.final_text %>"
+       data-cross-post-hashtags-value="<%= Array(adaptation.hashtags).to_json %>"
+       data-cross-post-media-urls-value="<%= cross_post_media_urls(item).to_json %>"
+       data-cross-post-record-type-value="cross_post"
+       data-cross-post-cross-post-id-value="<%= item.id %>"
+       data-cross-post-adaptation-id-value="<%= adaptation.id %>"
+       data-cross-post-item-id-value="<%= item.id %>"
+       data-cross-post-platform-url-value="<%= platform_url || "" %>"
+       data-cross-post-reel-title-value="<%= adaptation.title || "" %>"
+       data-cross-post-msg-no-extension-value="<%= t("common.extension_not_configured") %>"
+       data-cross-post-msg-no-chrome-value="<%= t("common.chrome_not_available") %>"
+       data-cross-post-msg-sending-value="<%= t("common.sending") %>"
+       data-cross-post-msg-sent-value="<%= t("common.sent_to_extension") %>"
+       data-cross-post-msg-not-responding-value="<%= t("common.extension_not_responding") %>">
+    <button type="button" class="btn btn-sm btn-secondary w-full sm:w-auto"
+            data-action="cross-post#post">
+      <%= t("common.post_via_browser") %>
+    </button>
+  </div>
+<% end %>
+
+<%= button_to t("common.mark_as_posted"),
+    mark_posted_cross_post_path(item, adaptation_id: adaptation.id),
+    method: :post,
+    class: "btn btn-sm btn-outline w-full sm:w-auto",
+    data: { turbo_confirm: t("common.mark_as_posted_confirm") } %>

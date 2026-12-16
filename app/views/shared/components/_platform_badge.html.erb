@@ -1,0 +1,3 @@
+<%# Brand-colored platform badge. Consistent across all views.
+    Usage: render "shared/components/platform_badge", platform: "facebook" %>
+<div class="badge badge-sm border-0 <%= platform_badge_class(platform) %>"><%= t("platforms.#{platform}") %></div>

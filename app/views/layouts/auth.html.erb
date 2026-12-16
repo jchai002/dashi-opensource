@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html data-theme="corporate" dir="<%= html_dir %>" lang="<%= I18n.locale %>">
+  <head>
+    <title><%= content_for(:title) || t("common.app_name") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <script>
+      // Capture browser timezone before any form submits (OAuth or email signup).
+      // Stored in a cookie so the server can read it during business creation.
+      document.cookie = "browser_timezone=" + encodeURIComponent(
+        Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+      ) + ";path=/;max-age=3600;SameSite=Lax";
+    </script>
+  </head>
+
+  <body class="bg-[#FA8072]"
+        <% if params[:logged_out] %>
+          data-controller="session-guard"
+          data-session-guard-broadcast-logout-value="true"
+        <% end %>>
+    <div id="async_flash" class="toast toast-bottom toast-end z-50">
+      <%= render "shared/flash" %>
+    </div>
+    <%= yield %>
+  </body>
+</html>

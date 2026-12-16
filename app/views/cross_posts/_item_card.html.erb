@@ -1,0 +1,42 @@
+<%# Grid card for a single CrossPost. Thumbnail on top, content below. %>
+<%= turbo_frame_tag dom_id(item) do %>
+  <%= link_to cross_post_path(item), data: { turbo_frame: "_top" },
+      class: "card bg-base-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden" do %>
+    <% if item.pending? || item.parsing? %>
+      <div class="p-4">
+        <%= render "shared/loading_spinner", text: t("cross_posts.item_card.processing", platform: t("platforms.#{item.source_platform}")) %>
+      </div>
+    <% else %>
+      <% first_image = item.media.detect { |m| m.image? } %>
+      <% if first_image %>
+        <figure class="aspect-square">
+          <%= image_tag url_for(first_image),
+                        class: "w-full h-full object-cover",
+                        loading: "lazy",
+                        alt: item.parsed_content["title"] || t("cross_posts.item_card.untitled") %>
+        </figure>
+      <% end %>
+      <div class="p-3 space-y-1.5">
+        <div class="text-sm font-semibold line-clamp-2">
+          <%= item.parsed_content["title"].presence || truncate(item.parsed_content["body"].to_s, length: 60).presence || t("cross_posts.item_card.untitled") %>
+        </div>
+        <div class="flex flex-wrap items-center gap-1">
+          <%= render "shared/components/platform_badge", platform: item.source_platform %>
+          <% if item.failed? %>
+            <div class="badge badge-sm badge-error"><%= t("cross_posts.item_card.failed") %></div>
+          <% elsif item.post_type %>
+            <%= render "shared/components/content_type_badge", content_type: item.post_type %>
+          <% end %>
+        </div>
+        <% if item.content_adaptations.any? %>
+          <div class="flex flex-wrap gap-1">
+            <% item.content_adaptations.sort_by { |a| %w[facebook instagram tiktok xiaohongshu].index(a.target_platform) || 99 }.each do |a| %>
+              <div class="badge badge-sm badge-outline <%= status_badge_class(a.status) %>"><%= t("platforms.#{a.target_platform}") %></div>
+            <% end %>
+          </div>
+        <% end %>
+        <div class="text-xs opacity-50"><%= l(item.created_at, format: :long) %></div>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

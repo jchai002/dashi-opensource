@@ -1,0 +1,848 @@
+---
+ru:
+  shared:
+    notification_banner: "Уведомления не настроены — вы не будете получать оповещения, когда клиенты пишут вам."
+    notification_banner_link: "Настроить сейчас"
+
+  common:
+    app_name: Dashi
+    you: Вы
+    websites_crawled:
+      one: 1 сайт просканирован
+      other: "%{count} сайтов просканировано"
+    documents_uploaded:
+      one: 1 документ загружен
+      other: "%{count} документов загружено"
+    back: Назад
+    cancel: Отмена
+    save: Сохранить
+    edit: Редактировать
+    delete: Удалить
+    details: Подробности
+    connect: Подключить
+    disconnect: Отключить
+    regenerate: Сгенерировать заново
+    retry: Повторить
+    not_connected: Не подключено
+    selected: выбрано
+    ai_draft: Черновик ИИ
+    posting_to: 'Публикация на:'
+    no_page_added: Страница %{platform} не добавлена.
+    no_oauth_hint: Подключите %{platform} через OAuth для прямой публикации. Используйте
+      «Опубликовать через браузер» вместо этого.
+    publishing_to: Публикация в %{platform}...
+    view_post: Посмотреть публикацию
+    posted_at: 'Опубликовано:'
+    post_via_browser: Опубликовать через браузер
+    mark_as_posted: Отметить как опубликованное
+    mark_as_posted_confirm: Отмечайте как опубликованное только после успешной публикации на платформе.
+    confirm: Подтвердить
+    error: Что-то пошло не так. Пожалуйста, попробуйте снова.
+    facebook_page: Страница Facebook
+    facebook_messenger: Facebook Messenger
+    sending: Отправка...
+    sent_to_extension: Отправлено в расширение!
+    crawling_website: Сканирование сайта...
+    processing_files: "Обработка файлов..."
+    send_failed_retry: Не удалось отправить. Нажмите для повтора.
+    files_skipped: "%{count} файл(ов) пропущено — неподдерживаемый тип. Допустимые:
+      PDF, Word, Excel, CSV, TXT, Markdown."
+    more_files: "+%{count} ещё файл(ов)"
+    extension_not_configured: ID расширения не настроен.
+    chrome_not_available: Расширение Chrome недоступно.
+    extension_not_responding: Расширение не отвечает.
+    knowledge_base: База знаний бизнеса
+    unlimited: Без ограничений
+    upload: Загрузить
+    tos_agreement_html: "Используя Dashi, вы соглашаетесь с нашими %{tos_link}."
+  activerecord:
+    attributes:
+      business:
+        name: Название компании
+        owner_name: Имя владельца
+        timezone: Часовой пояс
+        preferred_language: Язык уведомлений
+        notification_channel: Канал уведомлений
+        notification_address: Номер для уведомлений
+        knowledge_base: База знаний бизнеса
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: должен быть изображением JPEG, PNG, WebP или GIF
+              file_size: слишком большой (макс. %{max})
+  statuses:
+    pending: Ожидает
+    pending_draft: Ожидает черновик
+    pending_approval: Ожидает одобрения
+    approved: Одобрено
+    rejected: Отклонено
+    expired: Истекло
+    sent: Отправлено
+    revising: На доработке
+    parsing: Анализируется
+    parsed: Проанализировано
+    failed: Ошибка
+    adapting: Адаптируется
+    ready: Готово
+    posted: Опубликовано
+    publishing: Публикация
+    active: Активно
+    archived: В архиве
+    analyzing: Анализ
+    planning: Планирование
+    rendering: Рендеринг
+    unprocessed: В очереди
+    draft_failed: "Ошибка черновика"
+    send_failed: "Ошибка отправки"
+    no_response: "Ответ не требуется"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: Английский
+    zh_CN: Китайский (упрощённый)
+    zh_TW: Китайский (традиционный)
+    vi: Вьетнамский
+    ko: Корейский
+    es: Испанский
+    ja: Японский
+    ar: Арабский
+    hi: Хинди
+    gu: Гуджарати
+    pa: Панджаби
+    pt: Португальский
+    fr: Французский
+    ru: Русский
+    fa: Фарси
+    ur: Урду
+    th: Тайский
+    tl: Филиппинский
+    sr: Сербский
+  conversation_types:
+    dm: ЛС
+    comment: Комментарий
+    review: Отзыв
+  post_types:
+    text: Текст
+    image: Изображение
+    video: Видео
+  dropzone:
+    drop_photos_here: Перетащите фото сюда
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: Не удалось отправить ваш ответ %{customer_name} на %{platform} после
+      нескольких попыток.
+    send_failed_instructions: Ответьте 1 для повторной попытки или 2 для отмены.
+    new_message: |-
+      Получено новое сообщение клиента для вашего аккаунта %{platform}.
+
+      От %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      Новый комментарий к вашей публикации на %{platform}.
+
+      От %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      Предложенный ответ:
+      "%{draft_reply}"
+    pending_messages:
+      one: "%{count} сообщение"
+      other: "%{count} сообщений"
+    pending_reviews:
+      one: "%{count} отзыв"
+      other: "%{count} отзывов"
+    pending_comments:
+      one: "%{count} комментарий"
+      other: "%{count} комментариев"
+    pending_waiting: "+%{items} в очереди"
+    instructions: Ответьте 1, чтобы отправить, 2, чтобы пропустить, или напишите замечания
+      для доработки.
+    auto_replied: "Dashi автоматически ответил на сообщение в вашем аккаунте %{platform}.\n\n%{customer_name} написал(а):\n\"%{customer_message}\"\n\nDashi ответил:\n\"%{reply}\""
+
+  bookings:
+    upcoming: Предстоящие бронирования
+    no_bookings: Нет предстоящих бронирований
+    time: Время
+    resource: Ресурс
+    customer: Клиент
+    contact: Контакт
+    notes: Заметки
+    unassigned: Не назначено
+    view_all: "Показать все"
+    page_subtitle: "Все предстоящие бронирования, управляемые Dashi"
+
+  sms:
+    rejected: Пропущено. Проверьте свои соцсети, если хотите ответить вручную.
+    kb_suggestion: |-
+      Dashi заметил, что вы исправили факт в последнем ответе:
+      "%{suggestion}"
+
+      Обновить вашу базу знаний бизнеса?
+      1 = Да
+      2 = Нет
+    kb_updated: 'Готово! Ваша база знаний обновлена: "%{fact}"'
+    kb_temp_suggestion: "Dashi заметил временную ситуацию в вашем последнем ответе:\n\"%{suggestion}\"\n\nДобавить это во временные заметки?\n1 = Да\n2 = Нет"
+    kb_temp_updated: "Готово! Временная заметка добавлена: \"%{fact}\""
+    booking_confirmed: "Бронирование подтверждено: %{customer} с %{resource}, %{date} в %{time}."
+    booking_conflict: "Не удалось подтвердить бронирование %{customer} на %{time} — конфликт времени. Проверьте панель управления."
+    resource_voided: "'%{name}' удалён из вашей базы знаний, но имеет %{count} предстоящих бронирований. Переназначьте или отмените на панели управления."
+  telegram:
+    btn_approve: Одобрить и отправить
+    btn_reject: Пропустить
+    btn_kb_yes: Да
+    btn_kb_no: Нет
+    kb_suggestion: |-
+      Dashi заметил, что вы исправили факт в последнем ответе:
+      "%{suggestion}"
+
+      Обновить вашу базу знаний бизнеса?
+    kb_accepted: Готово! Ваша база знаний обновлена.
+    kb_temp_suggestion: "Dashi заметил временную ситуацию в вашем последнем ответе:\n\"%{suggestion}\"\n\nДобавить это во временные заметки?"
+    kb_temp_accepted: Готово! Временная заметка добавлена.
+    kb_rejected: Понятно, изменения не внесены.
+    linked_success: Привязано к %{business_name}! Вы будете получать уведомления о
+      черновиках ответов здесь.
+    approved: Отправлено!
+    rejected: Пропущено.
+    btn_retry: Повторить
+    btn_dismiss: Отмена
+    retrying: Повторная попытка...
+    dismissed: Отменено.
+    revision_received: Получено, дорабатываю черновик...
+    instructions: Нажмите кнопку ниже или напишите замечания для доработки.
+    notification_expired: "Срок действия этого уведомления истёк."
+    suggestion_expired: "Срок действия этого предложения истёк."
+  navbar:
+    dashboard: Панель управления
+    businesses: Компании
+    conversations: Переписки
+    posts_menu: Посты
+    cross_posts: Кросс-публикации
+    posts: Сгенерированные публикации
+    media: Медиа
+    bookings: Бронирования
+    business_settings: Настройки компании
+    account_settings: Настройки аккаунта
+    sign_out: Выйти
+    admin: Админ
+    settings: Настройки
+    language: Язык
+  sessions:
+    new:
+      tagline: Ваш представитель в соцсетях
+      email: Эл. почта
+      password: Пароль
+      sign_in: Войти
+      or: ИЛИ
+      sign_in_google: Войти через Google
+      no_account: Нет аккаунта?
+      sign_up: Зарегистрироваться
+      forgot_password: Забыли пароль?
+  password_resets:
+    new:
+      title: Забыли пароль
+      instructions: Введите свою эл. почту, и мы отправим вам ссылку для сброса пароля.
+      submit: Отправить ссылку
+      back_to_login: Вернуться к входу
+    create:
+      check_email: Если аккаунт с таким адресом существует, мы отправили ссылку для
+        сброса пароля.
+      use_oauth: Этот аккаунт использует вход через %{provider}. Попробуйте войти
+        через %{provider}.
+    edit:
+      title: Сброс пароля
+      invalid_token: Эта ссылка для сброса недействительна или истекла. Запросите
+        новую.
+      submit: Сбросить пароль
+    update:
+      success: Пароль успешно сброшен. Вы вошли в систему.
+  registrations:
+    new:
+      tagline: Создайте аккаунт, чтобы начать.
+      name: Имя
+      email: Эл. почта
+      password: Пароль
+      confirm_password: Подтвердите пароль
+      sign_up: Зарегистрироваться
+      have_account: Уже есть аккаунт?
+      sign_in: Войти
+  account:
+    edit:
+      title: Настройки аккаунта
+      change_password: Изменить пароль
+      set_password: Установить пароль
+      set_password_hint: Добавьте пароль, чтобы также входить по эл. почте.
+      current_password: Текущий пароль
+      current_password_incorrect: Текущий пароль неверен.
+      new_password: Новый пароль
+      confirm_password: Подтвердите пароль
+      update_password: Обновить пароль
+      password_blank: Новый пароль не может быть пустым.
+      password_too_short: Новый пароль должен содержать не менее 8 символов.
+      password_mismatch: Подтверждение пароля не совпадает.
+      password_updated: Пароль обновлён.
+      change_email: Изменить эл. почту
+      current_email: Текущая эл. почта
+      new_email: Новая эл. почта
+      update_email: Обновить эл. почту
+      email_blank: Эл. почта не может быть пустой.
+      email_same: Это уже ваша текущая эл. почта.
+      email_taken: Эта эл. почта уже используется.
+      email_confirmation_sent: Письмо с подтверждением отправлено на %{email}. Проверьте
+        входящие.
+      email_pending: Ожидается подтверждение для %{email}. Проверьте входящие.
+      email_changed: Эл. почта успешно обновлена.
+      delete_account: Удалить аккаунт
+      delete_warning: Это навсегда удалит ваш аккаунт, компанию и все связанные данные.
+        Это действие необратимо.
+      delete_confirm: Вы уверены? Это навсегда удалит ваш аккаунт и все данные.
+      delete_password_incorrect: Пароль неверен.
+      account_deleted: Ваш аккаунт удалён.
+      admin_email_locked: Эл. почту администратора нельзя изменить.
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: Компании
+      conversations:
+        one: "%{count} переписка"
+        other: "%{count} переписок"
+    show:
+      owner: 'Владелец:'
+      language: 'Язык:'
+      channel: 'Канал:'
+      notification_channel: 'Канал уведомлений:'
+      phone: 'Телефон:'
+      notification_number: 'Номер для уведомлений:'
+      timezone: 'Часовой пояс:'
+      daily_remaining: 'Дневное использование AI осталось:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: Редактировать с ИИ
+      kb_empty: Ваша база знаний бизнеса пуста. Dashi нужна она для ответов клиентам.
+      platform_connections: Подключения к платформам
+      instagram_dms: Сообщения Instagram
+      connected: Подключено
+      disconnect_instagram: Отключить Instagram?
+      instagram_connect_prompt: Подключите свой профессиональный аккаунт Instagram
+        (Бизнес или Автор).
+      connect_instagram: Подключить Instagram
+      google_business: Google Бизнес-профиль
+      disconnect_google: Отключить профиль Google Бизнес?
+      connect_google: Подключить Google
+      messages: Сообщения
+      google_reviews: Отзывы Google
+      no_messages: Сообщений пока нет.
+      no_reviews: Отзывы ещё не импортированы. Они загружаются автоматически каждые
+        15 минут.
+      connect_google_reviews: Подключите профиль Google Бизнес, чтобы видеть отзывы.
+      reply_all_reviews:
+        one: Ответить на 1 неотвеченный отзыв
+        other: Ответить на %{count} неотвеченных отзывов
+      bulk_reply_confirm: Система автоматически составит и опубликует ответы на все неотвеченные отзывы. Каждый ответ будет отправлен без запроса вашего одобрения. Это может занять несколько минут. Продолжить?
+      recent_activity: Недавняя активность
+      platform_connections_subtitle: Подключите свои соцсети, чтобы Dashi мог получать
+        и отвечать на сообщения клиентов.
+      comments: Комментарии
+      no_comments: Комментариев пока нет.
+    edit:
+      title: Редактировать %{name}
+      business_info: Информация о компании
+      notifications: Уведомления
+      contact_details: Контактные данные
+      channel_needs_sms: Уведомления не будут отправлены — добавьте номер SMS в разделе Контактные данные ниже.
+      channel_needs_whatsapp: Уведомления не будут отправлены — добавьте номер WhatsApp в разделе Контактные данные ниже.
+      channel_needs_telegram: Уведомления не будут отправлены — привяжите Telegram в разделе Контактные данные ниже.
+      notification_language: Язык уведомлений
+      notification_channel: Канал уведомлений
+      sms_number: Номер для SMS
+      whatsapp_number: Номер WhatsApp
+      telegram_status: Telegram
+      telegram_linked: Привязан
+      telegram_not_linked: Не привязан
+      telegram_relink: Привязать Telegram
+      telegram_unlink: Отвязать
+      telegram_unlink_confirm: Отвязать этот аккаунт Telegram? После этого можно привязать
+        другой.
+      telegram_unlinked: Аккаунт Telegram отвязан.
+      telegram_channel_warning: Уведомления не будут отправляться, пока Telegram не
+        привязан!
+      telegram_unlink_disabled_tip: Сначала измените канал уведомлений
+      telegram_unlink_blocked: Невозможно отвязать Telegram, пока он является активным
+        каналом уведомлений.
+      sms_channel_warning: Уведомления не будут отправляться без номера SMS!
+      sms_us_only_warning: SMS-уведомления доступны только для американских номеров телефонов (+1). Для международных номеров используйте WhatsApp или Telegram.
+      whatsapp_channel_warning: Уведомления не будут отправляться без номера WhatsApp!
+      phone_format_hint: Введите действительный номер телефона с кодом страны (напр.
+        +7 999 123 45 67)
+      notifications_enabled: Push-уведомления
+      notifications_enabled_hint: Получайте оповещения по SMS, WhatsApp или Telegram, когда черновик требует вашего одобрения.
+      notifications_off_warning: Уведомления отключены. Некоторые действия требуют вашего одобрения — регулярно проверяйте панель управления или включите уведомления снова.
+      auto_reply: Автоответ ИИ
+      auto_reply_hint: Когда включено, Dashi будет автоматически отправлять ответы,
+        составленные ИИ, без ожидания вашего одобрения.
+      auto_reply_facebook: Автоматически отвечать на сообщения Facebook
+      auto_reply_instagram: Автоматически отвечать на сообщения Instagram
+      auto_reply_google: Автоматически отвечать на отзывы Google
+      require_booking_approval: Требовать одобрения для бронирований
+      require_booking_approval_hint: Когда включено, Dashi всегда будет запрашивать ваше одобрение перед подтверждением бронирования — даже если автоответ включён.
+      temporary_notes: Временные заметки
+      temporary_notes_hint: Временные ситуации (нет в наличии, полная бронь, временное закрытие). Эти заметки имеют приоритет над Базой знаний при ответах ИИ клиентам. Удалите, когда станут неактуальны.
+      temporary_notes_placeholder: "- Камчатский краб недоступен до 31 марта\n- Полная бронь 23 марта\n- Закрыто на ремонт 25-28 марта"
+      clear_temporary_notes: Очистить всё
+      clear_temporary_notes_confirm: Удалить все временные заметки?
+      social_pages: Страницы в соцсетях
+      social_pages_hint: Добавьте свои страницы Facebook и аккаунты Instagram для
+        кросс-публикаций. Страницы, добавленные через OAuth, могут публиковать напрямую.
+      facebook_pages: Страницы Facebook
+      instagram_accounts: Аккаунты Instagram
+      select_timezone: "-- Выберите часовой пояс --"
+      message_consent: Сохраняя номер телефона, вы соглашаетесь получать SMS или WhatsApp
+        сообщения от Dashi, включая уведомления о черновиках ответов ИИ. Могут применяться
+        тарифы за сообщения и данные. Вы можете отказаться в любое время, удалив свой
+        номер.
+      auto_reply_off: Выключено
+      auto_reply_off_hint: Всегда отправлять черновики на ваше одобрение перед ответом.
+      auto_reply_confident: При уверенности
+      auto_reply_confident_hint: Автоматически отвечать, когда ИИ уверен. Сначала
+        спрашивать вас, когда не уверен или ответа нет в базе знаний.
+      auto_reply_all: Всегда
+      auto_reply_all_hint: Автоматически отвечать на каждое сообщение без запроса.
+        Вы по-прежнему можете просматривать отправленные ответы на панели управления.
+  conversations:
+    index:
+      title: Переписки
+      subtitle: Полная история переписок между вами и вашими клиентами.
+      customer: Клиент
+      business: Компания
+      platform: Платформа
+      status: Статус
+      messages: Сообщения
+      last_activity: Последняя активность
+      no_conversations: Переписок пока нет.
+      unknown: Неизвестно
+    show:
+      owner_edit: Правка владельца
+  cross_posts:
+    index:
+      title: Кросс-публикации
+      subtitle: Импортированные публикации, которые можно разместить на других платформах.
+      empty: Контент ещё не импортирован.
+      empty_hint: Используйте расширение Dashi Content Bridge для импорта ваших публикаций.
+      extension_required: Dashi Content Bridge не обнаружен
+      extension_hint: Установите расширение Chrome, чтобы включить функцию "Опубликовать
+        через браузер" для ваших публикаций в социальных сетях.
+      install_extension: Установить расширение
+    show:
+      delete_confirm: Удалить этот контент и все его адаптации?
+      status: 'Статус:'
+      type: 'Тип:'
+      platform: 'Платформа:'
+      source: 'Источник:'
+      original_post: Оригинальная публикация
+      parsed_content: Проанализированный контент
+      author: 'Автор:'
+      parsing: Анализ контента...
+      parse_failed: Анализ не удался. Вы можете повторить попытку через API.
+      media: Медиа
+      no_media: Медиафайлы не прикреплены.
+      adaptations: Адаптации
+      no_adaptations: Адаптаций пока нет. Используйте кнопки выше для создания адаптаций.
+    item_card:
+      importing: Импорт
+      processing: Обработка контента %{platform}...
+      untitled: Без названия
+      failed: Ошибка
+      parsed: Проанализировано
+      no_adaptations: Нет адаптаций
+    facebook_card:
+      active_page: 'Активная страница:'
+      active_page_hint: Dashi отслеживает сообщения, отправленные на эту страницу,
+        и отвечает на них
+      disconnect_confirm: Отключить Facebook? Это также отключит Instagram.
+      connect_facebook: Подключить Facebook
+      page_id: ID страницы
+    adaptation_card:
+      tiktok_video_only: TikTok поддерживает только видеопубликации.
+      adapting: Адаптация для %{platform}...
+      reel_title: Название Reel
+      your_edit: Ваша правка
+      not_connected: Аккаунт %{platform} не подключён.
+      adapt_to_english: Адаптировать на английский
+      post_to: Опубликовать в %{platform}
+      edit_text: Редактировать адаптированный текст
+    publish:
+      not_ready: Адаптация не готова к публикации.
+      started: Публикация в %{platform}...
+  media_items:
+    index:
+      title: Медиатека
+      subtitle: Загружайте фото сюда, чтобы использовать их при создании сгенерированных
+        публикаций.
+      upload_label: Загрузить фото
+      upload_hint: Дубликаты фото автоматически пропускаются.
+      empty: Фото пока нет.
+      empty_hint: Загрузите фото, чтобы создать свою медиатеку.
+      clear_selection: Очистить
+      confirm_bulk_delete: Удалить эти фото? Это действие необратимо.
+      previous: Назад
+      next: Далее
+    item_card:
+      analyzed: Проанализировано
+      used:
+        one: Использовано %{count} раз
+        other: Использовано %{count} раз
+      posted:
+        one: Опубликовано %{count} раз
+        other: Опубликовано %{count} раз
+      delete_confirm: Удалить это фото из вашей медиатеки?
+    flash:
+      uploaded:
+        one: "%{count} фото загружено."
+        other: "%{count} фото загружено."
+      duplicates_skipped:
+        one: "%{count} дубликат пропущен."
+        other: "%{count} дубликатов пропущено."
+      deleted: Фото удалено.
+      bulk_deleted:
+        one: "%{count} фото удалено."
+        other: "%{count} фото удалено."
+      no_files: Выберите хотя бы один файл.
+      no_selection: Фото не выбраны.
+      upload_errors:
+        one: "%{count} файл не прошёл проверку."
+        other: "%{count} файлов не прошли проверку."
+  generated_posts:
+    index:
+      title: Сгенерированные посты
+      subtitle: Публикации, созданные ИИ на основе ваших фотографий.
+      new_post: Новая публикация
+      create_title: Создать
+      quick_video: Быстрое видео
+      quick_photo: Быстрое фото
+      custom_post: Своя публикация
+      your_posts: Ваши посты
+      empty: Публикаций пока нет.
+      empty_hint: Загрузите фото для создания контента с помощью ИИ.
+    new:
+      title: Новая публикация
+      title_label: Название (необязательно)
+      title_placeholder: Дайте публикации название...
+      content_type: Тип контента
+      content_types:
+        slideshow: Слайд-шоу видео
+        photo_post: Фото-публикация
+        ai_video: ИИ-видео
+      platform: Целевая платформа
+      select_photos: Фото
+      upload_auto_save: Загрузки сохраняются в вашу медиатеку и автоматически выбираются.
+      uploaded_message: фото загружено.
+      upload_limit_message: "За один раз можно загрузить только первые 8 изображений."
+      duplicates_skipped: дубликатов уже в вашей медиатеке — пропущено.
+      or_pick_existing: 'Или выберите из вашей медиатеки:'
+      photos_hint: Для слайд-шоу видео лучше всего 5–20 фото — ИИ выберет лучшие.
+        Фото-публикации могут содержать любое количество.
+      load_more: Загрузить ещё
+      no_media: В вашей медиатеке пока нет фото. Загрузите их выше.
+      prompt_label: Свой промпт (необязательно)
+      prompt_placeholder: напр. Сделать акцент на новых блюдах меню, использовать
+        тёплую уютную атмосферу...
+      prompt_hint: Если указан, ИИ будет использовать его как ориентир для контента.
+        Если оставить пустым, ИИ решит всё сам.
+      generate: Сгенерировать публикацию
+    errors:
+      photos_required: Выберите хотя бы одно фото.
+      no_media: В вашей медиатеке пока нет фото. Сначала загрузите несколько.
+      tiktok_no_photo_post: TikTok не поддерживает фото-публикации. Пожалуйста, выберите
+        слайд-шоу.
+    show:
+      delete_confirm: Удалить эту публикацию и весь сгенерированный контент?
+      analyzing: Анализ ваших фото...
+      planning: Планирование композиции...
+      rendering: Рендеринг видео...
+      generation_failed: Генерация не удалась. Попробуйте сгенерировать заново.
+      video_preview: Предпросмотр видео
+      share_save_video: Поделиться / сохранить видео
+      mobile_save_video_hint: Используйте меню «Поделиться» и выберите «Сохранить видео», если пункт появится.
+      output_images: Сгенерированные изображения
+      mobile_save_image_hint: Нажмите и удерживайте изображение, чтобы сохранить его в галерею.
+      download: Скачать MP4
+      download_image: Скачать изображение
+      photos: Фото
+      platform_label: 'Платформа:'
+      content_type_label: 'Тип:'
+      aspect_ratio: 'Соотношение сторон:'
+      music: 'Музыка:'
+      slides_label: 'Слайды:'
+      user_prompt: 'Ваш промпт:'
+      caption_hashtags: Подпись и хэштеги
+      title_placeholder: Название (макс. 20 символов)
+      hashtags_placeholder: "#хэштег1 #хэштег2 #хэштег3"
+      save_caption: Сохранить
+      photo_analysis: Анализ фото
+      quality: Качество
+      composition: Запланированная композиция
+      photo: Фото
+      generate_other: Сгенерировать для других платформ
+      generate_other_hint: Используйте те же фото для создания контента, оптимизированного
+        для других платформ.
+      generate_for: Сгенерировать для %{platform}
+      post_share: Опубликовать и поделиться
+      copy_caption: Копировать подпись
+      copy_title: Копировать название
+      copy_post_body: Копировать текст
+      copied: Скопировано!
+      select_account: 'Опубликовать в аккаунт:'
+      post_directly: Опубликовать напрямую
+      publishing_btn: Публикация...
+      publish_failed: 'Публикация не удалась:'
+      post_hint: Скачайте контент и вставьте подпись, чтобы опубликовать на вашей
+        платформе.
+      revise_with_feedback: Доработать с замечаниями
+      feedback_placeholder: напр. Сделать короче, поменять фото 2 и 3 местами, больше
+        эффектов зума...
+      revise: Доработать
+    item_card:
+      untitled: Публикация без названия
+      photos: фото
+      slides: слайды
+      analyzing: Анализ фото...
+      planning: Планирование композиции...
+      rendering: Рендеринг видео...
+  onboarding:
+    notification_setup:
+      title: Как Dashi должен с вами связываться?
+      subtitle: Когда клиент пишет вашей компании, Dashi составляет черновик ответа
+        и отправляет его вам на одобрение. Выберите, как вы хотите получать эти уведомления.
+      channel_label: Предпочтительный канал
+      phone_label: Номер телефона
+      phone_placeholder: "+7 (999) 123-45-67"
+      phone_hint: "Укажите код страны. На этот номер Dashi будет отправлять черновики ответов для вашего одобрения. Dashi поддерживает SMS только для номеров США (+1); для международных номеров используйте WhatsApp."
+      phone_required: Пожалуйста, введите номер телефона.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: Продолжить
+      telegram_link: Открыть Telegram-бот
+      telegram_hint: Нажмите кнопку, чтобы открыть Telegram-бот Dashi, затем нажмите
+        «Начать» для привязки.
+      telegram_linking: Ожидание привязки Telegram...
+      telegram_linked: Telegram привязан!
+      skip: Пропустить
+  business_assistant:
+    show:
+      title: Бизнес-ассистент
+      subtitle: Обновите базу знаний, добавьте временные заметки или задайте Dashi любой вопрос о вашем бизнесе.
+      done: Готово
+      back_to_dashboard: Панель управления
+      dashi: Dashi
+      drop_file_here: Перетащите файл сюда
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: Формируется по ходу беседы...
+      kb_empty: Ваша база знаний появится здесь по мере ваших ответов на вопросы.
+      tn_empty: Временных заметок пока нет.
+      reply_placeholder: Ответить...
+  message_actions:
+    ai_draft_reply: Черновик ответа ИИ
+    sent: Отправлено
+    direct_owner_reply: Отвечено
+    approve_send: Одобрить и отправить
+    edit_with_ai: Редактировать с ИИ
+    reject: Отклонить
+    edit_draft: Редактировать черновик
+    edit_reply: Редактировать ответ
+    ai_feedback_prompt: Укажите ИИ, как улучшить ответ
+    ai_feedback_placeholder: напр. Сделать короче, добавить часы работы в выходные...
+    redraft_with_ai: Переписать с ИИ
+    generating_draft: Генерация черновика...
+    draft_ai_response: Составить ответ ИИ
+    delete_reply: Удалить ответ
+    delete_reply_confirm: Удалить этот ответ из Google?
+    save_update_google: Сохранить и обновить в Google
+    retry_send: Повторить отправку
+    bad_response: "Плохой ответ? Сообщите мне."
+    bad_response_detail: "Что было не так? (необязательно)"
+    bad_response_placeholder: "напр. Слишком формально, неверная информация, не ответил на вопрос..."
+    send_feedback: Отправить отзыв
+    feedback_sent: Отзыв отправлен
+  google_location:
+    title: Выберите местоположение
+    subtitle: У вашего аккаунта Google несколько местоположений. Выберите то, которое
+      нужно подключить к %{name}.
+  admin:
+    dashboard:
+      title: Панель администратора
+      businesses: Компании
+      name: Название
+      owner: Владелец
+      daily_limit: Дневной лимит
+      view: Просмотр
+    businesses:
+      daily_limit: Дневной лимит ИИ
+      daily_limit_hint: Установите 0 для снятия ограничений. Это ограничивает количество
+        вызовов ИИ в день для этой компании.
+      daily_remaining: Осталось сегодня
+      recent_usage: Недавнее использование
+      time: Время
+      caller: Вызывающий
+      provider: Провайдер
+      tokens: Токены
+      cost: Стоимость
+      latency: Задержка
+      no_usage: Использование ещё не зафиксировано.
+      limit_updated: Дневной лимит обновлён.
+      limit_update_failed: Не удалось обновить лимит.
+    common:
+      calls_today: Вызовов сегодня
+      cost_today: Расходы сегодня
+      calls_this_month: Вызовов за месяц
+      cost_this_month: Расходы за месяц
+  platform_connections:
+    invalid_platform: Недопустимая платформа.
+    blank_identifier: Пожалуйста, введите ID страницы, имя пользователя или URL.
+    invalid_identifier: Не удалось распознать этот идентификатор %{platform}. Попробуйте
+      вставить полный URL.
+    connected: "%{platform} подключён!"
+    already_connected: Эта страница %{platform} уже подключена.
+    disconnected: "%{platform} отключён."
+    updated: Подключение %{platform} обновлено.
+    manual_badge: Вручную
+    oauth_badge: OAuth
+    default_badge: По умолчанию
+    add_manually: Добавить вручную
+    add: Добавить
+    remove: Удалить
+    remove_confirm: Удалить это подключение?
+    remove_oauth_hint: Чтобы удалить это подключение, отключите OAuth на странице
+      компании.
+    change: Изменить
+    select_page: Выберите Страницу %{platform}
+    select_page_hint: Выберите, на какой странице публиковать для этой адаптации.
+    add_facebook_title: Добавить Страницу Facebook
+    add_facebook_hint: Вставьте URL вашей Страницы Facebook или числовой ID Страницы.
+    edit_facebook_title: Редактировать Страницу Facebook
+    facebook_placeholder: https://facebook.com/81531376566572 или 81531376566572
+    add_instagram_title: Добавить Аккаунт Instagram
+    add_instagram_hint: Вставьте URL вашего профиля Instagram или имя пользователя.
+    edit_instagram_title: Редактировать Аккаунт Instagram
+    instagram_placeholder: https://instagram.com/вашеимя или @вашеимя
+  flash:
+    not_found: Страница не найдена.
+    sign_in_required: Для продолжения необходимо войти.
+    not_authorized: Нет доступа.
+    access_denied: Доступ запрещён.
+    signed_in: Вы вошли как %{email}
+    signed_out: Вы вышли из системы
+    oauth_provider_hint: Этот аккаунт использует вход через %{provider}. Нажмите «Войти
+      через %{provider}» ниже, или установите пароль в Настройках аккаунта.
+    invalid_credentials: Неверная эл. почта или пароль.
+    confirm_email_first: Сначала подтвердите эл. почту. Новое письмо с подтверждением
+      отправлено.
+    auth_failed: 'Ошибка аутентификации: %{message}'
+    qr_login_invalid: 'Эта ссылка для входа недействительна или устарела.'
+    invalid_confirmation_link: Недействительная или истёкшая ссылка подтверждения.
+    email_confirmed: Эл. почта подтверждена! Добро пожаловать в Dashi.
+    check_email_confirm: Проверьте эл. почту для подтверждения аккаунта.
+    business_updated: Компания обновлена.
+    bulk_reviews_started: "Ответы на неотвеченные отзывы в фоновом режиме..."
+    bulk_reviews_done: "Готово! Отвечено на %{replied} отзывов (%{skipped} пропущено)."
+    default_page_set: 'Страница для публикаций по умолчанию: %{name}.'
+    now_monitoring: 'Теперь отслеживается: %{name}.'
+    similar_post_exists: Похожая публикация уже была создана недавно, поэтому мы открыли ее.
+    marked_as_posted: Отмечено как опубликованное.
+    message_not_pending: Сообщение не ожидает одобрения.
+    message_not_failed: Сообщение не провалилось.
+    retry_queued: Повторная отправка...
+    response_approved: Ответ одобрен и отправлен!
+    response_rejected: Ответ отклонён.
+    draft_requested: Черновик ИИ запрошен. Обновите через несколько секунд.
+    reply_not_editable: Ответ можно редактировать только после отправки.
+    reply_updated: Ответ обновлён!
+    reply_deleted: Ответ удалён из Google.
+    draft_updated: Черновик обновлён.
+    draft_feedback_received: Спасибо за отзыв!
+    ai_redrafting: ИИ перерабатывает черновик...
+    adapting_for: Адаптация для %{platform}...
+    content_deleted: Контент удалён.
+    adaptation_updated: Адаптация для %{platform} обновлена.
+    business_ready: Профиль вашей компании готов!
+    ai_temporarily_unavailable: ИИ временно недоступен из-за высокой нагрузки. Пожалуйста, повторите попытку через несколько мгновений.
+    facebook_connect_failed: Не удалось подключить Facebook. Попробуйте ещё раз.
+    facebook_token_failed: Не удалось подключить Facebook. Ошибка обновления токена.
+    facebook_no_pages: Не удалось подключить Facebook. Страницы не найдены.
+    facebook_connected: 'Facebook подключён! Привязано страниц: %{count}.'
+    facebook_disconnected: 'Отключено подключений Facebook: %{count}.'
+    instagram_connect_failed: Не удалось подключить Instagram. Попробуйте ещё раз.
+    instagram_profile_failed: Не удалось подключить Instagram. Не удалось получить
+      профиль.
+    instagram_connected: Instagram подключён! @%{username}
+    instagram_no_connection: OAuth-подключение Instagram не найдено.
+    instagram_disconnected: Instagram отключён.
+    google_connect_failed: Не удалось подключить Google. Попробуйте ещё раз.
+    google_no_locations: Не удалось подключить Google. Местоположения не найдены.
+    google_connected: Профиль Google Бизнес подключён!
+    google_session_expired: Сессия истекла. Переподключите Google.
+    google_location_not_found: Местоположение не найдено. Попробуйте ещё раз.
+    google_disconnected: 'Отключено подключений Google: %{count}.'
+    post_generating: Генерация вашей публикации! Вы увидите обновления здесь.
+    post_deleted: Публикация удалена.
+    post_regenerating: Повторная генерация публикации...
+    post_not_ready: Публикация не готова для повторной генерации.
+    post_generating_for: Генерация публикации для %{platform}...
+    caption_updated: Подпись обновлена.
+    invalid_platform: Недопустимая платформа.
+    publish_in_progress: Публикация уже выполняется. Пожалуйста, подождите.
+    publish_unsupported: Прямая публикация доступна только для Facebook и Instagram.
+    publish_no_oauth: Для прямой публикации необходимо подключение через OAuth.
+    post_publishing: Публикация в %{platform}...
+  footer:
+    terms_of_service: Условия использования
+    privacy_policy: Политика конфиденциальности
+    contact: Контакты
+  kb_suggestions:
+    title: Предложенные обновления базы знаний
+    hint: ИИ обнаружил исправления в ваших отредактированных ответах. Проверьте и
+      примените их, чтобы база знаний оставалась точной.
+    accept: Применить
+    reject: Отклонить
+    accepted: Обновление базы знаний применено.
+    rejected: Предложение отклонено.
+    accept_confirm: Применить это обновление к вашей базе знаний?
+    expired_title: Просроченные предложения (%{count})
+    expired_hint: Эти предложения истекли, так как не были одобрены вовремя. Вы всё
+      ещё можете их применить.

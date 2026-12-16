@@ -1,0 +1,843 @@
+---
+vi:
+  shared:
+    notification_banner: "Thông báo chưa được thiết lập — bạn sẽ không nhận được cảnh báo khi khách hàng nhắn tin cho bạn."
+    notification_banner_link: "Thiết lập ngay"
+
+  common:
+    app_name: Dashi
+    you: Bạn
+    websites_crawled:
+      one: 1 trang web đã thu thập
+      other: "%{count} trang web đã thu thập"
+    documents_uploaded:
+      one: 1 tài liệu đã tải lên
+      other: "%{count} tài liệu đã tải lên"
+    back: Quay lại
+    cancel: Hủy
+    save: Lưu
+    edit: Chỉnh sửa
+    delete: Xóa
+    details: Chi tiết
+    connect: Kết nối
+    disconnect: Ngắt kết nối
+    regenerate: Tạo lại
+    retry: Thử lại
+    not_connected: Chưa kết nối
+    selected: đã chọn
+    ai_draft: Bản nháp AI
+    posting_to: 'Đang đăng lên:'
+    no_page_added: Chưa thêm trang %{platform} nào.
+    no_oauth_hint: Kết nối %{platform} qua OAuth để bật tính năng đăng trực tiếp.
+      Hãy sử dụng "Đăng qua trình duyệt" thay thế.
+    publishing_to: Đang đăng lên %{platform}...
+    view_post: Xem bài đăng
+    posted_at: 'Đã đăng:'
+    post_via_browser: Đăng qua trình duyệt
+    mark_as_posted: Đánh dấu đã đăng
+    mark_as_posted_confirm: Chỉ đánh dấu đã đăng sau khi bạn đã đăng thành công trên nền tảng.
+    confirm: Xác nhận
+    error: Đã xảy ra lỗi. Vui lòng thử lại.
+    facebook_page: Trang Facebook
+    facebook_messenger: Facebook Messenger
+    sending: Đang gửi...
+    sent_to_extension: Đã gửi đến tiện ích mở rộng!
+    crawling_website: Đang thu thập dữ liệu website...
+    processing_files: "Đang xử lý tệp..."
+    send_failed_retry: Gửi thất bại. Nhấn để thử lại.
+    files_skipped: "%{count} tệp bị bỏ qua — loại không được hỗ trợ. Chấp nhận: PDF,
+      Word, Excel, CSV, TXT, Markdown."
+    more_files: "+%{count} tệp khác"
+    extension_not_configured: ID tiện ích mở rộng chưa được cấu hình.
+    chrome_not_available: Tiện ích mở rộng Chrome không khả dụng.
+    extension_not_responding: Tiện ích mở rộng không phản hồi.
+    knowledge_base: Cơ sở kiến thức doanh nghiệp
+    unlimited: Không giới hạn
+    upload: Tải lên
+    tos_agreement_html: "Bằng việc sử dụng Dashi, bạn đồng ý với %{tos_link} của chúng tôi."
+  activerecord:
+    attributes:
+      business:
+        name: Tên doanh nghiệp
+        owner_name: Tên chủ sở hữu
+        timezone: Múi giờ
+        preferred_language: Ngôn ngữ thông báo
+        notification_channel: Kênh thông báo
+        notification_address: Số điện thoại thông báo
+        knowledge_base: Cơ sở kiến thức doanh nghiệp
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: phải là hình ảnh JPEG, PNG, WebP hoặc GIF
+              file_size: quá lớn (tối đa %{max})
+  statuses:
+    pending: Đang chờ
+    pending_draft: Đang chờ bản nháp
+    pending_approval: Đang chờ duyệt
+    approved: Đã duyệt
+    rejected: Đã từ chối
+    expired: Đã hết hạn
+    sent: Đã gửi
+    revising: Đang chỉnh sửa
+    parsing: Đang phân tích
+    parsed: Đã phân tích
+    failed: Thất bại
+    adapting: Đang chuyển đổi
+    ready: Sẵn sàng
+    posted: Đã đăng
+    publishing: Đang đăng
+    active: Đang hoạt động
+    archived: Đã lưu trữ
+    analyzing: Đang phân tích
+    planning: Đang lên kế hoạch
+    draft_failed: "Nháp thất bại"
+    send_failed: "Gửi thất bại"
+    no_response: "Không cần phản hồi"
+    rendering: Đang kết xuất
+    unprocessed: Đang chờ
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: Tiếng Anh
+    zh_CN: Tiếng Trung (Giản thể)
+    zh_TW: Tiếng Trung (Phồn thể)
+    vi: Tiếng Việt
+    ko: Tiếng Hàn
+    es: Tiếng Tây Ban Nha
+    ja: Tiếng Nhật
+    ar: Tiếng Ả Rập
+    hi: Tiếng Hindi
+    gu: Tiếng Gujarat
+    pa: Tiếng Punjab
+    pt: Tiếng Bồ Đào Nha
+    fr: Tiếng Pháp
+    ru: Tiếng Nga
+    fa: Tiếng Ba Tư
+    ur: Tiếng Urdu
+    th: Tiếng Thái
+    tl: Tiếng Filipino
+    sr: Tiếng Serbia
+  conversation_types:
+    dm: Tin nhắn
+    comment: Bình luận
+    review: Đánh giá
+  post_types:
+    text: Văn bản
+    image: Hình ảnh
+    video: Video
+  dropzone:
+    drop_photos_here: Thả ảnh vào đây
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: Không gửi được phản hồi cho %{customer_name} trên %{platform} sau
+      nhiều lần thử.
+    send_failed_instructions: Trả lời 1 để thử lại, hoặc 2 để hủy.
+    new_message: |-
+      Đã nhận tin nhắn mới từ khách hàng cho tài khoản %{platform} của bạn.
+
+      Từ %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      Có bình luận mới trên bài đăng %{platform} của bạn.
+
+      Từ %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      Trả lời gợi ý:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 tin nhắn
+      other: "%{count} tin nhắn"
+    pending_reviews:
+      one: 1 đánh giá
+      other: "%{count} đánh giá"
+    pending_comments:
+      one: 1 bình luận
+      other: "%{count} bình luận"
+    pending_waiting: "+%{items} đang chờ"
+    instructions: Trả lời 1 để gửi, 2 để bỏ qua, hoặc nhập phản hồi để chỉnh sửa.
+    auto_replied: "Dashi đã tự động trả lời một tin nhắn trên tài khoản %{platform} của bạn.\n\n%{customer_name} đã nói:\n\"%{customer_message}\"\n\nDashi đã trả lời:\n\"%{reply}\""
+
+  bookings:
+    upcoming: Lịch đặt sắp tới
+    no_bookings: Không có lịch đặt sắp tới
+    time: Thời gian
+    resource: Tài nguyên
+    customer: Khách hàng
+    contact: Liên hệ
+    notes: Ghi chú
+    unassigned: Chưa phân công
+    view_all: "Xem tất cả"
+    page_subtitle: "Tất cả các đặt chỗ sắp tới do Dashi quản lý"
+
+  sms:
+    rejected: Đã bỏ qua. Kiểm tra mạng xã hội nếu bạn muốn trả lời thủ công.
+    kb_suggestion: |-
+      Dashi nhận thấy bạn đã sửa một thông tin trong lần trả lời trước:
+      "%{suggestion}"
+
+      Dashi có nên cập nhật cơ sở kiến thức doanh nghiệp của bạn không?
+      1 = Có
+      2 = Không
+    kb_updated: 'Xong! Cơ sở kiến thức của bạn đã được cập nhật với: "%{fact}"'
+    kb_temp_suggestion: "Dashi nhận thấy một tình huống tạm thời trong câu trả lời trước của bạn:\n\"%{suggestion}\"\n\nThêm vào ghi chú tạm thời của bạn không?\n1 = Có\n2 = Không"
+    kb_temp_updated: "Xong! Đã thêm ghi chú tạm thời: \"%{fact}\""
+    booking_confirmed: "Đặt lịch đã xác nhận: %{customer} với %{resource} vào %{date} lúc %{time}."
+    booking_conflict: "Không thể xác nhận đặt lịch cho %{customer} lúc %{time} — trùng giờ. Vui lòng kiểm tra bảng điều khiển."
+    resource_voided: "'%{name}' đã bị xóa khỏi cơ sở kiến thức nhưng có %{count} lịch hẹn sắp tới. Vui lòng chuyển hoặc hủy trên bảng điều khiển."
+  telegram:
+    btn_approve: Phê duyệt & Gửi
+    btn_reject: Bỏ qua
+    btn_kb_yes: Có
+    btn_kb_no: Không
+    kb_suggestion: |-
+      Dashi nhận thấy bạn đã sửa một thông tin trong lần trả lời trước:
+      "%{suggestion}"
+
+      Dashi có nên cập nhật cơ sở kiến thức doanh nghiệp của bạn không?
+    kb_accepted: Xong! Cơ sở kiến thức của bạn đã được cập nhật.
+    kb_temp_suggestion: "Dashi nhận thấy một tình huống tạm thời trong câu trả lời trước của bạn:\n\"%{suggestion}\"\n\nThêm vào ghi chú tạm thời của bạn không?"
+    kb_temp_accepted: Xong! Đã thêm ghi chú tạm thời.
+    kb_rejected: Đã hiểu, không có thay đổi nào.
+    linked_success: Đã liên kết với %{business_name}! Bạn sẽ nhận được thông báo bản
+      nháp trả lời tại đây.
+    approved: Đã gửi!
+    rejected: Đã bỏ qua.
+    btn_retry: Thử lại
+    btn_dismiss: Hủy
+    retrying: Đang thử lại...
+    dismissed: Đã hủy.
+    revision_received: Đã nhận, đang chỉnh sửa bản nháp...
+    instructions: Nhấn nút bên dưới, hoặc nhập phản hồi để chỉnh sửa.
+    notification_expired: "Thông báo này đã hết hạn."
+    suggestion_expired: "Gợi ý này đã hết hạn."
+  navbar:
+    dashboard: Bảng điều khiển
+    businesses: Doanh nghiệp
+    conversations: Hội thoại
+    posts_menu: Bài viết
+    cross_posts: Đăng chéo
+    posts: Bài đăng tạo sẵn
+    media: Thư viện ảnh
+    bookings: Đặt chỗ
+    business_settings: Cài đặt doanh nghiệp
+    account_settings: Cài đặt tài khoản
+    sign_out: Đăng xuất
+    admin: Quản trị
+    settings: Cài đặt
+    language: Ngôn ngữ
+  sessions:
+    new:
+      tagline: Đại sứ mạng xã hội của bạn
+      email: Email
+      password: Mật khẩu
+      sign_in: Đăng nhập
+      or: HOẶC
+      sign_in_google: Đăng nhập bằng Google
+      no_account: Chưa có tài khoản?
+      sign_up: Đăng ký
+      forgot_password: Quên mật khẩu?
+  password_resets:
+    new:
+      title: Quên mật khẩu
+      instructions: Nhập email của bạn, chúng tôi sẽ gửi liên kết đặt lại mật khẩu.
+      submit: Gửi liên kết đặt lại
+      back_to_login: Quay lại đăng nhập
+    create:
+      check_email: Nếu tài khoản tồn tại với email đó, chúng tôi đã gửi liên kết đặt
+        lại mật khẩu.
+      use_oauth: Tài khoản này sử dụng đăng nhập %{provider}. Hãy thử đăng nhập bằng
+        %{provider}.
+    edit:
+      title: Đặt lại mật khẩu
+      invalid_token: Liên kết đặt lại không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu
+        liên kết mới.
+      submit: Đặt lại mật khẩu
+    update:
+      success: Đặt lại mật khẩu thành công. Bạn đã được đăng nhập.
+  registrations:
+    new:
+      tagline: Tạo tài khoản để bắt đầu.
+      name: Tên
+      email: Email
+      password: Mật khẩu
+      confirm_password: Xác nhận mật khẩu
+      sign_up: Đăng ký
+      have_account: Đã có tài khoản?
+      sign_in: Đăng nhập
+  account:
+    edit:
+      title: Cài đặt tài khoản
+      change_password: Đổi mật khẩu
+      set_password: Đặt mật khẩu
+      set_password_hint: Thêm mật khẩu để bạn cũng có thể đăng nhập bằng email.
+      current_password: Mật khẩu hiện tại
+      current_password_incorrect: Mật khẩu hiện tại không đúng.
+      new_password: Mật khẩu mới
+      confirm_password: Xác nhận mật khẩu
+      update_password: Cập nhật mật khẩu
+      password_blank: Mật khẩu mới không được để trống.
+      password_too_short: Mật khẩu mới phải có ít nhất 8 ký tự.
+      password_mismatch: Xác nhận mật khẩu không khớp.
+      password_updated: Đã cập nhật mật khẩu.
+      change_email: Đổi email
+      current_email: Email hiện tại
+      new_email: Email mới
+      update_email: Cập nhật email
+      email_blank: Email không được để trống.
+      email_same: Đó đã là email hiện tại của bạn.
+      email_taken: Email đó đã được sử dụng.
+      email_confirmation_sent: Email xác nhận đã được gửi đến %{email}. Kiểm tra hộp
+        thư của bạn.
+      email_pending: Đang chờ xác nhận cho %{email}. Kiểm tra hộp thư của bạn.
+      email_changed: Cập nhật email thành công.
+      delete_account: Xóa tài khoản
+      delete_warning: Thao tác này sẽ xóa vĩnh viễn tài khoản, doanh nghiệp và tất
+        cả dữ liệu liên quan. Không thể hoàn tác.
+      delete_confirm: Bạn có chắc không? Thao tác này sẽ xóa vĩnh viễn tài khoản và
+        tất cả dữ liệu của bạn.
+      delete_password_incorrect: Mật khẩu không đúng.
+      account_deleted: Tài khoản của bạn đã được xóa.
+      admin_email_locked: Không thể thay đổi email quản trị viên.
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: Doanh nghiệp
+      conversations:
+        one: "%{count} hội thoại"
+        other: "%{count} hội thoại"
+    show:
+      owner: 'Chủ sở hữu:'
+      language: 'Ngôn ngữ:'
+      channel: 'Kênh:'
+      notification_channel: 'Kênh thông báo:'
+      phone: 'Điện thoại:'
+      notification_number: 'Số thông báo:'
+      timezone: 'Múi giờ:'
+      daily_remaining: 'Sử dụng AI còn lại hôm nay:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: Chỉnh sửa với AI
+      kb_empty: Cơ sở kiến thức doanh nghiệp của bạn đang trống. Dashi cần nó để trả
+        lời khách hàng.
+      platform_connections: Kết nối nền tảng
+      platform_connections_subtitle: Kết nối các nền tảng mạng xã hội để Dashi có
+        thể nhận và trả lời tin nhắn khách hàng.
+      instagram_dms: Tin nhắn Instagram
+      connected: Đã kết nối
+      disconnect_instagram: Ngắt kết nối Instagram?
+      instagram_connect_prompt: Kết nối tài khoản Instagram chuyên nghiệp (Doanh nghiệp
+        hoặc Nhà sáng tạo).
+      connect_instagram: Kết nối Instagram
+      google_business: Hồ sơ Google Doanh nghiệp
+      disconnect_google: Ngắt kết nối Google Doanh nghiệp?
+      connect_google: Kết nối Google
+      messages: Tin nhắn
+      google_reviews: Đánh giá Google
+      comments: Bình luận
+      no_comments: Chưa có bình luận.
+      no_messages: Chưa có tin nhắn.
+      no_reviews: Chưa có đánh giá. Đánh giá được tự động cập nhật mỗi 15 phút.
+      connect_google_reviews: Kết nối Google Doanh nghiệp để xem đánh giá.
+      reply_all_reviews:
+        one: Trả lời 1 đánh giá chưa phản hồi
+        other: Trả lời %{count} đánh giá chưa phản hồi
+      bulk_reply_confirm: Hệ thống sẽ tự động soạn và đăng phản hồi cho tất cả đánh giá chưa được trả lời. Mỗi phản hồi sẽ được gửi mà không cần sự chấp thuận của bạn. Quá trình này có thể mất vài phút. Tiếp tục?
+      recent_activity: Hoạt động gần đây
+    edit:
+      title: Chỉnh sửa %{name}
+      business_info: Thông tin doanh nghiệp
+      notifications: Thông báo
+      contact_details: Thông tin liên hệ
+      channel_needs_sms: Thông báo sẽ không được gửi — thêm số SMS trong phần Thông tin liên hệ bên dưới.
+      channel_needs_whatsapp: Thông báo sẽ không được gửi — thêm số WhatsApp trong phần Thông tin liên hệ bên dưới.
+      channel_needs_telegram: Thông báo sẽ không được gửi — liên kết Telegram trong phần Thông tin liên hệ bên dưới.
+      notification_language: Ngôn ngữ thông báo
+      notification_channel: Kênh thông báo
+      sms_number: Số SMS
+      whatsapp_number: Số WhatsApp
+      telegram_status: Telegram
+      telegram_linked: Đã liên kết
+      telegram_not_linked: Chưa liên kết
+      telegram_relink: Liên kết lại Telegram
+      telegram_unlink: Hủy liên kết
+      telegram_unlink_confirm: Hủy liên kết tài khoản Telegram này? Bạn có thể liên
+        kết tài khoản khác sau.
+      telegram_unlinked: Đã hủy liên kết tài khoản Telegram.
+      telegram_channel_warning: Thông báo sẽ không gửi được cho đến khi Telegram được
+        liên kết!
+      telegram_unlink_disabled_tip: Đổi kênh thông báo trước khi hủy liên kết
+      telegram_unlink_blocked: Không thể hủy liên kết Telegram khi nó đang là kênh
+        thông báo đang hoạt động.
+      sms_channel_warning: Thông báo sẽ không gửi được nếu không có số SMS!
+      sms_us_only_warning: Thông báo SMS chỉ khả dụng cho số điện thoại Mỹ (+1). Vui lòng sử dụng WhatsApp hoặc Telegram cho số quốc tế.
+      whatsapp_channel_warning: Thông báo sẽ không gửi được nếu không có số WhatsApp!
+      phone_format_hint: 'Nhập số điện thoại hợp lệ có mã quốc gia (ví dụ: +84 912
+        345 678)'
+      notifications_enabled: Thông báo đẩy
+      notifications_enabled_hint: Nhận cảnh báo qua SMS, WhatsApp hoặc Telegram khi bản nháp cần bạn duyệt.
+      notifications_off_warning: Thông báo đã tắt. Một số hoạt động cần bạn duyệt — hãy kiểm tra bảng điều khiển thường xuyên hoặc bật lại thông báo.
+      auto_reply: AI Tự động Trả lời
+      auto_reply_hint: Khi bật, Dashi sẽ tự động gửi các phản hồi do AI soạn mà không
+        cần chờ bạn duyệt.
+      auto_reply_facebook: Tự động trả lời tin nhắn Facebook
+      auto_reply_instagram: Tự động trả lời tin nhắn Instagram
+      auto_reply_google: Tự động trả lời đánh giá Google
+      require_booking_approval: Yêu cầu phê duyệt cho đặt chỗ
+      require_booking_approval_hint: Khi bật, Dashi sẽ luôn xin phê duyệt của bạn trước khi xác nhận đặt chỗ — ngay cả khi tự động trả lời đang bật.
+      temporary_notes: Ghi chú tạm thời
+      temporary_notes_hint: Tình huống có thời hạn (hết hàng, kín chỗ, đóng cửa tạm thời). Những ghi chú này được ưu tiên hơn Cơ sở kiến thức khi AI trả lời khách hàng. Xóa khi không còn áp dụng.
+      temporary_notes_placeholder: "- Cua hoàng đế hết hàng đến 31 tháng 3\n- Kín chỗ ngày 23 tháng 3\n- Đóng cửa sửa chữa 25-28 tháng 3"
+      clear_temporary_notes: Xóa tất cả
+      clear_temporary_notes_confirm: Xóa tất cả ghi chú tạm thời?
+      social_pages: Trang mạng xã hội
+      social_pages_hint: Thêm trang Facebook và tài khoản Instagram của bạn để đăng
+        chéo. Các trang được thêm qua OAuth có thể đăng trực tiếp.
+      facebook_pages: Trang Facebook
+      instagram_accounts: Tài khoản Instagram
+      select_timezone: "-- Chọn múi giờ --"
+      message_consent: Bằng việc lưu số điện thoại, bạn đồng ý nhận tin nhắn SMS hoặc
+        WhatsApp từ Dashi, bao gồm thông báo phản hồi do AI soạn thảo. Phí tin nhắn
+        và dữ liệu có thể áp dụng. Bạn có thể hủy bất kỳ lúc nào bằng cách xóa số
+        của mình.
+      auto_reply_off: Tắt
+      auto_reply_off_hint: Luôn gửi bản nháp cho bạn phê duyệt trước khi trả lời.
+      auto_reply_confident: Khi tự tin
+      auto_reply_confident_hint: Tự động trả lời khi AI tự tin. Hỏi bạn trước khi
+        không chắc chắn hoặc câu trả lời không có trong cơ sở kiến thức.
+      auto_reply_all: Luôn luôn
+      auto_reply_all_hint: Tự động trả lời mọi tin nhắn mà không hỏi. Bạn vẫn có thể
+        xem lại các phản hồi đã gửi trên bảng điều khiển.
+  conversations:
+    index:
+      title: Hội thoại
+      subtitle: Toàn bộ lịch sử hội thoại giữa bạn và khách hàng.
+      customer: Khách hàng
+      business: Doanh nghiệp
+      platform: Nền tảng
+      status: Trạng thái
+      messages: Tin nhắn
+      last_activity: Hoạt động gần nhất
+      no_conversations: Chưa có hội thoại.
+      unknown: Không xác định
+    show:
+      owner_edit: Chỉnh sửa của chủ
+  cross_posts:
+    index:
+      title: Đăng chéo
+      subtitle: Bài đăng đã nhập có thể đăng lại trên các nền tảng mạng xã hội khác.
+      empty: Chưa có nội dung được nhập.
+      empty_hint: Sử dụng tiện ích mở rộng Dashi Content Bridge để nhập bài đăng.
+      extension_required: Không phát hiện Dashi Content Bridge
+      extension_hint: Cài đặt tiện ích Chrome để kích hoạt tính năng "Đăng qua trình
+        duyệt" cho các bài đăng mạng xã hội của bạn.
+      install_extension: Cài đặt tiện ích
+    show:
+      delete_confirm: Xóa nội dung này và tất cả phiên bản chuyển đổi?
+      status: 'Trạng thái:'
+      type: 'Loại:'
+      platform: 'Nền tảng:'
+      source: 'Nguồn:'
+      original_post: Bài đăng gốc
+      parsed_content: Nội dung đã phân tích
+      author: 'Tác giả:'
+      parsing: Đang phân tích nội dung...
+      parse_failed: Phân tích thất bại. Bạn có thể thử lại từ API.
+      media: Phương tiện
+      no_media: Không có phương tiện đính kèm.
+      adaptations: Phiên bản chuyển đổi
+      no_adaptations: Chưa có phiên bản chuyển đổi. Sử dụng các nút ở trên để tạo.
+    item_card:
+      importing: Đang nhập
+      processing: Đang xử lý nội dung %{platform}...
+      untitled: Chưa có tiêu đề
+      failed: Thất bại
+      parsed: Đã phân tích
+      no_adaptations: Chưa có chuyển đổi
+    facebook_card:
+      active_page: 'Trang đang hoạt động:'
+      active_page_hint: Dashi giám sát và trả lời tin nhắn gửi đến trang này
+      disconnect_confirm: Ngắt kết nối Facebook? Thao tác này cũng sẽ ngắt kết nối
+        Instagram.
+      connect_facebook: Kết nối Facebook
+      page_id: ID Trang
+    adaptation_card:
+      tiktok_video_only: TikTok chỉ hỗ trợ bài đăng video.
+      adapting: Đang chuyển đổi cho %{platform}...
+      reel_title: Tiêu đề Reel
+      your_edit: Bản chỉnh sửa của bạn
+      not_connected: Chưa kết nối tài khoản %{platform}.
+      adapt_to_english: Chuyển đổi sang tiếng Anh
+      post_to: Đăng lên %{platform}
+      edit_text: Chỉnh sửa văn bản đã chuyển đổi
+    publish:
+      not_ready: Phiên bản chuyển đổi chưa sẵn sàng để đăng.
+      started: Đang đăng lên %{platform}...
+  media_items:
+    index:
+      title: Thư viện ảnh
+      subtitle: Tải ảnh lên đây để sử dụng khi tạo bài đăng.
+      upload_label: Tải ảnh lên
+      upload_hint: Ảnh trùng lặp sẽ tự động được bỏ qua.
+      empty: Chưa có ảnh.
+      empty_hint: Tải ảnh lên để xây dựng thư viện ảnh.
+      clear_selection: Bỏ chọn
+      confirm_bulk_delete: Xóa những ảnh này? Không thể hoàn tác.
+      previous: Trước
+      next: Tiếp
+    item_card:
+      analyzed: Đã phân tích
+      used:
+        one: Đã dùng %{count} lần
+        other: Đã dùng %{count} lần
+      posted:
+        one: Đã đăng %{count} lần
+        other: Đã đăng %{count} lần
+      delete_confirm: Xóa ảnh này khỏi thư viện?
+    flash:
+      uploaded:
+        one: Đã tải lên %{count} ảnh.
+        other: Đã tải lên %{count} ảnh.
+      duplicates_skipped:
+        one: Đã bỏ qua %{count} ảnh trùng lặp.
+        other: Đã bỏ qua %{count} ảnh trùng lặp.
+      deleted: Đã xóa ảnh.
+      bulk_deleted:
+        one: Đã xóa %{count} ảnh.
+        other: Đã xóa %{count} ảnh.
+      no_files: Vui lòng chọn ít nhất một tệp.
+      no_selection: Chưa chọn ảnh nào.
+      upload_errors:
+        one: "%{count} tệp không đạt kiểm tra."
+        other: "%{count} tệp không đạt kiểm tra."
+  generated_posts:
+    index:
+      title: Bài Đăng Đã Tạo
+      subtitle: Bài đăng do AI tạo từ ảnh của bạn.
+      new_post: Bài đăng mới
+      create_title: Tạo mới
+      quick_video: Video nhanh
+      quick_photo: Ảnh nhanh
+      custom_post: Bài đăng tùy chỉnh
+      your_posts: Bài đăng của bạn
+      empty: Chưa có bài đăng.
+      empty_hint: Tải ảnh lên để tạo nội dung bằng AI.
+    new:
+      title: Bài đăng mới
+      title_label: Tiêu đề (tùy chọn)
+      title_placeholder: Đặt tên cho bài đăng...
+      content_type: Loại nội dung
+      content_types:
+        slideshow: Video trình chiếu
+        photo_post: Bài đăng ảnh
+        ai_video: Video AI
+      platform: Nền tảng mục tiêu
+      select_photos: Ảnh
+      upload_auto_save: Ảnh tải lên được lưu vào thư viện và tự động chọn.
+      uploaded_message: ảnh đã tải lên.
+      upload_limit_message: "Chỉ có thể tải lên 8 ảnh đầu tiên mỗi lần."
+      duplicates_skipped: ảnh trùng lặp đã có trong thư viện — đã bỏ qua.
+      or_pick_existing: 'Hoặc chọn từ thư viện:'
+      photos_hint: Với video trình chiếu, 5-20 ảnh là tốt nhất — AI sẽ chọn những
+        ảnh đẹp nhất. Bài đăng ảnh có thể dùng bao nhiêu ảnh cũng được.
+      load_more: Tải thêm
+      no_media: Chưa có ảnh trong thư viện. Tải lên ở phía trên.
+      prompt_label: Gợi ý tùy chỉnh (tùy chọn)
+      prompt_placeholder: 'Ví dụ: Tập trung vào món mới, tạo không khí ấm cúng...'
+      prompt_hint: Nếu cung cấp, AI sẽ sử dụng gợi ý này để hướng dẫn nội dung. Nếu
+        để trống, AI sẽ tự quyết định.
+      generate: Tạo bài đăng
+    errors:
+      photos_required: Vui lòng chọn ít nhất một ảnh.
+      no_media: Thư viện phương tiện chưa có ảnh nào. Hãy tải lên trước.
+      tiktok_no_photo_post: TikTok không hỗ trợ bài đăng ảnh. Vui lòng chọn trình
+        chiếu thay thế.
+    show:
+      delete_confirm: Xóa bài đăng này và tất cả nội dung đã tạo?
+      analyzing: Đang phân tích ảnh...
+      planning: Đang lên kế hoạch bố cục...
+      rendering: Đang kết xuất video...
+      generation_failed: Tạo thất bại. Hãy thử tạo lại.
+      video_preview: Xem trước video
+      share_save_video: Chia sẻ / lưu video
+      mobile_save_video_hint: Dùng bảng chia sẻ và chọn Save Video nếu tùy chọn đó xuất hiện.
+      output_images: Hình ảnh đã tạo
+      mobile_save_image_hint: Nhấn giữ hình ảnh để lưu vào thư viện ảnh.
+      download: Tải MP4
+      download_image: Tải hình ảnh
+      photos: Ảnh
+      platform_label: 'Nền tảng:'
+      content_type_label: 'Loại:'
+      aspect_ratio: 'Tỷ lệ khung hình:'
+      music: 'Nhạc:'
+      slides_label: 'Slide:'
+      user_prompt: 'Gợi ý của bạn:'
+      caption_hashtags: Mô tả & Hashtag
+      title_placeholder: Tiêu đề (tối đa 20 ký tự)
+      hashtags_placeholder: "#hashtag1 #hashtag2 #hashtag3"
+      save_caption: Lưu
+      photo_analysis: Phân tích ảnh
+      quality: Chất lượng
+      composition: Bố cục đã lên kế hoạch
+      photo: Ảnh
+      generate_other: Tạo cho nền tảng khác
+      generate_other_hint: Sử dụng cùng ảnh để tạo nội dung tối ưu cho các nền tảng
+        khác.
+      generate_for: Tạo cho %{platform}
+      post_share: Đăng & Chia sẻ
+      copy_caption: Sao chép mô tả
+      copy_title: Sao chép tiêu đề
+      copy_post_body: Sao chép nội dung
+      copied: Đã sao chép!
+      select_account: 'Đăng lên tài khoản:'
+      post_directly: Đăng trực tiếp
+      publishing_btn: Đang đăng...
+      publish_failed: 'Đăng thất bại:'
+      post_hint: Tải nội dung xuống và dán mô tả để đăng lên nền tảng của bạn.
+      revise_with_feedback: Chỉnh sửa với phản hồi
+      feedback_placeholder: 'Ví dụ: Viết ngắn hơn, đổi ảnh 2 và 3, dùng nhiều hiệu
+        ứng zoom hơn...'
+      revise: Chỉnh sửa
+    item_card:
+      untitled: Bài đăng chưa đặt tên
+      photos: ảnh
+      slides: slide
+      analyzing: Đang phân tích ảnh...
+      planning: Đang lên kế hoạch bố cục...
+      rendering: Đang kết xuất video...
+  onboarding:
+    notification_setup:
+      title: Dashi nên liên lạc với bạn bằng cách nào?
+      subtitle: Khi khách hàng nhắn tin cho doanh nghiệp, Dashi soạn bản nháp trả
+        lời và gửi cho bạn duyệt. Chọn cách bạn muốn nhận thông báo.
+      channel_label: Kênh ưa thích
+      phone_label: Số điện thoại
+      phone_placeholder: "+84 912 345 678"
+      phone_hint: "Bao gồm mã quốc gia. Đây là nơi Dashi gửi bản nháp trả lời để bạn duyệt. Dashi chỉ hỗ trợ số ở Hoa Kỳ (+1) cho SMS; hãy dùng WhatsApp cho số quốc tế."
+      phone_required: Vui lòng nhập số điện thoại.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: Tiếp tục
+      telegram_link: Mở Telegram Bot
+      telegram_hint: Nhấn nút để mở Telegram bot của Dashi, sau đó nhấn Start để liên
+        kết.
+      telegram_linking: Đang chờ liên kết Telegram...
+      telegram_linked: Telegram đã liên kết!
+      skip: Bỏ qua
+  business_assistant:
+    show:
+      title: Trợ lý kinh doanh
+      subtitle: Cập nhật cơ sở kiến thức, thêm ghi chú tạm thời, hoặc hỏi Dashi bất cứ điều gì về doanh nghiệp của bạn.
+      done: Tôi xong rồi
+      back_to_dashboard: Bảng điều khiển
+      dashi: Dashi
+      drop_file_here: Thả tệp của bạn vào đây
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: Đang xây dựng khi bạn trò chuyện...
+      kb_empty: Cơ sở kiến thức sẽ xuất hiện ở đây khi bạn trả lời câu hỏi.
+      tn_empty: Chưa có ghi chú tạm thời nào.
+      reply_placeholder: Trả lời...
+  message_actions:
+    ai_draft_reply: Bản nháp trả lời AI
+    sent: Đã gửi
+    direct_owner_reply: Đã trả lời
+    approve_send: Duyệt & Gửi
+    edit_with_ai: Chỉnh sửa với AI
+    reject: Từ chối
+    edit_draft: Chỉnh sửa bản nháp
+    edit_reply: Chỉnh sửa trả lời
+    ai_feedback_prompt: Cho AI biết cách cải thiện câu trả lời
+    ai_feedback_placeholder: 'Ví dụ: Viết ngắn hơn, thêm giờ mở cửa cuối tuần...'
+    redraft_with_ai: Viết lại với AI
+    generating_draft: Đang tạo bản nháp...
+    draft_ai_response: Soạn phản hồi AI
+    delete_reply: Xóa trả lời
+    delete_reply_confirm: Xóa trả lời này khỏi Google?
+    save_update_google: Lưu & Cập nhật trên Google
+    retry_send: Gửi lại
+    bad_response: "Phản hồi không tốt? Hãy cho tôi biết."
+    bad_response_detail: "Có vấn đề gì? (tùy chọn)"
+    bad_response_placeholder: "ví dụ: Quá trang trọng, thông tin sai, không trả lời câu hỏi..."
+    send_feedback: Gửi phản hồi
+    feedback_sent: Đã gửi phản hồi
+  google_location:
+    title: Chọn địa điểm
+    subtitle: Tài khoản Google của bạn có nhiều địa điểm. Chọn địa điểm để kết nối
+      với %{name}.
+  admin:
+    dashboard:
+      title: Bảng quản trị
+      businesses: Doanh nghiệp
+      name: Tên
+      owner: Chủ sở hữu
+      daily_limit: Giới hạn ngày
+      view: Xem
+    businesses:
+      daily_limit: Giới hạn AI hàng ngày
+      daily_limit_hint: Đặt 0 cho không giới hạn. Giới hạn số lượt gọi AI mỗi ngày
+        cho doanh nghiệp này.
+      daily_remaining: Còn lại hôm nay
+      recent_usage: Sử dụng gần đây
+      time: Thời gian
+      caller: Người gọi
+      provider: Nhà cung cấp
+      tokens: Token
+      cost: Chi phí
+      latency: Độ trễ
+      no_usage: Chưa có dữ liệu sử dụng.
+      limit_updated: Đã cập nhật giới hạn hàng ngày.
+      limit_update_failed: Cập nhật giới hạn thất bại.
+    common:
+      calls_today: Lượt gọi hôm nay
+      cost_today: Chi phí hôm nay
+      calls_this_month: Lượt gọi tháng này
+      cost_this_month: Chi phí tháng này
+  platform_connections:
+    invalid_platform: Nền tảng không hợp lệ.
+    blank_identifier: Vui lòng nhập ID trang, tên người dùng hoặc URL.
+    invalid_identifier: Không thể phân tích mã nhận dạng %{platform} đó. Hãy thử dán
+      URL đầy đủ.
+    connected: "%{platform} đã kết nối!"
+    already_connected: Trang %{platform} đó đã được kết nối.
+    disconnected: "%{platform} đã ngắt kết nối."
+    updated: Kết nối %{platform} đã cập nhật.
+    manual_badge: Thủ công
+    oauth_badge: OAuth
+    default_badge: Mặc định
+    add_manually: Thêm thủ công
+    add: Thêm
+    remove: Xóa
+    remove_confirm: Xóa kết nối này?
+    remove_oauth_hint: Để xóa kết nối này, hãy ngắt kết nối OAuth từ trang doanh nghiệp.
+    change: Thay đổi
+    select_page: Chọn trang %{platform}
+    select_page_hint: Chọn trang để đăng cho phiên bản chuyển đổi này.
+    add_facebook_title: Thêm trang Facebook
+    add_facebook_hint: Dán URL trang Facebook hoặc ID trang dạng số của bạn.
+    edit_facebook_title: Chỉnh sửa trang Facebook
+    facebook_placeholder: https://facebook.com/81531376566572 or 81531376566572
+    add_instagram_title: Thêm tài khoản Instagram
+    add_instagram_hint: Dán URL hồ sơ Instagram hoặc tên người dùng của bạn.
+    edit_instagram_title: Chỉnh sửa tài khoản Instagram
+    instagram_placeholder: https://instagram.com/yourhandle or @yourhandle
+  flash:
+    not_found: Không tìm thấy trang.
+    sign_in_required: Vui lòng đăng nhập để tiếp tục.
+    not_authorized: Không được phép.
+    access_denied: Truy cập bị từ chối.
+    signed_in: Đã đăng nhập với %{email}
+    signed_out: Đã đăng xuất
+    oauth_provider_hint: Tài khoản này sử dụng đăng nhập %{provider}. Sử dụng nút
+      "Đăng nhập bằng %{provider}" bên dưới, hoặc đặt mật khẩu trong Cài đặt tài khoản.
+    invalid_credentials: Email hoặc mật khẩu không hợp lệ.
+    confirm_email_first: Vui lòng xác nhận email trước. Một email xác nhận mới đã
+      được gửi.
+    auth_failed: 'Xác thực thất bại: %{message}'
+    qr_login_invalid: 'Liên kết đăng nhập không hợp lệ hoặc đã hết hạn.'
+    invalid_confirmation_link: Liên kết xác nhận không hợp lệ hoặc đã hết hạn.
+    email_confirmed: Email đã xác nhận! Chào mừng bạn đến với Dashi.
+    check_email_confirm: Kiểm tra email để xác nhận tài khoản.
+    business_updated: Đã cập nhật doanh nghiệp.
+    bulk_reviews_started: "Đang trả lời các đánh giá chưa trả lời ở chế độ nền..."
+    bulk_reviews_done: "Hoàn tất! Đã trả lời %{replied} đánh giá (bỏ qua %{skipped})."
+    default_page_set: Đã đặt trang đăng mặc định là %{name}.
+    now_monitoring: 'Đang giám sát: %{name}.'
+    similar_post_exists: Một bài viết tương tự đã được tạo gần đây, nên chúng tôi mở bài đó thay thế.
+    marked_as_posted: Đã đánh dấu là đã đăng.
+    message_not_pending: Tin nhắn không ở trạng thái chờ duyệt.
+    message_not_failed: Tin nhắn chưa thất bại.
+    retry_queued: Đang gửi lại...
+    response_approved: Phản hồi đã được duyệt và gửi!
+    response_rejected: Phản hồi đã bị từ chối.
+    draft_requested: Đã yêu cầu bản nháp AI. Làm mới sau vài giây.
+    reply_not_editable: Chỉ có thể chỉnh sửa trả lời sau khi gửi.
+    reply_updated: Đã cập nhật trả lời!
+    reply_deleted: Đã xóa trả lời khỏi Google.
+    draft_updated: Đã cập nhật bản nháp.
+    draft_feedback_received: Cảm ơn phản hồi của bạn!
+    ai_redrafting: AI đang soạn lại...
+    adapting_for: Đang chuyển đổi cho %{platform}...
+    content_deleted: Đã xóa nội dung.
+    adaptation_updated: Đã cập nhật phiên bản chuyển đổi %{platform}.
+    business_ready: Hồ sơ doanh nghiệp đã sẵn sàng!
+    ai_temporarily_unavailable: AI tạm thời không khả dụng do nhu cầu cao. Vui lòng thử lại sau giây lát.
+    facebook_connect_failed: Kết nối Facebook thất bại. Vui lòng thử lại.
+    facebook_token_failed: Kết nối Facebook thất bại. Nâng cấp token thất bại.
+    facebook_no_pages: Kết nối Facebook thất bại. Không tìm thấy Trang nào.
+    facebook_connected: Facebook đã kết nối! Đã liên kết %{count} trang.
+    facebook_disconnected: Đã ngắt %{count} kết nối Facebook.
+    instagram_connect_failed: Kết nối Instagram thất bại. Vui lòng thử lại.
+    instagram_profile_failed: Kết nối Instagram thất bại. Không thể lấy hồ sơ.
+    instagram_connected: Instagram đã kết nối! @%{username}
+    instagram_no_connection: Không tìm thấy kết nối OAuth Instagram.
+    instagram_disconnected: Đã ngắt kết nối Instagram.
+    google_connect_failed: Kết nối Google thất bại. Vui lòng thử lại.
+    google_no_locations: Kết nối Google thất bại. Không tìm thấy địa điểm.
+    google_connected: Đã kết nối Google Doanh nghiệp!
+    google_session_expired: Phiên đã hết hạn. Vui lòng kết nối lại Google.
+    google_location_not_found: Không tìm thấy địa điểm. Vui lòng thử lại.
+    google_disconnected: Đã ngắt %{count} kết nối Google.
+    post_generating: Đang tạo bài đăng! Bạn sẽ thấy tiến trình cập nhật tại đây.
+    post_deleted: Đã xóa bài đăng.
+    post_regenerating: Đang tạo lại bài đăng...
+    post_not_ready: Bài đăng chưa sẵn sàng để tạo lại.
+    post_generating_for: Đang tạo bài đăng cho %{platform}...
+    caption_updated: Đã cập nhật mô tả.
+    invalid_platform: Nền tảng không hợp lệ.
+    publish_in_progress: Đang trong quá trình đăng. Vui lòng chờ.
+    publish_unsupported: Đăng trực tiếp chỉ khả dụng cho Facebook và Instagram.
+    publish_no_oauth: Cần kết nối OAuth để đăng trực tiếp.
+    post_publishing: Đang đăng lên %{platform}...
+  footer:
+    terms_of_service: Điều khoản dịch vụ
+    privacy_policy: Chính sách bảo mật
+    contact: Liên hệ
+  kb_suggestions:
+    title: Cập nhật cơ sở kiến thức được đề xuất
+    hint: AI đã phát hiện các sửa đổi trong câu trả lời bạn đã chỉnh sửa. Xem xét
+      và áp dụng để giữ cơ sở kiến thức chính xác.
+    accept: Áp dụng
+    reject: Bỏ qua
+    accepted: Đã áp dụng cập nhật cơ sở kiến thức.
+    rejected: Đã bỏ qua đề xuất.
+    accept_confirm: Áp dụng cập nhật này vào cơ sở kiến thức của bạn?
+    expired_title: Đề xuất đã hết hạn (%{count})
+    expired_hint: Các đề xuất này đã hết hạn vì không được phê duyệt kịp thời. Bạn
+      vẫn có thể áp dụng chúng.

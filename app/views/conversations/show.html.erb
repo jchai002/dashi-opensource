@@ -1,0 +1,45 @@
+<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold"><%= @conversation.customer_name %></h1>
+    <p class="text-sm opacity-70">
+      <%= @conversation.business.name %> &middot;
+      <%= t("platforms.#{@conversation.platform}") %> &middot;
+      <%= t("statuses.#{@conversation.status}") %>
+    </p>
+  </div>
+  <%= link_to t("common.back"), conversations_path, class: "btn btn-sm btn-outline self-start" %>
+</div>
+
+<div class="space-y-4 max-w-2xl">
+  <% @messages.each do |message| %>
+    <% if message.inbound? %>
+      <%# Customer message %>
+      <div class="chat chat-start">
+        <div class="chat-header">
+          <%= @conversation.customer_name %>
+          <time class="text-xs opacity-50"><%= l(message.created_at, format: :short) %></time>
+        </div>
+        <div class="chat-bubble"><%= message.content %></div>
+      </div>
+
+      <%# AI draft + status %>
+      <% if message.ai_draft.present? %>
+        <div class="chat chat-end">
+          <div class="chat-header">
+            <%= t("common.ai_draft") %>
+            <div class="badge badge-xs <%= status_badge_class(message.status) %> ms-1"><%= t("statuses.#{message.status}") %></div>
+          </div>
+          <div class="chat-bubble chat-bubble-primary mt-1"><%= message.ai_draft %></div>
+        </div>
+      <% end %>
+
+      <%# Owner's edited response %>
+      <% if message.owner_response.present? && message.owner_response != message.ai_draft %>
+        <div class="chat chat-end">
+          <div class="chat-header"><%= t("conversations.show.owner_edit") %></div>
+          <div class="chat-bubble chat-bubble-secondary"><%= message.owner_response %></div>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

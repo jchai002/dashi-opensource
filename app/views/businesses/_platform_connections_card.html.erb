@@ -1,0 +1,132 @@
+<h2 class="card-title text-lg"><%= t("businesses.edit.social_pages") %></h2>
+<p class="text-sm text-base-content/60"><%= t("businesses.edit.social_pages_hint") %></p>
+
+<%# ── Facebook Pages ── %>
+<div class="mt-4">
+  <label class="text-sm font-semibold"><%= t("businesses.edit.facebook_pages") %></label>
+  <% if fb_conns.any? %>
+    <% if fb_conns.size > 1 %>
+      <%# Multiple pages: radio to pick default %>
+      <%= form_with url: set_default_posting_target_business_path(business), method: :patch,
+          data: { controller: "auto-submit" } do |f| %>
+        <div class="space-y-2 mt-2">
+          <% fb_conns.each do |conn| %>
+            <label class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer hover:bg-base-200 <%= conn.default_posting_target? ? 'border-primary bg-base-200' : 'border-base-300' %>">
+              <%= f.radio_button :connection_id, conn.id, checked: conn.default_posting_target?,
+                  class: "radio radio-primary radio-sm",
+                  data: { action: "change->auto-submit#submit" } %>
+              <span class="text-sm flex-1"><%= conn.credentials["name"] || conn.platform_asset_id %></span>
+              <div class="flex gap-1">
+                <% if conn.default_posting_target? %>
+                  <span class="badge badge-primary badge-xs"><%= t("platform_connections.default_badge") %></span>
+                <% end %>
+                <% if conn.oauth? %>
+                  <span class="badge badge-success badge-xs"><%= t("platform_connections.oauth_badge") %></span>
+                <% end %>
+              </div>
+              <% if conn.oauth? %>
+                <div class="tooltip" data-tip="<%= t("platform_connections.remove_oauth_hint") %>">
+                  <button type="button" class="btn btn-xs btn-outline text-error" disabled><%= t("platform_connections.remove") %></button>
+                </div>
+              <% else %>
+                <%= link_to t("platform_connections.remove"), platform_connection_path(conn),
+                    data: { turbo_method: :delete },
+                    class: "btn btn-xs btn-outline text-error" %>
+              <% end %>
+            </label>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <%# Single page: just show it %>
+      <% conn = fb_conns.first %>
+      <div class="flex items-center gap-2 mt-2 p-2 rounded-lg border border-base-300">
+        <span class="text-sm flex-1"><%= conn.credentials["name"] || conn.platform_asset_id %></span>
+        <% if conn.oauth? %>
+          <span class="badge badge-success badge-xs"><%= t("platform_connections.oauth_badge") %></span>
+        <% end %>
+        <% if conn.oauth? %>
+          <div class="tooltip" data-tip="<%= t("platform_connections.remove_oauth_hint") %>">
+            <button type="button" class="btn btn-xs btn-outline text-error" disabled><%= t("platform_connections.remove") %></button>
+          </div>
+        <% else %>
+          <%= link_to t("platform_connections.remove"), platform_connection_path(conn),
+              data: { turbo_method: :delete },
+              class: "btn btn-xs btn-outline text-error" %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%# Add Facebook page form %>
+  <%= form_with url: platform_connections_path, method: :post, class: "flex gap-2 mt-2" do |f| %>
+    <%= f.hidden_field :platform, value: "facebook" %>
+    <%= f.text_field :identifier, class: "input input-bordered input-sm flex-1",
+        placeholder: t("platform_connections.facebook_placeholder") %>
+    <%= f.submit t("platform_connections.add"), class: "btn btn-sm btn-outline" %>
+  <% end %>
+</div>
+
+<%# ── Instagram Accounts ── %>
+<div class="mt-6">
+  <label class="text-sm font-semibold"><%= t("businesses.edit.instagram_accounts") %></label>
+  <% if ig_conns.any? %>
+    <% if ig_conns.size > 1 %>
+      <%= form_with url: set_default_posting_target_business_path(business), method: :patch,
+          data: { controller: "auto-submit" } do |f| %>
+        <div class="space-y-2 mt-2">
+          <% ig_conns.each do |conn| %>
+            <label class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer hover:bg-base-200 <%= conn.default_posting_target? ? 'border-primary bg-base-200' : 'border-base-300' %>">
+              <%= f.radio_button :connection_id, conn.id, checked: conn.default_posting_target?,
+                  class: "radio radio-primary radio-sm",
+                  data: { action: "change->auto-submit#submit" } %>
+              <span class="text-sm flex-1">@<%= conn.credentials["username"] || conn.platform_asset_id %></span>
+              <div class="flex gap-1">
+                <% if conn.default_posting_target? %>
+                  <span class="badge badge-primary badge-xs"><%= t("platform_connections.default_badge") %></span>
+                <% end %>
+                <% if conn.oauth? %>
+                  <span class="badge badge-success badge-xs"><%= t("platform_connections.oauth_badge") %></span>
+                <% end %>
+              </div>
+              <% if conn.oauth? %>
+                <div class="tooltip" data-tip="<%= t("platform_connections.remove_oauth_hint") %>">
+                  <button type="button" class="btn btn-xs btn-outline text-error" disabled><%= t("platform_connections.remove") %></button>
+                </div>
+              <% else %>
+                <%= link_to t("platform_connections.remove"), platform_connection_path(conn),
+                    data: { turbo_method: :delete },
+                    class: "btn btn-xs btn-outline text-error" %>
+              <% end %>
+            </label>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <% conn = ig_conns.first %>
+      <div class="flex items-center gap-2 mt-2 p-2 rounded-lg border border-base-300">
+        <span class="text-sm flex-1">@<%= conn.credentials["username"] || conn.platform_asset_id %></span>
+        <% if conn.oauth? %>
+          <span class="badge badge-success badge-xs"><%= t("platform_connections.oauth_badge") %></span>
+        <% end %>
+        <% if conn.oauth? %>
+          <div class="tooltip" data-tip="<%= t("platform_connections.remove_oauth_hint") %>">
+            <button type="button" class="btn btn-xs btn-outline text-error" disabled><%= t("platform_connections.remove") %></button>
+          </div>
+        <% else %>
+          <%= link_to t("platform_connections.remove"), platform_connection_path(conn),
+              data: { turbo_method: :delete },
+              class: "btn btn-xs btn-outline text-error" %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%# Add Instagram account form %>
+  <%= form_with url: platform_connections_path, method: :post, class: "flex gap-2 mt-2" do |f| %>
+    <%= f.hidden_field :platform, value: "instagram" %>
+    <%= f.text_field :identifier, class: "input input-bordered input-sm flex-1",
+        placeholder: t("platform_connections.instagram_placeholder") %>
+    <%= f.submit t("platform_connections.add"), class: "btn btn-sm btn-outline" %>
+  <% end %>
+</div>

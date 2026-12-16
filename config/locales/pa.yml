@@ -1,0 +1,844 @@
+---
+pa:
+  shared:
+    notification_banner: "ਸੂਚਨਾਵਾਂ ਸੈੱਟ ਅੱਪ ਨਹੀਂ ਹਨ — ਜਦੋਂ ਗਾਹਕ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣਗੇ ਤਾਂ ਤੁਹਾਨੂੰ ਅਲਰਟ ਨਹੀਂ ਮਿਲੇਗਾ।"
+    notification_banner_link: "ਹੁਣੇ ਸੈੱਟ ਕਰੋ"
+
+  common:
+    app_name: Dashi
+    you: ਤੁਸੀਂ
+    websites_crawled:
+      one: 1 ਵੈੱਬਸਾਈਟ ਕ੍ਰੌਲ ਕੀਤੀ
+      other: "%{count} ਵੈੱਬਸਾਈਟਾਂ ਕ੍ਰੌਲ ਕੀਤੀਆਂ"
+    documents_uploaded:
+      one: 1 ਦਸਤਾਵੇਜ਼ ਅੱਪਲੋਡ ਕੀਤਾ
+      other: "%{count} ਦਸਤਾਵੇਜ਼ ਅੱਪਲੋਡ ਕੀਤੇ"
+    back: ਵਾਪਸ
+    cancel: ਰੱਦ ਕਰੋ
+    save: ਸੇਵ ਕਰੋ
+    edit: ਸੋਧੋ
+    delete: ਮਿਟਾਓ
+    details: ਵੇਰਵੇ
+    connect: ਜੋੜੋ
+    disconnect: ਡਿਸਕਨੈਕਟ
+    regenerate: ਦੁਬਾਰਾ ਬਣਾਓ
+    retry: ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼
+    not_connected: ਜੁੜਿਆ ਨਹੀਂ
+    selected: ਚੁਣਿਆ
+    ai_draft: AI ਖਰੜਾ
+    posting_to: 'ਪੋਸਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ:'
+    no_page_added: ਕੋਈ %{platform} ਪੇਜ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।
+    no_oauth_hint: ਸਿੱਧੀ ਪੋਸਟਿੰਗ ਚਾਲੂ ਕਰਨ ਲਈ %{platform} ਨੂੰ OAuth ਰਾਹੀਂ ਜੋੜੋ। ਇਸ
+      ਦੀ ਥਾਂ "ਬ੍ਰਾਊਜ਼ਰ ਰਾਹੀਂ ਪੋਸਟ ਕਰੋ" ਵਰਤੋ।
+    publishing_to: "%{platform} ਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਿਹਾ ਹੈ..."
+    view_post: ਪੋਸਟ ਦੇਖੋ
+    posted_at: 'ਪੋਸਟ ਕੀਤਾ:'
+    post_via_browser: ਬ੍ਰਾਊਜ਼ਰ ਰਾਹੀਂ ਪੋਸਟ ਕਰੋ
+    mark_as_posted: ਪੋਸਟ ਕੀਤਾ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ
+    mark_as_posted_confirm: ਪਲੇਟਫਾਰਮ 'ਤੇ ਸਫਲਤਾਪੂਰਵਕ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਇਸਨੂੰ ਪੋਸਟ ਕੀਤਾ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਓ।
+    confirm: ਪੁਸ਼ਟੀ ਕਰੋ
+    error: ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+    facebook_page: Facebook ਪੇਜ
+    facebook_messenger: Facebook Messenger
+    sending: ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ...
+    sent_to_extension: ਐਕਸਟੈਂਸ਼ਨ ਨੂੰ ਭੇਜਿਆ ਗਿਆ!
+    crawling_website: ਵੈੱਬਸਾਈਟ ਕ੍ਰੌਲ ਹੋ ਰਹੀ ਹੈ...
+    processing_files: "ਫਾਈਲਾਂ ਪ੍ਰੋਸੈਸ ਹੋ ਰਹੀਆਂ ਹਨ..."
+    send_failed_retry: ਭੇਜਣਾ ਅਸਫਲ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ।
+    files_skipped: "%{count} ਫਾਈਲ(ਾਂ) ਛੱਡੀਆਂ ਗਈਆਂ — ਅਸਮਰਥਿਤ ਕਿਸਮ। ਮਨਜ਼ੂਰ: PDF, Word,
+      Excel, CSV, TXT, Markdown।"
+    more_files: "+%{count} ਹੋਰ ਫਾਈਲ(ਾਂ)"
+    extension_not_configured: ਐਕਸਟੈਂਸ਼ਨ ID ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤੀ।
+    chrome_not_available: Chrome ਐਕਸਟੈਂਸ਼ਨ ਉਪਲਬਧ ਨਹੀਂ।
+    extension_not_responding: ਐਕਸਟੈਂਸ਼ਨ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਹੀ।
+    knowledge_base: ਕਾਰੋਬਾਰੀ ਗਿਆਨ ਅਧਾਰ
+    unlimited: ਅਸੀਮਤ
+    upload: ਅੱਪਲੋਡ
+    tos_agreement_html: "Dashi ਦੀ ਵਰਤੋਂ ਕਰਕੇ, ਤੁਸੀਂ ਸਾਡੀ %{tos_link} ਨਾਲ ਸਹਿਮਤ ਹੁੰਦੇ ਹੋ।"
+  activerecord:
+    attributes:
+      business:
+        name: ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ
+        owner_name: ਮਾਲਕ ਦਾ ਨਾਮ
+        timezone: ਸਮਾਂ ਖੇਤਰ
+        preferred_language: ਸੂਚਨਾ ਭਾਸ਼ਾ
+        notification_channel: ਸੂਚਨਾ ਚੈਨਲ
+        notification_address: ਸੂਚਨਾ ਨੰਬਰ
+        knowledge_base: ਕਾਰੋਬਾਰੀ ਗਿਆਨ ਅਧਾਰ
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: JPEG, PNG, WebP, ਜਾਂ GIF ਤਸਵੀਰ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ
+              file_size: ਬਹੁਤ ਵੱਡੀ ਹੈ (ਵੱਧ ਤੋਂ ਵੱਧ %{max})
+  statuses:
+    pending: ਬਕਾਇਆ
+    pending_draft: ਖਰੜਾ ਬਕਾਇਆ
+    pending_approval: ਮਨਜ਼ੂਰੀ ਬਕਾਇਆ
+    approved: ਮਨਜ਼ੂਰ
+    rejected: ਰੱਦ
+    expired: ਮਿਆਦ ਪੁੱਗੀ
+    sent: ਭੇਜਿਆ
+    revising: ਸੋਧ ਹੋ ਰਹੀ ਹੈ
+    parsing: ਪਾਰਸ ਹੋ ਰਿਹਾ ਹੈ
+    parsed: ਪਾਰਸ ਹੋਇਆ
+    failed: ਅਸਫਲ
+    adapting: ਢਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ
+    ready: ਤਿਆਰ
+    posted: ਪੋਸਟ ਕੀਤਾ
+    publishing: ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਿਹਾ ਹੈ
+    active: ਸਰਗਰਮ
+    archived: ਪੁਰਾਲੇਖ
+    analyzing: ਵਿਸ਼ਲੇਸ਼ਣ ਹੋ ਰਿਹਾ ਹੈ
+    planning: ਯੋਜਨਾਬੰਦੀ ਹੋ ਰਹੀ ਹੈ
+    rendering: ਰੈਂਡਰ ਹੋ ਰਿਹਾ ਹੈ
+    unprocessed: ਕਤਾਰ ਵਿੱਚ
+    draft_failed: "ਡਰਾਫ਼ਟ ਅਸਫ਼ਲ"
+    send_failed: "ਭੇਜਣਾ ਅਸਫ਼ਲ"
+    no_response: "ਜਵਾਬ ਦੀ ਲੋੜ ਨਹੀਂ"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: ਅੰਗਰੇਜ਼ੀ
+    zh_CN: ਚੀਨੀ (ਸਰਲੀਕ੍ਰਿਤ)
+    zh_TW: ਚੀਨੀ (ਰਵਾਇਤੀ)
+    vi: ਵੀਅਤਨਾਮੀ
+    ko: ਕੋਰੀਅਨ
+    es: ਸਪੈਨਿਸ਼
+    ja: ਜਾਪਾਨੀ
+    ar: ਅਰਬੀ
+    hi: ਹਿੰਦੀ
+    gu: ਗੁਜਰਾਤੀ
+    pa: ਪੰਜਾਬੀ
+    pt: ਪੁਰਤਗਾਲੀ
+    fr: ਫ਼ਰਾਂਸੀਸੀ
+    ru: ਰੂਸੀ
+    fa: ਫ਼ਾਰਸੀ
+    ur: ਉਰਦੂ
+    th: ਥਾਈ
+    tl: ਫ਼ਿਲਿਪੀਨੋ
+    sr: ਸਰਬੀਅਨ
+  conversation_types:
+    dm: DM
+    comment: ਟਿੱਪਣੀ
+    review: ਸਮੀਖਿਆ
+  post_types:
+    text: ਟੈਕਸਟ
+    image: ਤਸਵੀਰ
+    video: ਵੀਡੀਓ
+  dropzone:
+    drop_photos_here: ਤਸਵੀਰਾਂ ਇੱਥੇ ਛੱਡੋ
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: "%{platform} 'ਤੇ %{customer_name} ਨੂੰ ਜਵਾਬ ਭੇਜਣ ਵਿੱਚ ਅਸਫਲ।"
+    send_failed_instructions: ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ 1, ਜਾਂ ਰੱਦ ਕਰਨ ਲਈ 2 ਦਬਾਓ।
+    new_message: |-
+      ਤੁਹਾਡੇ %{platform} ਖਾਤੇ ਲਈ ਨਵਾਂ ਗਾਹਕ ਸੁਨੇਹਾ ਮਿਲਿਆ।
+
+      %{customer_name} ਵੱਲੋਂ:
+      "%{customer_message}"
+    new_comment: |-
+      ਤੁਹਾਡੀ %{platform} ਪੋਸਟ ਤੇ ਨਵੀਂ ਟਿੱਪਣੀ।
+
+      %{customer_name} ਵੱਲੋਂ:
+      "%{customer_message}"
+    draft_reply: |-
+      ਸੁਝਾਇਆ ਗਿਆ ਜਵਾਬ:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 ਸੁਨੇਹਾ
+      other: "%{count} ਸੁਨੇਹੇ"
+    pending_reviews:
+      one: 1 ਸਮੀਖਿਆ
+      other: "%{count} ਸਮੀਖਿਆਵਾਂ"
+    pending_comments:
+      one: 1 ਟਿੱਪਣੀ
+      other: "%{count} ਟਿੱਪਣੀਆਂ"
+    pending_waiting: "+%{items} ਉਡੀਕ ਵਿੱਚ"
+    instructions: ਭੇਜਣ ਲਈ 1, ਛੱਡਣ ਲਈ 2 ਦਬਾਓ, ਜਾਂ ਸੋਧ ਲਈ ਫੀਡਬੈਕ ਲਿਖੋ।
+    auto_replied: "Dashi ਨੇ ਤੁਹਾਡੇ %{platform} ਖਾਤੇ ਤੇ ਇੱਕ ਸੁਨੇਹੇ ਦਾ ਆਟੋ-ਜਵਾਬ ਦਿੱਤਾ।\n\n%{customer_name} ਨੇ ਕਿਹਾ:\n\"%{customer_message}\"\n\nDashi ਨੇ ਜਵਾਬ ਦਿੱਤਾ:\n\"%{reply}\""
+
+  bookings:
+    upcoming: ਆਉਣ ਵਾਲੀਆਂ ਬੁਕਿੰਗਾਂ
+    no_bookings: ਕੋਈ ਆਉਣ ਵਾਲੀ ਬੁਕਿੰਗ ਨਹੀਂ
+    time: ਸਮਾਂ
+    resource: ਸਰੋਤ
+    customer: ਗਾਹਕ
+    contact: ਸੰਪਰਕ
+    notes: ਨੋਟਸ
+    unassigned: ਨਿਰਧਾਰਤ ਨਹੀਂ
+    view_all: "ਸਭ ਦੇਖੋ"
+    page_subtitle: "Dashi ਦੁਆਰਾ ਪ੍ਰਬੰਧਿਤ ਸਾਰੀਆਂ ਆਉਣ ਵਾਲੀਆਂ ਬੁਕਿੰਗਾਂ"
+
+  sms:
+    rejected: ਛੱਡ ਦਿੱਤਾ। ਜੇ ਤੁਸੀਂ ਖੁਦ ਜਵਾਬ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਆਪਣੀ ਸੋਸ਼ਲ ਮੀਡੀਆ ਚੈੱਕ
+      ਕਰੋ।
+    kb_suggestion: |-
+      Dashi ਨੇ ਦੇਖਿਆ ਕਿ ਤੁਸੀਂ ਆਪਣੇ ਆਖਰੀ ਜਵਾਬ ਵਿੱਚ ਇੱਕ ਤੱਥ ਸੁਧਾਰਿਆ:
+      "%{suggestion}"
+
+      ਕੀ ਮੈਂ ਤੁਹਾਡਾ ਕਾਰੋਬਾਰੀ ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ ਕਰਾਂ?
+      1 = ਹਾਂ
+      2 = ਨਹੀਂ
+    kb_updated: 'ਹੋ ਗਿਆ! ਤੁਹਾਡਾ ਗਿਆਨ ਅਧਾਰ ਇਸ ਨਾਲ ਅੱਪਡੇਟ ਹੋ ਗਿਆ: "%{fact}"'
+    kb_temp_suggestion: "Dashi ਨੇ ਤੁਹਾਡੇ ਆਖਰੀ ਜਵਾਬ ਵਿੱਚ ਇੱਕ ਅਸਥਾਈ ਸਥਿਤੀ ਦੇਖੀ:\n\"%{suggestion}\"\n\nਕੀ ਇਸ ਨੂੰ ਤੁਹਾਡੀਆਂ ਅਸਥਾਈ ਨੋਟਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰਾਂ?\n1 = ਹਾਂ\n2 = ਨਹੀਂ"
+    kb_temp_updated: "ਹੋ ਗਿਆ! ਅਸਥਾਈ ਨੋਟ ਸ਼ਾਮਲ ਕੀਤਾ: \"%{fact}\""
+    booking_confirmed: "ਬੁਕਿੰਗ ਪੁਸ਼ਟੀ: %{customer} %{resource} ਨਾਲ %{date} ਨੂੰ %{time} ਵਜੇ।"
+    booking_conflict: "%{customer} ਦੀ %{time} ਵਜੇ ਬੁਕਿੰਗ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ — ਸਮੇਂ ਦਾ ਟਕਰਾਅ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਡੈਸ਼ਬੋਰਡ ਚੈੱਕ ਕਰੋ।"
+    resource_voided: "'%{name}' ਤੁਹਾਡੇ ਗਿਆਨ ਅਧਾਰ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਪਰ %{count} ਆਉਣ ਵਾਲੀਆਂ ਬੁਕਿੰਗਾਂ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਡੈਸ਼ਬੋਰਡ ਤੇ ਮੁੜ-ਸੌਂਪੋ ਜਾਂ ਰੱਦ ਕਰੋ।"
+  telegram:
+    btn_approve: ਮਨਜ਼ੂਰ ਅਤੇ ਭੇਜੋ
+    btn_reject: ਛੱਡੋ
+    btn_kb_yes: ਹਾਂ
+    btn_kb_no: ਨਹੀਂ
+    kb_suggestion: |-
+      Dashi ਨੇ ਦੇਖਿਆ ਕਿ ਤੁਸੀਂ ਆਪਣੇ ਆਖਰੀ ਜਵਾਬ ਵਿੱਚ ਇੱਕ ਤੱਥ ਸੁਧਾਰਿਆ:
+      "%{suggestion}"
+
+      ਕੀ ਮੈਂ ਤੁਹਾਡਾ ਕਾਰੋਬਾਰੀ ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ ਕਰਾਂ?
+    kb_accepted: ਹੋ ਗਿਆ! ਤੁਹਾਡਾ ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।
+    kb_temp_suggestion: "Dashi ਨੇ ਤੁਹਾਡੇ ਆਖਰੀ ਜਵਾਬ ਵਿੱਚ ਇੱਕ ਅਸਥਾਈ ਸਥਿਤੀ ਦੇਖੀ:\n\"%{suggestion}\"\n\nਕੀ ਇਸ ਨੂੰ ਤੁਹਾਡੀਆਂ ਅਸਥਾਈ ਨੋਟਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰਾਂ?"
+    kb_temp_accepted: ਹੋ ਗਿਆ! ਅਸਥਾਈ ਨੋਟ ਸ਼ਾਮਲ ਕੀਤਾ।
+    kb_rejected: ਠੀਕ ਹੈ, ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।
+    linked_success: "%{business_name} ਨਾਲ ਜੁੜ ਗਿਆ! ਤੁਹਾਨੂੰ ਖਰੜਾ ਜਵਾਬ ਸੂਚਨਾਵਾਂ ਇੱਥੇ
+      ਮਿਲਣਗੀਆਂ।"
+    approved: ਭੇਜ ਦਿੱਤਾ!
+    rejected: ਛੱਡ ਦਿੱਤਾ।
+    btn_retry: ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼
+    btn_dismiss: ਰੱਦ ਕਰੋ
+    retrying: ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਹੋ ਰਹੀ ਹੈ...
+    dismissed: ਰੱਦ ਕਰ ਦਿੱਤਾ।
+    revision_received: ਮਿਲ ਗਿਆ, ਖਰੜਾ ਸੋਧਿਆ ਜਾ ਰਿਹਾ ਹੈ...
+    instructions: ਹੇਠਾਂ ਬਟਨ ਦਬਾਓ, ਜਾਂ ਸੋਧ ਲਈ ਫੀਡਬੈਕ ਲਿਖੋ।
+    notification_expired: "ਇਹ ਸੂਚਨਾ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ।"
+    suggestion_expired: "ਇਹ ਸੁਝਾਅ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ।"
+  navbar:
+    dashboard: ਡੈਸ਼ਬੋਰਡ
+    businesses: ਕਾਰੋਬਾਰ
+    conversations: ਗੱਲਬਾਤਾਂ
+    posts_menu: ਪੋਸਟਾਂ
+    cross_posts: ਕਰਾਸ ਪੋਸਟਾਂ
+    posts: ਤਿਆਰ ਕੀਤੀਆਂ ਪੋਸਟਾਂ
+    media: ਮੀਡੀਆ
+    bookings: ਬੁਕਿੰਗ
+    business_settings: ਕਾਰੋਬਾਰ ਸੈਟਿੰਗਾਂ
+    account_settings: ਖਾਤਾ ਸੈਟਿੰਗਾਂ
+    sign_out: ਸਾਈਨ ਆਊਟ
+    admin: ਐਡਮਿਨ
+    settings: ਸੈਟਿੰਗਾਂ
+    language: ਭਾਸ਼ਾ
+  sessions:
+    new:
+      tagline: ਤੁਹਾਡਾ ਸੋਸ਼ਲ ਮੀਡੀਆ ਐਂਬੈਸਡਰ
+      email: ਈਮੇਲ
+      password: ਪਾਸਵਰਡ
+      sign_in: ਸਾਈਨ ਇਨ
+      or: ਜਾਂ
+      sign_in_google: Google ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ
+      no_account: ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਹੈ?
+      sign_up: ਸਾਈਨ ਅੱਪ
+      forgot_password: ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?
+  password_resets:
+    new:
+      title: ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ
+      instructions: ਆਪਣੀ ਈਮੇਲ ਦਰਜ ਕਰੋ ਅਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜਾਂਗੇ।
+      submit: ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜੋ
+      back_to_login: ਲੌਗਇਨ ਤੇ ਵਾਪਸ ਜਾਓ
+    create:
+      check_email: ਜੇ ਉਸ ਈਮੇਲ ਨਾਲ ਕੋਈ ਖਾਤਾ ਹੈ, ਤਾਂ ਅਸੀਂ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜ ਦਿੱਤਾ
+        ਹੈ।
+      use_oauth: ਇਹ ਅਕਾਊਂਟ %{provider} ਸਾਈਨ-ਇਨ ਵਰਤਦਾ ਹੈ। %{provider} ਨਾਲ ਲੌਗਇਨ ਕਰੋ।
+    edit:
+      title: ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ
+      invalid_token: ਇਹ ਰੀਸੈੱਟ ਲਿੰਕ ਅਵੈਧ ਹੈ ਜਾਂ ਮਿਆਦ ਪੁੱਗ ਚੁੱਕੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਨਵਾਂ
+        ਲਿੰਕ ਮੰਗੋ।
+      submit: ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ
+    update:
+      success: ਪਾਸਵਰਡ ਸਫਲਤਾਪੂਰਵਕ ਰੀਸੈੱਟ ਹੋ ਗਿਆ। ਤੁਸੀਂ ਹੁਣ ਸਾਈਨ ਇਨ ਹੋ।
+  registrations:
+    new:
+      tagline: ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ।
+      name: ਨਾਮ
+      email: ਈਮੇਲ
+      password: ਪਾਸਵਰਡ
+      confirm_password: ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ
+      sign_up: ਸਾਈਨ ਅੱਪ
+      have_account: ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?
+      sign_in: ਸਾਈਨ ਇਨ
+  account:
+    edit:
+      title: ਖਾਤਾ ਸੈਟਿੰਗਾਂ
+      change_password: ਪਾਸਵਰਡ ਬਦਲੋ
+      set_password: ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ
+      set_password_hint: ਪਾਸਵਰਡ ਜੋੜੋ ਤਾਂ ਜੋ ਤੁਸੀਂ ਈਮੇਲ ਨਾਲ ਵੀ ਸਾਈਨ ਇਨ ਕਰ ਸਕੋ।
+      current_password: ਮੌਜੂਦਾ ਪਾਸਵਰਡ
+      current_password_incorrect: ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਗਲਤ ਹੈ।
+      new_password: ਨਵਾਂ ਪਾਸਵਰਡ
+      confirm_password: ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ
+      update_password: ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਕਰੋ
+      password_blank: ਨਵਾਂ ਪਾਸਵਰਡ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦਾ।
+      password_too_short: ਨਵਾਂ ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+      password_mismatch: ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।
+      password_updated: ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।
+      change_email: ਈਮੇਲ ਬਦਲੋ
+      current_email: ਮੌਜੂਦਾ ਈਮੇਲ
+      new_email: ਨਵੀਂ ਈਮੇਲ
+      update_email: ਈਮੇਲ ਅੱਪਡੇਟ ਕਰੋ
+      email_blank: ਈਮੇਲ ਖਾਲੀ ਨਹੀਂ ਹੋ ਸਕਦੀ।
+      email_same: ਇਹ ਪਹਿਲਾਂ ਤੋਂ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਈਮੇਲ ਹੈ।
+      email_taken: ਇਹ ਈਮੇਲ ਪਹਿਲਾਂ ਤੋਂ ਵਰਤੋਂ ਵਿੱਚ ਹੈ।
+      email_confirmation_sent: "%{email} ਤੇ ਪੁਸ਼ਟੀ ਈਮੇਲ ਭੇਜੀ ਗਈ। ਆਪਣਾ ਇਨਬਾਕਸ ਚੈੱਕ
+        ਕਰੋ।"
+      email_pending: "%{email} ਲਈ ਪੁਸ਼ਟੀ ਬਕਾਇਆ ਹੈ। ਆਪਣਾ ਇਨਬਾਕਸ ਚੈੱਕ ਕਰੋ।"
+      email_changed: ਈਮੇਲ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।
+      delete_account: ਖਾਤਾ ਮਿਟਾਓ
+      delete_warning: ਇਹ ਤੁਹਾਡਾ ਖਾਤਾ, ਕਾਰੋਬਾਰ ਅਤੇ ਸਾਰਾ ਸੰਬੰਧਿਤ ਡਾਟਾ ਸਥਾਈ ਤੌਰ ਤੇ ਮਿਟਾ
+        ਦੇਵੇਗਾ। ਇਹ ਕਾਰਵਾਈ ਵਾਪਸ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।
+      delete_confirm: ਕੀ ਤੁਸੀਂ ਪੱਕੇ ਹੋ? ਇਹ ਤੁਹਾਡਾ ਖਾਤਾ ਅਤੇ ਸਾਰਾ ਡਾਟਾ ਸਥਾਈ ਤੌਰ ਤੇ ਮਿਟਾ
+        ਦੇਵੇਗਾ।
+      delete_password_incorrect: ਪਾਸਵਰਡ ਗਲਤ ਹੈ।
+      account_deleted: ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ।
+      admin_email_locked: ਐਡਮਿਨ ਈਮੇਲ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: ਕਾਰੋਬਾਰ
+      conversations:
+        one: "%{count} ਗੱਲਬਾਤ"
+        other: "%{count} ਗੱਲਬਾਤਾਂ"
+    show:
+      owner: 'ਮਾਲਕ:'
+      language: 'ਭਾਸ਼ਾ:'
+      channel: 'ਚੈਨਲ:'
+      notification_channel: 'ਸੂਚਨਾ ਚੈਨਲ:'
+      phone: 'ਫ਼ੋਨ:'
+      notification_number: 'ਸੂਚਨਾ ਨੰਬਰ:'
+      timezone: 'ਸਮਾਂ ਖੇਤਰ:'
+      daily_remaining: 'ਰੋਜ਼ਾਨਾ AI ਵਰਤੋਂ ਬਾਕੀ:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: AI ਨਾਲ ਸੋਧੋ
+      kb_empty: ਤੁਹਾਡਾ ਕਾਰੋਬਾਰੀ ਗਿਆਨ ਅਧਾਰ ਖਾਲੀ ਹੈ। Dashi ਨੂੰ ਗਾਹਕਾਂ ਨੂੰ ਜਵਾਬ ਦੇਣ ਲਈ
+        ਇਸਦੀ ਲੋੜ ਹੈ।
+      platform_connections: ਪਲੇਟਫਾਰਮ ਕਨੈਕਸ਼ਨ
+      platform_connections_subtitle: ਆਪਣੇ ਸੋਸ਼ਲ ਪਲੇਟਫਾਰਮ ਜੋੜੋ ਤਾਂ ਜੋ Dashi ਗਾਹਕ ਸੁਨੇਹੇ
+        ਪ੍ਰਾਪਤ ਕਰ ਸਕੇ ਅਤੇ ਜਵਾਬ ਦੇ ਸਕੇ।
+      comments: ਟਿੱਪਣੀਆਂ
+      no_comments: ਅਜੇ ਕੋਈ ਟਿੱਪਣੀਆਂ ਨਹੀਂ।
+      instagram_dms: Instagram ਸੁਨੇਹੇ
+      connected: ਜੁੜਿਆ
+      disconnect_instagram: Instagram ਡਿਸਕਨੈਕਟ ਕਰਨਾ ਹੈ?
+      instagram_connect_prompt: ਆਪਣਾ Instagram ਪ੍ਰੋਫੈਸ਼ਨਲ ਖਾਤਾ (ਬਿਜ਼ਨਸ ਜਾਂ ਕ੍ਰਿਏਟਰ)
+        ਜੋੜੋ।
+      connect_instagram: Instagram ਜੋੜੋ
+      google_business: Google ਕਾਰੋਬਾਰੀ ਪ੍ਰੋਫ਼ਾਈਲ
+      disconnect_google: Google Business Profile ਡਿਸਕਨੈਕਟ ਕਰਨਾ ਹੈ?
+      connect_google: Google ਜੋੜੋ
+      messages: ਸੁਨੇਹੇ
+      google_reviews: Google ਸਮੀਖਿਆਵਾਂ
+      no_messages: ਅਜੇ ਕੋਈ ਸੁਨੇਹੇ ਨਹੀਂ।
+      no_reviews: ਅਜੇ ਕੋਈ ਸਮੀਖਿਆਵਾਂ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਈਆਂ। ਸਮੀਖਿਆਵਾਂ ਹਰ 15 ਮਿੰਟਾਂ ਵਿੱਚ
+        ਆਪਣੇ ਆਪ ਖਿੱਚੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+      connect_google_reviews: ਸਮੀਖਿਆਵਾਂ ਦੇਖਣ ਲਈ Google Business Profile ਜੋੜੋ।
+      reply_all_reviews:
+        one: 1 ਅਣ-ਉੱਤਰਿਤ ਸਮੀਖਿਆ ਦਾ ਜਵਾਬ ਦਿਓ
+        other: "%{count} ਅਣ-ਉੱਤਰਿਤ ਸਮੀਖਿਆਵਾਂ ਦਾ ਜਵਾਬ ਦਿਓ"
+      bulk_reply_confirm: ਇਹ ਸਾਰੀਆਂ ਅਣ-ਉੱਤਰਿਤ ਸਮੀਖਿਆਵਾਂ ਲਈ ਆਪਣੇ ਆਪ ਜਵਾਬ ਤਿਆਰ ਕਰੇਗਾ ਅਤੇ ਪੋਸਟ ਕਰੇਗਾ। ਹਰ ਜਵਾਬ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਮੰਗੇ ਬਿਨਾਂ ਭੇਜਿਆ ਜਾਵੇਗਾ। ਇਸ ਵਿੱਚ ਕੁਝ ਮਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ। ਜਾਰੀ ਰੱਖਣਾ ਹੈ?
+      recent_activity: ਹਾਲੀਆ ਗਤੀਵਿਧੀ
+    edit:
+      title: "%{name} ਸੋਧੋ"
+      business_info: ਕਾਰੋਬਾਰ ਜਾਣਕਾਰੀ
+      notifications: ਸੂਚਨਾਵਾਂ
+      contact_details: ਸੰਪਰਕ ਵੇਰਵੇ
+      channel_needs_sms: ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ — ਹੇਠਾਂ ਸੰਪਰਕ ਵੇਰਵਿਆਂ ਵਿੱਚ SMS ਨੰਬਰ ਜੋੜੋ।
+      channel_needs_whatsapp: ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ — ਹੇਠਾਂ ਸੰਪਰਕ ਵੇਰਵਿਆਂ ਵਿੱਚ WhatsApp ਨੰਬਰ ਜੋੜੋ।
+      channel_needs_telegram: ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ — ਹੇਠਾਂ ਸੰਪਰਕ ਵੇਰਵਿਆਂ ਵਿੱਚ Telegram ਲਿੰਕ ਕਰੋ।
+      notification_language: ਸੂਚਨਾ ਭਾਸ਼ਾ
+      notification_channel: ਸੂਚਨਾ ਚੈਨਲ
+      sms_number: SMS ਨੰਬਰ
+      whatsapp_number: WhatsApp ਨੰਬਰ
+      telegram_status: Telegram
+      telegram_linked: ਜੁੜਿਆ
+      telegram_not_linked: ਨਹੀਂ ਜੁੜਿਆ
+      telegram_relink: Telegram ਜੋੜੋ
+      telegram_unlink: ਅਨਲਿੰਕ
+      telegram_unlink_confirm: ਇਹ Telegram ਖਾਤਾ ਅਨਲਿੰਕ ਕਰਨਾ ਹੈ? ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਕੋਈ
+        ਹੋਰ ਜੋੜ ਸਕਦੇ ਹੋ।
+      telegram_unlinked: Telegram ਖਾਤਾ ਅਨਲਿੰਕ ਹੋ ਗਿਆ।
+      telegram_channel_warning: Telegram ਜੋੜੇ ਬਿਨਾਂ ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ!
+      telegram_unlink_disabled_tip: ਅਨਲਿੰਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੂਚਨਾ ਚੈਨਲ ਬਦਲੋ
+      telegram_unlink_blocked: Telegram ਅਨਲਿੰਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਜਦੋਂ ਇਹ ਤੁਹਾਡਾ ਸਰਗਰਮ
+        ਸੂਚਨਾ ਚੈਨਲ ਹੈ।
+      sms_channel_warning: SMS ਨੰਬਰ ਤੋਂ ਬਿਨਾਂ ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ!
+      sms_us_only_warning: SMS ਸੂਚਨਾਵਾਂ ਸਿਰਫ਼ ਅਮਰੀਕੀ ਫ਼ੋਨ ਨੰਬਰਾਂ (+1) ਲਈ ਉਪਲਬਧ ਹਨ। ਅੰਤਰਰਾਸ਼ਟਰੀ ਨੰਬਰਾਂ ਲਈ ਕਿਰਪਾ ਕਰਕੇ WhatsApp ਜਾਂ Telegram ਵਰਤੋ।
+      whatsapp_channel_warning: WhatsApp ਨੰਬਰ ਤੋਂ ਬਿਨਾਂ ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ!
+      phone_format_hint: ਦੇਸ਼ ਕੋਡ ਨਾਲ ਵੈਧ ਫ਼ੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ (ਜਿਵੇਂ +1 555 123 4567)
+      notifications_enabled: ਪੁਸ਼ ਸੂਚਨਾਵਾਂ
+      notifications_enabled_hint: ਜਦੋਂ ਕਿਸੇ ਡਰਾਫ਼ਟ ਨੂੰ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਦੀ ਲੋੜ ਹੋਵੇ ਤਾਂ SMS, WhatsApp ਜਾਂ Telegram ਅਲਰਟ ਪ੍ਰਾਪਤ ਕਰੋ।
+      notifications_off_warning: ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ। ਕੁਝ ਗਤੀਵਿਧੀਆਂ ਲਈ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਚਾਹੀਦੀ ਹੈ — ਡੈਸ਼ਬੋਰਡ ਨਿਯਮਿਤ ਤੌਰ 'ਤੇ ਚੈੱਕ ਕਰੋ ਜਾਂ ਸੂਚਨਾਵਾਂ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ।
+      auto_reply: AI ਆਟੋ-ਰਿਪਲਾਈ
+      auto_reply_hint: ਚਾਲੂ ਹੋਣ ਤੇ, Dashi ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਕੀਤੇ ਬਿਨਾਂ AI ਦੁਆਰਾ
+        ਤਿਆਰ ਕੀਤੇ ਜਵਾਬ ਆਪਣੇ ਆਪ ਭੇਜ ਦੇਵੇਗਾ।
+      auto_reply_facebook: Facebook ਸੁਨੇਹਿਆਂ ਦਾ ਆਟੋ-ਰਿਪਲਾਈ
+      auto_reply_instagram: Instagram ਸੁਨੇਹਿਆਂ ਦਾ ਆਟੋ-ਰਿਪਲਾਈ
+      auto_reply_google: Google ਸਮੀਖਿਆਵਾਂ ਦਾ ਆਟੋ-ਰਿਪਲਾਈ
+      require_booking_approval: ਬੁਕਿੰਗ ਲਈ ਮਨਜ਼ੂਰੀ ਲਾਜ਼ਮੀ ਕਰੋ
+      require_booking_approval_hint: ਚਾਲੂ ਹੋਣ ਤੇ, Dashi ਬੁਕਿੰਗ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਮੰਗੇਗਾ — ਭਾਵੇਂ ਆਟੋ-ਰਿਪਲਾਈ ਚਾਲੂ ਹੋਵੇ।
+      temporary_notes: ਅਸਥਾਈ ਨੋਟ
+      temporary_notes_hint: ਸਮੇਂ-ਸੰਵੇਦਨਸ਼ੀਲ ਸਥਿਤੀਆਂ (ਸਟਾਕ ਵਿੱਚ ਨਹੀਂ, ਪੂਰੀ ਤਰ੍ਹਾਂ ਬੁੱਕ, ਅਸਥਾਈ ਬੰਦ)। AI ਜਦੋਂ ਗਾਹਕਾਂ ਨੂੰ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਗਿਆਨ ਅਧਾਰ ਤੋਂ ਪਹਿਲਾਂ ਆਉਂਦੇ ਹਨ। ਲਾਗੂ ਨਾ ਹੋਣ ਤੇ ਹਟਾਓ।
+      temporary_notes_placeholder: "- ਕਿੰਗ ਕ੍ਰੈਬ 31 ਮਾਰਚ ਤੱਕ ਉਪਲਬਧ ਨਹੀਂ\n- 23 ਮਾਰਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬੁੱਕ\n- 25-28 ਮਾਰਚ ਮੁਰੰਮਤ ਲਈ ਬੰਦ"
+      clear_temporary_notes: ਸਭ ਸਾਫ਼ ਕਰੋ
+      clear_temporary_notes_confirm: ਸਾਰੇ ਅਸਥਾਈ ਨੋਟ ਹਟਾਉਣੇ ਹਨ?
+      social_pages: ਸੋਸ਼ਲ ਮੀਡੀਆ ਪੇਜ
+      social_pages_hint: ਕਰਾਸ-ਪੋਸਟਿੰਗ ਲਈ ਆਪਣੇ Facebook ਪੇਜ ਅਤੇ Instagram ਖਾਤੇ ਸ਼ਾਮਲ
+        ਕਰੋ। OAuth ਰਾਹੀਂ ਸ਼ਾਮਲ ਕੀਤੇ ਪੇਜ ਸਿੱਧੇ ਪੋਸਟ ਕਰ ਸਕਦੇ ਹਨ।
+      facebook_pages: Facebook ਪੇਜ
+      instagram_accounts: Instagram ਖਾਤੇ
+      select_timezone: "-- ਸਮਾਂ ਖੇਤਰ ਚੁਣੋ --"
+      message_consent: ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਸੁਰੱਖਿਅਤ ਕਰਕੇ, ਤੁਸੀਂ Dashi ਤੋਂ SMS ਜਾਂ WhatsApp
+        ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਸਹਿਮਤ ਹੁੰਦੇ ਹੋ, ਜਿਸ ਵਿੱਚ AI-ਡਰਾਫ਼ਟ ਜਵਾਬ ਸੂਚਨਾਵਾਂ ਸ਼ਾਮਲ
+        ਹਨ। ਸੁਨੇਹਾ ਅਤੇ ਡੇਟਾ ਦਰਾਂ ਲਾਗੂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਆਪਣਾ ਨੰਬਰ ਹਟਾ
+        ਕੇ ਔਪਟ ਆਊਟ ਕਰ ਸਕਦੇ ਹੋ।
+      auto_reply_off: ਬੰਦ
+      auto_reply_off_hint: ਜਵਾਬ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਡਰਾਫ਼ਟ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਲਈ ਭੇਜੋ।
+      auto_reply_confident: ਜਦੋਂ ਭਰੋਸਾ ਹੋਵੇ
+      auto_reply_confident_hint: ਜਦੋਂ AI ਨੂੰ ਭਰੋਸਾ ਹੋਵੇ ਤਾਂ ਆਟੋ-ਜਵਾਬ। ਅਨਿਸ਼ਚਿਤ ਹੋਣ
+        ਜਾਂ ਜਵਾਬ ਗਿਆਨ ਅਧਾਰ ਵਿੱਚ ਨਾ ਹੋਣ ਤੇ ਪਹਿਲਾਂ ਪੁੱਛੋ।
+      auto_reply_all: ਹਮੇਸ਼ਾ
+      auto_reply_all_hint: ਬਿਨਾਂ ਪੁੱਛੇ ਹਰ ਸੁਨੇਹੇ ਦਾ ਆਟੋ-ਜਵਾਬ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਡੈਸ਼ਬੋਰਡ
+        ਤੇ ਭੇਜੇ ਗਏ ਜਵਾਬ ਦੇਖ ਸਕਦੇ ਹੋ।
+  conversations:
+    index:
+      title: ਗੱਲਬਾਤਾਂ
+      subtitle: ਤੁਹਾਡੇ ਅਤੇ ਤੁਹਾਡੇ ਗਾਹਕਾਂ ਵਿਚਕਾਰ ਗੱਲਬਾਤ ਦਾ ਪੂਰਾ ਇਤਿਹਾਸ।
+      customer: ਗਾਹਕ
+      business: ਕਾਰੋਬਾਰ
+      platform: ਪਲੇਟਫਾਰਮ
+      status: ਸਥਿਤੀ
+      messages: ਸੁਨੇਹੇ
+      last_activity: ਆਖਰੀ ਗਤੀਵਿਧੀ
+      no_conversations: ਅਜੇ ਕੋਈ ਗੱਲਬਾਤ ਨਹੀਂ।
+      unknown: ਅਣਜਾਣ
+    show:
+      owner_edit: ਮਾਲਕ ਦੀ ਸੋਧ
+  cross_posts:
+    index:
+      title: ਕਰਾਸ ਪੋਸਟਾਂ
+      subtitle: ਇੰਪੋਰਟ ਕੀਤੀਆਂ ਪੋਸਟਾਂ ਜੋ ਹੋਰ ਸੋਸ਼ਲ ਪਲੇਟਫਾਰਮਾਂ ਤੇ ਦੁਬਾਰਾ ਪੋਸਟ ਕੀਤੀਆਂ
+        ਜਾ ਸਕਦੀਆਂ ਹਨ।
+      empty: ਅਜੇ ਕੋਈ ਸਮੱਗਰੀ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਈ।
+      empty_hint: ਆਪਣੀਆਂ ਪੋਸਟਾਂ ਇੰਪੋਰਟ ਕਰਨ ਲਈ Dashi Content Bridge ਐਕਸਟੈਂਸ਼ਨ ਵਰਤੋ।
+      extension_required: Dashi Content Bridge ਨਹੀਂ ਲੱਭੀ
+      extension_hint: ਆਪਣੀਆਂ ਸੋਸ਼ਲ ਮੀਡੀਆ ਪੋਸਟਾਂ ਲਈ "ਬ੍ਰਾਊਜ਼ਰ ਰਾਹੀਂ ਪੋਸਟ ਕਰੋ" ਫੀਚਰ
+        ਚਾਲੂ ਕਰਨ ਲਈ Chrome ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ।
+      install_extension: ਐਕਸਟੈਂਸ਼ਨ ਇੰਸਟਾਲ ਕਰੋ
+    show:
+      delete_confirm: ਇਹ ਸਮੱਗਰੀ ਅਤੇ ਇਸ ਦੇ ਸਾਰੇ ਅਨੁਕੂਲਨ ਮਿਟਾਉਣੇ ਹਨ?
+      status: 'ਸਥਿਤੀ:'
+      type: 'ਕਿਸਮ:'
+      platform: 'ਪਲੇਟਫਾਰਮ:'
+      source: 'ਸਰੋਤ:'
+      original_post: ਅਸਲ ਪੋਸਟ
+      parsed_content: ਪਾਰਸ ਕੀਤੀ ਸਮੱਗਰੀ
+      author: 'ਲੇਖਕ:'
+      parsing: ਸਮੱਗਰੀ ਪਾਰਸ ਹੋ ਰਹੀ ਹੈ...
+      parse_failed: ਪਾਰਸ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ। ਤੁਸੀਂ API ਤੋਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।
+      media: ਮੀਡੀਆ
+      no_media: ਕੋਈ ਮੀਡੀਆ ਨਹੀਂ।
+      adaptations: ਅਨੁਕੂਲਨ
+      no_adaptations: ਅਜੇ ਕੋਈ ਅਨੁਕੂਲਨ ਨਹੀਂ। ਅਨੁਕੂਲਨ ਬਣਾਉਣ ਲਈ ਉੱਪਰ ਦਿੱਤੇ ਬਟਨ ਵਰਤੋ।
+    item_card:
+      importing: ਇੰਪੋਰਟ ਹੋ ਰਿਹਾ ਹੈ
+      processing: "%{platform} ਸਮੱਗਰੀ ਪ੍ਰੋਸੈੱਸ ਹੋ ਰਹੀ ਹੈ..."
+      untitled: ਬਿਨਾਂ ਸਿਰਲੇਖ
+      failed: ਅਸਫਲ
+      parsed: ਪਾਰਸ ਹੋਇਆ
+      no_adaptations: ਕੋਈ ਅਨੁਕੂਲਨ ਨਹੀਂ
+    facebook_card:
+      active_page: 'ਸਰਗਰਮ ਪੇਜ:'
+      active_page_hint: Dashi ਇਸ ਪੇਜ 'ਤੇ ਭੇਜੇ ਗਏ ਸੁਨੇਹਿਆਂ ਦੀ ਨਿਗਰਾਨੀ ਕਰਦਾ ਹੈ ਅਤੇ ਜਵਾਬ
+        ਦਿੰਦਾ ਹੈ
+      disconnect_confirm: Facebook ਡਿਸਕਨੈਕਟ ਕਰਨਾ ਹੈ? ਇਹ Instagram ਵੀ ਡਿਸਕਨੈਕਟ ਕਰ ਦੇਵੇਗਾ।
+      connect_facebook: Facebook ਜੋੜੋ
+      page_id: ਪੇਜ ID
+    adaptation_card:
+      tiktok_video_only: TikTok ਸਿਰਫ਼ ਵੀਡੀਓ ਪੋਸਟਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+      adapting: "%{platform} ਲਈ ਢਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ..."
+      reel_title: Reel ਸਿਰਲੇਖ
+      your_edit: ਤੁਹਾਡੀ ਸੋਧ
+      not_connected: ਕੋਈ %{platform} ਖਾਤਾ ਜੁੜਿਆ ਨਹੀਂ।
+      adapt_to_english: ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਢਾਲੋ
+      post_to: "%{platform} ਤੇ ਪੋਸਟ ਕਰੋ"
+      edit_text: ਢਾਲਿਆ ਟੈਕਸਟ ਸੋਧੋ
+    publish:
+      not_ready: ਅਨੁਕੂਲਨ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਲਈ ਤਿਆਰ ਨਹੀਂ ਹੈ।
+      started: "%{platform} ਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਿਹਾ ਹੈ..."
+  media_items:
+    index:
+      title: ਮੀਡੀਆ ਲਾਇਬ੍ਰੇਰੀ
+      subtitle: ਜਨਰੇਟ ਕੀਤੀਆਂ ਪੋਸਟਾਂ ਬਣਾਉਂਦੇ ਸਮੇਂ ਵਰਤਣ ਲਈ ਇੱਥੇ ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਕਰੋ।
+      upload_label: ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਕਰੋ
+      upload_hint: ਡੁਪਲੀਕੇਟ ਤਸਵੀਰਾਂ ਆਪਣੇ ਆਪ ਛੱਡ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+      empty: ਅਜੇ ਕੋਈ ਤਸਵੀਰਾਂ ਨਹੀਂ।
+      empty_hint: ਆਪਣੀ ਮੀਡੀਆ ਲਾਇਬ੍ਰੇਰੀ ਬਣਾਉਣ ਲਈ ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਕਰੋ।
+      clear_selection: ਸਾਫ਼ ਕਰੋ
+      confirm_bulk_delete: ਇਹ ਤਸਵੀਰਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।
+      previous: ਪਿਛਲਾ
+      next: ਅਗਲਾ
+    item_card:
+      analyzed: ਵਿਸ਼ਲੇਸ਼ਣ ਕੀਤਾ
+      used:
+        one: "%{count} ਵਾਰ ਵਰਤਿਆ"
+        other: "%{count} ਵਾਰ ਵਰਤਿਆ"
+      posted:
+        one: "%{count} ਵਾਰ ਪੋਸਟ ਕੀਤਾ"
+        other: "%{count} ਵਾਰ ਪੋਸਟ ਕੀਤਾ"
+      delete_confirm: ਇਹ ਤਸਵੀਰ ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ ਮਿਟਾਉਣੀ ਹੈ?
+    flash:
+      uploaded:
+        one: "%{count} ਤਸਵੀਰ ਅੱਪਲੋਡ ਹੋਈ।"
+        other: "%{count} ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਹੋਈਆਂ।"
+      duplicates_skipped:
+        one: "%{count} ਡੁਪਲੀਕੇਟ ਛੱਡੀ ਗਈ।"
+        other: "%{count} ਡੁਪਲੀਕੇਟ ਛੱਡੀਆਂ ਗਈਆਂ।"
+      deleted: ਤਸਵੀਰ ਮਿਟਾਈ ਗਈ।
+      bulk_deleted:
+        one: "%{count} ਤਸਵੀਰ ਮਿਟਾਈ ਗਈ।"
+        other: "%{count} ਤਸਵੀਰਾਂ ਮਿਟਾਈਆਂ ਗਈਆਂ।"
+      no_files: ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫਾਈਲ ਚੁਣੋ।
+      no_selection: ਕੋਈ ਤਸਵੀਰਾਂ ਨਹੀਂ ਚੁਣੀਆਂ।
+      upload_errors:
+        one: "%{count} ਫਾਈਲ ਪ੍ਰਮਾਣਿਕਤਾ ਵਿੱਚ ਅਸਫਲ।"
+        other: "%{count} ਫਾਈਲਾਂ ਪ੍ਰਮਾਣਿਕਤਾ ਵਿੱਚ ਅਸਫਲ।"
+  generated_posts:
+    index:
+      title: ਜਨਰੇਟ ਕੀਤੀਆਂ ਪੋਸਟਾਂ
+      subtitle: ਤੁਹਾਡੀਆਂ ਤਸਵੀਰਾਂ ਤੋਂ ਬਣਾਈਆਂ AI-ਜਨਰੇਟ ਕੀਤੀਆਂ ਪੋਸਟਾਂ।
+      new_post: ਨਵੀਂ ਪੋਸਟ
+      create_title: ਬਣਾਓ
+      quick_video: ਤੇਜ਼ ਵੀਡੀਓ
+      quick_photo: ਤੇਜ਼ ਫੋਟੋ
+      custom_post: ਕਸਟਮ ਪੋਸਟ
+      your_posts: ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ
+      empty: ਅਜੇ ਕੋਈ ਪੋਸਟਾਂ ਨਹੀਂ।
+      empty_hint: AI ਦੁਆਰਾ ਤਿਆਰ ਸਮੱਗਰੀ ਬਣਾਉਣ ਲਈ ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਕਰੋ।
+    new:
+      title: ਨਵੀਂ ਪੋਸਟ
+      title_label: ਸਿਰਲੇਖ (ਵਿਕਲਪਿਕ)
+      title_placeholder: ਆਪਣੀ ਪੋਸਟ ਨੂੰ ਨਾਮ ਦਿਓ...
+      content_type: ਸਮੱਗਰੀ ਦੀ ਕਿਸਮ
+      content_types:
+        slideshow: ਸਲਾਈਡਸ਼ੋ ਵੀਡੀਓ
+        photo_post: ਫੋਟੋ ਪੋਸਟ
+        ai_video: AI ਵੀਡੀਓ
+      platform: ਨਿਸ਼ਾਨਾ ਪਲੇਟਫਾਰਮ
+      select_photos: ਤਸਵੀਰਾਂ
+      upload_auto_save: ਅੱਪਲੋਡ ਤੁਹਾਡੀ ਮੀਡੀਆ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਸੇਵ ਹੁੰਦੇ ਹਨ ਅਤੇ ਆਪਣੇ ਆਪ
+        ਚੁਣੇ ਜਾਂਦੇ ਹਨ।
+      uploaded_message: ਤਸਵੀਰ(ਾਂ) ਅੱਪਲੋਡ ਹੋਈਆਂ।
+      upload_limit_message: "ਇੱਕ ਵਾਰ ਵਿੱਚ ਸਿਰਫ਼ ਪਹਿਲੀਆਂ 8 ਤਸਵੀਰਾਂ ਹੀ ਅੱਪਲੋਡ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।"
+      duplicates_skipped: ਡੁਪਲੀਕੇਟ ਪਹਿਲਾਂ ਤੋਂ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਹਨ — ਛੱਡੀਆਂ ਗਈਆਂ।
+      or_pick_existing: 'ਜਾਂ ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ ਤੋਂ ਚੁਣੋ:'
+      photos_hint: ਸਲਾਈਡਸ਼ੋ ਵੀਡੀਓ ਲਈ 5-20 ਤਸਵੀਰਾਂ ਵਧੀਆ ਹਨ — AI ਸਭ ਤੋਂ ਵਧੀਆ ਚੁਣੇਗਾ।
+        ਫੋਟੋ ਪੋਸਟਾਂ ਲਈ ਕੋਈ ਵੀ ਗਿਣਤੀ ਹੋ ਸਕਦੀ ਹੈ।
+      load_more: ਹੋਰ ਲੋਡ ਕਰੋ
+      no_media: ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਅਜੇ ਕੋਈ ਤਸਵੀਰਾਂ ਨਹੀਂ। ਉੱਪਰ ਕੁਝ ਅੱਪਲੋਡ ਕਰੋ।
+      prompt_label: ਕਸਟਮ ਪ੍ਰੌਂਪਟ (ਵਿਕਲਪਿਕ)
+      prompt_placeholder: ਜਿਵੇਂ ਸਾਡੇ ਨਵੇਂ ਮੀਨੂ ਆਈਟਮਾਂ ਤੇ ਧਿਆਨ ਦਿਓ, ਨਿੱਘਾ ਆਰਾਮਦਾਇਕ
+        ਮਾਹੌਲ ਵਰਤੋ...
+      prompt_hint: ਜੇ ਦਿੱਤਾ ਗਿਆ ਤਾਂ AI ਇਸ ਨੂੰ ਸਮੱਗਰੀ ਦੀ ਅਗਵਾਈ ਲਈ ਵਰਤੇਗਾ। ਖਾਲੀ ਛੱਡਣ
+        ਤੇ AI ਖੁਦ ਫੈਸਲਾ ਕਰੇਗਾ।
+      generate: ਪੋਸਟ ਤਿਆਰ ਕਰੋ
+    errors:
+      photos_required: ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਤਸਵੀਰ ਚੁਣੋ।
+      tiktok_no_photo_post: TikTok ਫੋਟੋ ਪੋਸਟਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦੀ
+        ਬਜਾਏ ਸਲਾਈਡਸ਼ੋ ਚੁਣੋ।
+      no_media: ਤੁਹਾਡੀ ਮੀਡੀਆ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਅਜੇ ਕੋਈ ਤਸਵੀਰਾਂ ਨਹੀਂ। ਪਹਿਲਾਂ ਕੁਝ ਅੱਪਲੋਡ
+        ਕਰੋ।
+    show:
+      delete_confirm: ਇਹ ਪੋਸਟ ਅਤੇ ਸਾਰੀ ਤਿਆਰ ਕੀਤੀ ਸਮੱਗਰੀ ਮਿਟਾਉਣੀ ਹੈ?
+      analyzing: ਤੁਹਾਡੀਆਂ ਤਸਵੀਰਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਹੋ ਰਿਹਾ ਹੈ...
+      planning: ਰਚਨਾ ਦੀ ਯੋਜਨਾਬੰਦੀ ਹੋ ਰਹੀ ਹੈ...
+      rendering: ਵੀਡੀਓ ਰੈਂਡਰ ਹੋ ਰਿਹਾ ਹੈ...
+      generation_failed: ਤਿਆਰ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ। ਦੁਬਾਰਾ ਤਿਆਰ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+      video_preview: ਵੀਡੀਓ ਝਲਕ
+      share_save_video: ਵੀਡੀਓ ਸਾਂਝਾ / ਸੇਵ ਕਰੋ
+      mobile_save_video_hint: ਸ਼ੇਅਰ ਸ਼ੀਟ ਵਰਤੋ ਅਤੇ ਜੇ Save Video ਦਿਖੇ ਤਾਂ ਉਸਨੂੰ ਚੁਣੋ।
+      output_images: ਤਿਆਰ ਕੀਤੀਆਂ ਤਸਵੀਰਾਂ
+      mobile_save_image_hint: ਚਿੱਤਰ ਨੂੰ ਕੈਮਰਾ ਰੋਲ ਵਿੱਚ ਸੇਵ ਕਰਨ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ।
+      download: MP4 ਡਾਊਨਲੋਡ ਕਰੋ
+      download_image: ਤਸਵੀਰ ਡਾਊਨਲੋਡ ਕਰੋ
+      photos: ਤਸਵੀਰਾਂ
+      platform_label: 'ਪਲੇਟਫਾਰਮ:'
+      content_type_label: 'ਕਿਸਮ:'
+      aspect_ratio: 'ਅਨੁਪਾਤ:'
+      music: 'ਸੰਗੀਤ:'
+      slides_label: 'ਸਲਾਈਡਾਂ:'
+      user_prompt: 'ਤੁਹਾਡਾ ਪ੍ਰੌਂਪਟ:'
+      caption_hashtags: ਕੈਪਸ਼ਨ ਅਤੇ ਹੈਸ਼ਟੈਗ
+      title_placeholder: ਸਿਰਲੇਖ (ਵੱਧ ਤੋਂ ਵੱਧ 20 ਅੱਖਰ)
+      hashtags_placeholder: "#ਹੈਸ਼ਟੈਗ1 #ਹੈਸ਼ਟੈਗ2 #ਹੈਸ਼ਟੈਗ3"
+      save_caption: ਸੇਵ ਕਰੋ
+      photo_analysis: ਤਸਵੀਰ ਵਿਸ਼ਲੇਸ਼ਣ
+      quality: ਗੁਣਵੱਤਾ
+      composition: ਯੋਜਨਾਬੱਧ ਰਚਨਾ
+      photo: ਤਸਵੀਰ
+      generate_other: ਹੋਰ ਪਲੇਟਫਾਰਮਾਂ ਲਈ ਤਿਆਰ ਕਰੋ
+      generate_other_hint: ਹੋਰ ਪਲੇਟਫਾਰਮਾਂ ਲਈ ਅਨੁਕੂਲ ਸਮੱਗਰੀ ਬਣਾਉਣ ਲਈ ਉਹੀ ਤਸਵੀਰਾਂ ਵਰਤੋ।
+      generate_for: "%{platform} ਲਈ ਤਿਆਰ ਕਰੋ"
+      post_share: ਪੋਸਟ ਅਤੇ ਸਾਂਝਾ ਕਰੋ
+      copy_caption: ਕੈਪਸ਼ਨ ਕਾਪੀ ਕਰੋ
+      copy_title: ਸਿਰਲੇਖ ਕਾਪੀ ਕਰੋ
+      copy_post_body: ਪੋਸਟ ਲਿਖਤ ਕਾਪੀ ਕਰੋ
+      copied: ਕਾਪੀ ਹੋ ਗਿਆ!
+      select_account: 'ਖਾਤੇ ਤੇ ਪੋਸਟ ਕਰੋ:'
+      post_directly: ਸਿੱਧੇ ਪੋਸਟ ਕਰੋ
+      publishing_btn: ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਿਹਾ ਹੈ...
+      publish_failed: 'ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨਾ ਅਸਫਲ:'
+      post_hint: ਸਮੱਗਰੀ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਕੈਪਸ਼ਨ ਪੇਸਟ ਕਰਕੇ ਆਪਣੇ ਪਲੇਟਫਾਰਮ ਤੇ ਪੋਸਟ ਕਰੋ।
+      revise_with_feedback: ਫੀਡਬੈਕ ਨਾਲ ਸੋਧੋ
+      feedback_placeholder: ਜਿਵੇਂ ਛੋਟਾ ਕਰੋ, ਤਸਵੀਰਾਂ 2 ਅਤੇ 3 ਬਦਲੋ, ਹੋਰ ਜ਼ੂਮ ਪ੍ਰਭਾਵ
+        ਵਰਤੋ...
+      revise: ਸੋਧੋ
+    item_card:
+      untitled: ਬਿਨਾਂ ਸਿਰਲੇਖ ਪੋਸਟ
+      photos: ਤਸਵੀਰਾਂ
+      slides: ਸਲਾਈਡਾਂ
+      analyzing: ਤਸਵੀਰਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਹੋ ਰਿਹਾ ਹੈ...
+      planning: ਰਚਨਾ ਦੀ ਯੋਜਨਾਬੰਦੀ ਹੋ ਰਹੀ ਹੈ...
+      rendering: ਵੀਡੀਓ ਰੈਂਡਰ ਹੋ ਰਿਹਾ ਹੈ...
+  onboarding:
+    notification_setup:
+      title: Dashi ਤੁਹਾਡੇ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰੇ?
+      subtitle: ਜਦੋਂ ਕੋਈ ਗਾਹਕ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਦਾ ਹੈ, Dashi ਜਵਾਬ ਦਾ ਖਰੜਾ
+        ਤਿਆਰ ਕਰਦਾ ਹੈ ਅਤੇ ਮਨਜ਼ੂਰੀ ਲਈ ਤੁਹਾਨੂੰ ਭੇਜਦਾ ਹੈ। ਚੁਣੋ ਕਿ ਤੁਸੀਂ ਇਹ ਸੂਚਨਾਵਾਂ ਕਿਵੇਂ
+        ਪ੍ਰਾਪਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ।
+      channel_label: ਪਸੰਦੀਦਾ ਚੈਨਲ
+      phone_label: ਫ਼ੋਨ ਨੰਬਰ
+      phone_placeholder: "+1 (555) 123-4567"
+      phone_hint: "ਦੇਸ਼ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ। Dashi ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਲਈ ਖਰੜਾ ਜਵਾਬ ਇੱਥੇ ਭੇਜੇਗਾ। SMS ਲਈ Dashi ਸਿਰਫ਼ ਅਮਰੀਕੀ ਨੰਬਰਾਂ (+1) ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ; ਅੰਤਰਰਾਸ਼ਟਰੀ ਨੰਬਰਾਂ ਲਈ WhatsApp ਵਰਤੋ।"
+      phone_required: ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ।
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: ਜਾਰੀ ਰੱਖੋ
+      telegram_link: ਆਪਣਾ Telegram ਜੋੜੋ
+      telegram_hint: Telegram ਖੋਲ੍ਹਣ ਅਤੇ ਆਪਣਾ ਖਾਤਾ ਜੋੜਨ ਲਈ ਹੇਠਾਂ ਬਟਨ ਦਬਾਓ।
+      telegram_linking: ਤੁਹਾਡੇ ਵੱਲੋਂ ਬੋਟ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਦੀ ਉਡੀਕ...
+      telegram_linked: Telegram ਜੁੜ ਗਿਆ!
+      skip: ਹੁਣ ਛੱਡੋ
+  business_assistant:
+    show:
+      title: ਕਾਰੋਬਾਰੀ ਸਹਾਇਕ
+      subtitle: ਆਪਣਾ ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ ਕਰੋ, ਅਸਥਾਈ ਨੋਟ ਜੋੜੋ, ਜਾਂ ਆਪਣੇ ਕਾਰੋਬਾਰ ਬਾਰੇ Dashi ਨੂੰ ਕੁਝ ਵੀ ਪੁੱਛੋ।
+      done: ਮੈਂ ਪੂਰਾ ਕਰ ਲਿਆ
+      back_to_dashboard: ਡੈਸ਼ਬੋਰਡ
+      dashi: Dashi
+      drop_file_here: ਆਪਣੀ ਫਾਈਲ ਇੱਥੇ ਛੱਡੋ
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: ਗੱਲਬਾਤ ਨਾਲ ਬਣ ਰਿਹਾ ਹੈ...
+      kb_empty: ਜਿਵੇਂ ਤੁਸੀਂ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿੰਦੇ ਹੋ, ਤੁਹਾਡਾ ਗਿਆਨ ਅਧਾਰ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗਾ।
+      tn_empty: ਅਜੇ ਕੋਈ ਅਸਥਾਈ ਨੋਟ ਨਹੀਂ ਹਨ।
+      reply_placeholder: ਜਵਾਬ ਦਿਓ...
+  message_actions:
+    ai_draft_reply: AI ਖਰੜਾ ਜਵਾਬ
+    sent: ਭੇਜਿਆ
+    direct_owner_reply: ਜਵਾਬ ਦਿੱਤਾ
+    approve_send: ਮਨਜ਼ੂਰ ਅਤੇ ਭੇਜੋ
+    edit_with_ai: AI ਨਾਲ ਸੋਧੋ
+    reject: ਰੱਦ ਕਰੋ
+    edit_draft: ਖਰੜਾ ਸੋਧੋ
+    edit_reply: ਜਵਾਬ ਸੋਧੋ
+    ai_feedback_prompt: AI ਨੂੰ ਦੱਸੋ ਕਿ ਜਵਾਬ ਨੂੰ ਕਿਵੇਂ ਸੁਧਾਰਨਾ ਹੈ
+    ai_feedback_placeholder: ਜਿਵੇਂ ਕਿ ਛੋਟਾ ਕਰੋ, ਸਾਡੇ ਵੀਕੈਂਡ ਦੇ ਸਮੇਂ ਜੋੜੋ...
+    redraft_with_ai: AI ਨਾਲ ਦੁਬਾਰਾ ਖਰੜਾ ਬਣਾਓ
+    generating_draft: ਖਰੜਾ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...
+    draft_ai_response: AI ਜਵਾਬ ਦਾ ਖਰੜਾ ਬਣਾਓ
+    delete_reply: ਜਵਾਬ ਮਿਟਾਓ
+    delete_reply_confirm: ਇਹ ਜਵਾਬ Google ਤੋਂ ਮਿਟਾਉਣਾ ਹੈ?
+    save_update_google: ਸੇਵ ਕਰੋ ਅਤੇ Google ਤੇ ਅੱਪਡੇਟ ਕਰੋ
+    retry_send: ਦੁਬਾਰਾ ਭੇਜੋ
+    bad_response: "ਮਾੜਾ ਜਵਾਬ? ਮੈਨੂੰ ਦੱਸੋ।"
+    bad_response_detail: "ਕੀ ਗਲਤ ਸੀ? (ਵਿਕਲਪਿਕ)"
+    bad_response_placeholder: "ਉਦਾ. ਬਹੁਤ ਰਸਮੀ, ਗਲਤ ਜਾਣਕਾਰੀ, ਸਵਾਲ ਦਾ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ..."
+    send_feedback: ਫੀਡਬੈਕ ਭੇਜੋ
+    feedback_sent: ਫੀਡਬੈਕ ਭੇਜਿਆ ਗਿਆ
+  google_location:
+    title: ਟਿਕਾਣਾ ਚੁਣੋ
+    subtitle: ਤੁਹਾਡੇ Google ਖਾਤੇ ਵਿੱਚ ਕਈ ਟਿਕਾਣੇ ਹਨ। %{name} ਨਾਲ ਜੋੜਨ ਲਈ ਇੱਕ ਚੁਣੋ।
+  admin:
+    dashboard:
+      title: ਐਡਮਿਨ ਡੈਸ਼ਬੋਰਡ
+      businesses: ਕਾਰੋਬਾਰ
+      name: ਨਾਮ
+      owner: ਮਾਲਕ
+      daily_limit: ਰੋਜ਼ਾਨਾ ਸੀਮਾ
+      view: ਦੇਖੋ
+    businesses:
+      daily_limit: ਰੋਜ਼ਾਨਾ AI ਸੀਮਾ
+      daily_limit_hint: ਅਸੀਮਤ ਲਈ 0 ਸੈੱਟ ਕਰੋ। ਇਹ ਇਸ ਕਾਰੋਬਾਰ ਲਈ ਪ੍ਰਤੀ ਦਿਨ AI ਕਾਲਾਂ ਦੀ
+        ਸੀਮਾ ਲਗਾਉਂਦਾ ਹੈ।
+      daily_remaining: ਅੱਜ ਬਾਕੀ
+      recent_usage: ਹਾਲੀਆ ਵਰਤੋਂ
+      time: ਸਮਾਂ
+      caller: ਕਾਲਰ
+      provider: ਪ੍ਰਦਾਤਾ
+      tokens: ਟੋਕਨ
+      cost: ਲਾਗਤ
+      latency: ਲੇਟੈਂਸੀ
+      no_usage: ਅਜੇ ਕੋਈ ਵਰਤੋਂ ਰਿਕਾਰਡ ਨਹੀਂ।
+      limit_updated: ਰੋਜ਼ਾਨਾ ਸੀਮਾ ਅੱਪਡੇਟ ਹੋ ਗਈ।
+      limit_update_failed: ਸੀਮਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ।
+    common:
+      calls_today: ਅੱਜ ਦੀਆਂ ਕਾਲਾਂ
+      cost_today: ਅੱਜ ਦੀ ਲਾਗਤ
+      calls_this_month: ਇਸ ਮਹੀਨੇ ਦੀਆਂ ਕਾਲਾਂ
+      cost_this_month: ਇਸ ਮਹੀਨੇ ਦੀ ਲਾਗਤ
+  platform_connections:
+    invalid_platform: ਅਵੈਧ ਪਲੇਟਫਾਰਮ।
+    blank_identifier: ਕਿਰਪਾ ਕਰਕੇ ਪੇਜ ID, ਹੈਂਡਲ, ਜਾਂ URL ਦਰਜ ਕਰੋ।
+    invalid_identifier: ਉਹ %{platform} ਪਛਾਣਕਰਤਾ ਸਮਝ ਨਹੀਂ ਆਇਆ। ਪੂਰਾ URL ਪੇਸਟ ਕਰਨ ਦੀ
+      ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+    connected: "%{platform} ਜੁੜ ਗਿਆ!"
+    already_connected: ਉਹ %{platform} ਪੇਜ ਪਹਿਲਾਂ ਹੀ ਜੁੜਿਆ ਹੋਇਆ ਹੈ।
+    disconnected: "%{platform} ਡਿਸਕਨੈਕਟ ਹੋ ਗਿਆ।"
+    updated: "%{platform} ਕਨੈਕਸ਼ਨ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।"
+    manual_badge: ਖੁਦ
+    oauth_badge: OAuth
+    default_badge: ਡਿਫ਼ਾਲਟ
+    add_manually: ਖੁਦ ਸ਼ਾਮਲ ਕਰੋ
+    add: ਸ਼ਾਮਲ ਕਰੋ
+    remove: ਹਟਾਓ
+    remove_confirm: ਇਹ ਕਨੈਕਸ਼ਨ ਹਟਾਉਣਾ ਹੈ?
+    remove_oauth_hint: ਇਹ ਕਨੈਕਸ਼ਨ ਹਟਾਉਣ ਲਈ, ਕਾਰੋਬਾਰ ਪੇਜ ਤੋਂ ਆਪਣਾ OAuth ਡਿਸਕਨੈਕਟ ਕਰੋ।
+    change: ਬਦਲੋ
+    select_page: "%{platform} ਪੇਜ ਚੁਣੋ"
+    select_page_hint: ਇਸ ਅਨੁਕੂਲਨ ਲਈ ਕਿਸ ਪੇਜ ਤੇ ਪੋਸਟ ਕਰਨਾ ਹੈ ਚੁਣੋ।
+    add_facebook_title: Facebook ਪੇਜ ਸ਼ਾਮਲ ਕਰੋ
+    add_facebook_hint: ਆਪਣੇ Facebook ਪੇਜ ਦਾ URL ਜਾਂ ਅੰਕੀ Page ID ਪੇਸਟ ਕਰੋ।
+    edit_facebook_title: Facebook ਪੇਜ ਸੋਧੋ
+    facebook_placeholder: https://facebook.com/81531376566572 or 81531376566572
+    add_instagram_title: Instagram ਖਾਤਾ ਸ਼ਾਮਲ ਕਰੋ
+    add_instagram_hint: ਆਪਣੇ Instagram ਪ੍ਰੋਫਾਈਲ ਦਾ URL ਜਾਂ ਹੈਂਡਲ ਪੇਸਟ ਕਰੋ।
+    edit_instagram_title: Instagram ਖਾਤਾ ਸੋਧੋ
+    instagram_placeholder: https://instagram.com/yourhandle or @yourhandle
+  flash:
+    not_found: ਪੰਨਾ ਨਹੀਂ ਮਿਲਿਆ।
+    sign_in_required: ਕਿਰਪਾ ਕਰਕੇ ਜਾਰੀ ਰੱਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।
+    not_authorized: ਅਧਿਕਾਰਤ ਨਹੀਂ।
+    access_denied: ਪਹੁੰਚ ਤੋਂ ਇਨਕਾਰ।
+    signed_in: "%{email} ਵਜੋਂ ਸਾਈਨ ਇਨ ਕੀਤਾ"
+    signed_out: ਸਾਈਨ ਆਊਟ ਹੋ ਗਿਆ
+    oauth_provider_hint: ਇਹ ਖਾਤਾ %{provider} ਸਾਈਨ-ਇਨ ਵਰਤਦਾ ਹੈ। ਹੇਠਾਂ "%{provider}
+      ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ" ਬਟਨ ਵਰਤੋ, ਜਾਂ ਖਾਤਾ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ।
+    invalid_credentials: ਅਵੈਧ ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ।
+    confirm_email_first: ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣੀ ਈਮੇਲ ਪੁਸ਼ਟੀ ਕਰੋ। ਨਵੀਂ ਪੁਸ਼ਟੀ ਈਮੇਲ
+      ਭੇਜੀ ਗਈ ਹੈ।
+    auth_failed: 'ਪ੍ਰਮਾਣੀਕਰਨ ਅਸਫਲ: %{message}'
+    qr_login_invalid: 'ਇਹ ਲੌਗਇਨ ਲਿੰਕ ਅਵੈਧ ਜਾਂ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ।'
+    invalid_confirmation_link: ਅਵੈਧ ਜਾਂ ਮਿਆਦ ਪੁੱਗੀ ਪੁਸ਼ਟੀ ਲਿੰਕ।
+    email_confirmed: ਈਮੇਲ ਪੁਸ਼ਟੀ ਹੋ ਗਈ! Dashi ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ।
+    check_email_confirm: ਆਪਣਾ ਖਾਤਾ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਆਪਣੀ ਈਮੇਲ ਚੈੱਕ ਕਰੋ।
+    business_updated: ਕਾਰੋਬਾਰ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।
+    bulk_reviews_started: "ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਅਣ-ਉੱਤਰਿਤ ਸਮੀਖਿਆਵਾਂ ਦਾ ਜਵਾਬ ਦਿੱਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
+    bulk_reviews_done: "ਹੋ ਗਿਆ! %{replied} ਸਮੀਖਿਆਵਾਂ ਦਾ ਜਵਾਬ ਦਿੱਤਾ (%{skipped} ਛੱਡੀਆਂ)।"
+    default_page_set: ਡਿਫ਼ਾਲਟ ਪੋਸਟਿੰਗ ਪੇਜ %{name} ਤੇ ਸੈੱਟ ਹੋ ਗਿਆ।
+    now_monitoring: 'ਹੁਣ ਨਿਗਰਾਨੀ ਹੋ ਰਹੀ ਹੈ: %{name}।'
+    similar_post_exists: ਹਾਲ ਹੀ ਵਿੱਚ ਇੱਕ ਮਿਲਦੀ-ਜੁਲਦੀ ਪੋਸਟ ਬਣਾਈ ਗਈ ਸੀ, ਇਸ ਲਈ ਅਸੀਂ ਉਹੀ ਖੋਲ੍ਹ ਦਿੱਤੀ।
+    marked_as_posted: ਪੋਸਟ ਕੀਤਾ ਵਜੋਂ ਨਿਸ਼ਾਨ ਲਗਾਇਆ ਗਿਆ।
+    message_not_pending: ਸੁਨੇਹਾ ਮਨਜ਼ੂਰੀ ਲਈ ਬਕਾਇਆ ਨਹੀਂ ਹੈ।
+    message_not_failed: ਸੁਨੇਹਾ ਅਸਫਲ ਨਹੀਂ ਹੋਇਆ।
+    retry_queued: ਦੁਬਾਰਾ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ...
+    response_approved: ਜਵਾਬ ਮਨਜ਼ੂਰ ਅਤੇ ਭੇਜਿਆ ਗਿਆ!
+    response_rejected: ਜਵਾਬ ਰੱਦ ਕੀਤਾ ਗਿਆ।
+    draft_requested: AI ਖਰੜੇ ਦੀ ਬੇਨਤੀ ਕੀਤੀ। ਕੁਝ ਸਕਿੰਟਾਂ ਵਿੱਚ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ।
+    reply_not_editable: ਜਵਾਬ ਸਿਰਫ਼ ਭੇਜਣ ਤੋਂ ਬਾਅਦ ਸੋਧਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+    reply_updated: ਜਵਾਬ ਅੱਪਡੇਟ ਹੋ ਗਿਆ!
+    reply_deleted: ਜਵਾਬ Google ਤੋਂ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ।
+    draft_updated: ਖਰੜਾ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।
+    draft_feedback_received: ਫੀਡਬੈਕ ਲਈ ਧੰਨਵਾਦ!
+    ai_redrafting: AI ਦੁਬਾਰਾ ਖਰੜਾ ਬਣਾ ਰਿਹਾ ਹੈ...
+    adapting_for: "%{platform} ਲਈ ਢਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ..."
+    content_deleted: ਸਮੱਗਰੀ ਮਿਟਾ ਦਿੱਤੀ ਗਈ।
+    adaptation_updated: "%{platform} ਅਨੁਕੂਲਨ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।"
+    business_ready: ਤੁਹਾਡੀ ਕਾਰੋਬਾਰੀ ਪ੍ਰੋਫਾਈਲ ਤਿਆਰ ਹੈ!
+    ai_temporarily_unavailable: ਵੱਧ ਮੰਗ ਕਾਰਨ AI ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਪਲਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+    facebook_connect_failed: Facebook ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+    facebook_token_failed: Facebook ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਟੋਕਨ ਅੱਪਗ੍ਰੇਡ ਅਸਫਲ ਰਿਹਾ।
+    facebook_no_pages: Facebook ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਕੋਈ ਪੇਜ ਨਹੀਂ ਮਿਲੇ।
+    facebook_connected: Facebook ਜੁੜ ਗਿਆ! %{count} ਪੇਜ ਜੋੜੇ ਗਏ।
+    facebook_disconnected: "%{count} Facebook ਕਨੈਕਸ਼ਨ ਡਿਸਕਨੈਕਟ ਕੀਤੇ।"
+    instagram_connect_failed: Instagram ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼
+      ਕਰੋ।
+    instagram_profile_failed: Instagram ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਪ੍ਰੋਫਾਈਲ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ।
+    instagram_connected: Instagram ਜੁੜ ਗਿਆ! @%{username}
+    instagram_no_connection: ਕੋਈ OAuth Instagram ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਮਿਲਿਆ।
+    instagram_disconnected: Instagram ਡਿਸਕਨੈਕਟ ਹੋ ਗਿਆ।
+    google_connect_failed: Google ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+    google_no_locations: Google ਜੋੜਨਾ ਅਸਫਲ ਰਿਹਾ। ਕੋਈ ਟਿਕਾਣੇ ਨਹੀਂ ਮਿਲੇ।
+    google_connected: Google Business Profile ਜੁੜ ਗਿਆ!
+    google_session_expired: ਸੈਸ਼ਨ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ Google ਦੁਬਾਰਾ ਜੋੜੋ।
+    google_location_not_found: ਟਿਕਾਣਾ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+    google_disconnected: "%{count} Google ਕਨੈਕਸ਼ਨ ਡਿਸਕਨੈਕਟ ਕੀਤੇ।"
+    post_generating: ਤੁਹਾਡੀ ਪੋਸਟ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ! ਤੁਸੀਂ ਇੱਥੇ ਤਰੱਕੀ ਦੇਖੋਗੇ।
+    post_deleted: ਪੋਸਟ ਮਿਟਾ ਦਿੱਤੀ ਗਈ।
+    post_regenerating: ਪੋਸਟ ਦੁਬਾਰਾ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ...
+    post_not_ready: ਪੋਸਟ ਦੁਬਾਰਾ ਤਿਆਰ ਕਰਨ ਲਈ ਤਿਆਰ ਨਹੀਂ ਹੈ।
+    post_generating_for: "%{platform} ਲਈ ਪੋਸਟ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ..."
+    caption_updated: ਕੈਪਸ਼ਨ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।
+    invalid_platform: ਅਵੈਧ ਪਲੇਟਫਾਰਮ।
+    publish_in_progress: ਪ੍ਰਕਾਸ਼ਨ ਪਹਿਲਾਂ ਤੋਂ ਚੱਲ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ।
+    publish_unsupported: ਸਿੱਧਾ ਪ੍ਰਕਾਸ਼ਨ ਸਿਰਫ਼ Facebook ਅਤੇ Instagram ਲਈ ਉਪਲਬਧ ਹੈ।
+    publish_no_oauth: ਸਿੱਧੇ ਪ੍ਰਕਾਸ਼ਨ ਲਈ OAuth ਕਨੈਕਸ਼ਨ ਲੋੜੀਂਦਾ ਹੈ।
+    post_publishing: "%{platform} ਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਿਹਾ ਹੈ..."
+  footer:
+    terms_of_service: ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ
+    privacy_policy: ਗੋਪਨੀਯਤਾ ਨੀਤੀ
+    contact: ਸੰਪਰਕ
+  kb_suggestions:
+    title: ਸੁਝਾਏ ਗਏ ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ
+    hint: AI ਨੇ ਤੁਹਾਡੇ ਸੰਪਾਦਿਤ ਜਵਾਬਾਂ ਵਿੱਚ ਸੁਧਾਰ ਲੱਭੇ ਹਨ। ਆਪਣੇ ਗਿਆਨ ਅਧਾਰ ਨੂੰ ਸਹੀ ਰੱਖਣ
+      ਲਈ ਉਹਨਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਲਾਗੂ ਕਰੋ।
+    accept: ਲਾਗੂ ਕਰੋ
+    reject: ਰੱਦ ਕਰੋ
+    accepted: ਗਿਆਨ ਅਧਾਰ ਅੱਪਡੇਟ ਲਾਗੂ ਕੀਤਾ ਗਿਆ।
+    rejected: ਸੁਝਾਅ ਰੱਦ ਕੀਤਾ ਗਿਆ।
+    accept_confirm: ਕੀ ਇਹ ਅੱਪਡੇਟ ਤੁਹਾਡੇ ਗਿਆਨ ਅਧਾਰ ਵਿੱਚ ਲਾਗੂ ਕਰਨਾ ਹੈ?
+    expired_title: ਮਿਆਦ ਪੁੱਗ ਚੁੱਕੇ ਸੁਝਾਅ (%{count})
+    expired_hint: ਇਹ ਸੁਝਾਅ ਸਮੇਂ ਸਿਰ ਮਨਜ਼ੂਰ ਨਾ ਹੋਣ ਕਾਰਨ ਮਿਆਦ ਪੁੱਗ ਗਈ। ਤੁਸੀਂ ਅਜੇ ਵੀ
+      ਇਹਨਾਂ ਨੂੰ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹੋ।

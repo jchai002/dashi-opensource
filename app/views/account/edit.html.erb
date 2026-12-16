@@ -1,0 +1,95 @@
+<div class="mb-6">
+  <h1 class="text-2xl font-bold"><%= t("account.edit.title") %></h1>
+</div>
+
+<div class="max-w-2xl space-y-8">
+
+  <% if current_business %>
+    <%# ── Usage and billing ── %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title text-lg"><%= t("billing.title") %></h2>
+        <p class="text-sm opacity-60"><%= t("billing.account_summary", plan: current_business.plan_tier.titleize) %></p>
+        <%= link_to t("billing.title"), billing_path, class: "btn btn-primary btn-sm w-fit" %>
+      </div>
+    </div>
+  <% end %>
+
+  <%# ── Change Email ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= t("account.edit.change_email") %></h2>
+      <p class="text-sm opacity-60"><%= t("account.edit.current_email") %>: <strong><%= current_user.email %></strong></p>
+
+      <% if current_user.unconfirmed_email.present? %>
+        <div class="alert alert-info text-sm">
+          <%= t("account.edit.email_pending", email: current_user.unconfirmed_email) %>
+        </div>
+      <% end %>
+
+      <%= form_with(url: change_email_account_path, method: :patch, class: "space-y-4") do |f| %>
+        <div class="form-control">
+          <%= f.label :new_email, t("account.edit.new_email"), class: "label" %>
+          <%= f.email_field :new_email, class: "input input-bordered w-full #{'input-error' if params[:error_section] == 'email'}", required: true %>
+        </div>
+        <div class="flex gap-2">
+          <%= f.submit t("account.edit.update_email"), class: "btn btn-primary btn-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# ── Password section (all users) ── %>
+  <% has_password = current_user.password_digest.present? %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= has_password ? t("account.edit.change_password") : t("account.edit.set_password") %></h2>
+      <% unless has_password %>
+        <p class="text-sm opacity-60"><%= t("account.edit.set_password_hint") %></p>
+      <% end %>
+
+      <%= form_with(url: change_password_account_path, method: :patch, class: "space-y-4") do |f| %>
+        <% if has_password %>
+          <div class="form-control">
+            <%= f.label :current_password, t("account.edit.current_password"), class: "label" %><%= f.password_field :current_password, class: "input input-bordered w-full #{'input-error' if params[:error_section] == 'password'}", autocomplete: "current-password" %>
+          </div>
+        <% end %>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="form-control">
+            <%= f.label :password, t("account.edit.new_password"), class: "label" %><%= f.password_field :password, class: "input input-bordered w-full #{'input-error' if params[:error_section] == 'password'}", autocomplete: "new-password" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :password_confirmation, t("account.edit.confirm_password"), class: "label" %><%= f.password_field :password_confirmation, class: "input input-bordered w-full #{'input-error' if params[:error_section] == 'password'}", autocomplete: "new-password" %>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <%= f.submit (has_password ? t("account.edit.update_password") : t("account.edit.set_password")), class: "btn btn-primary btn-sm" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# ── Delete Account ── %>
+  <div class="card bg-base-100 shadow-sm border border-error/20">
+    <div class="card-body">
+      <h2 class="card-title text-lg text-error"><%= t("account.edit.delete_account") %></h2>
+      <p class="text-sm opacity-60"><%= t("account.edit.delete_warning") %></p>
+
+      <% if current_user.password_digest.present? %>
+        <%= form_with(url: account_path, method: :delete, class: "space-y-4", data: { turbo_confirm: t("account.edit.delete_confirm") }) do |f| %>
+          <div class="form-control">
+            <%= f.label :password, t("account.edit.current_password"), class: "label" %>
+            <%= f.password_field :password, class: "input input-bordered w-full #{'input-error' if params[:error_section] == 'delete'}", required: true, autocomplete: "current-password" %>
+          </div>
+          <div class="flex gap-2">
+            <%= f.submit t("account.edit.delete_account"), class: "btn btn-error btn-sm" %>
+          </div>
+        <% end %>
+      <% else %>
+        <%= button_to t("account.edit.delete_account"), account_path, method: :delete, class: "btn btn-error btn-sm", data: { turbo_confirm: t("account.edit.delete_confirm") } %>
+      <% end %>
+    </div>
+  </div>
+
+</div>

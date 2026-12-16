@@ -1,0 +1,15 @@
+#!/bin/bash
+# Read a production trace through SSH; Jaeger remains inaccessible from the public network.
+set -euo pipefail
+TRACE_ID=${1:-}
+if [[ "$TRACE_ID" == --services ]]; then
+  ENDPOINT=services
+elif [[ "$TRACE_ID" =~ ^[0-9a-f]{32}$ ]]; then
+  ENDPOINT="traces/$TRACE_ID"
+else
+  echo 'Usage: bin/prod-trace <trace-id> | --services' >&2
+  exit 1
+fi
+: "${DEPLOY_HOST:?Set DEPLOY_HOST}"
+: "${DEPLOY_USER:?Set DEPLOY_USER}"
+ssh -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "curl -fsS 'http://127.0.0.1:16686/api/v3/$ENDPOINT'"

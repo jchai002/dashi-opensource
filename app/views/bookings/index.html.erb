@@ -1,0 +1,28 @@
+<%# All upcoming bookings, grouped by date. Live-updates via Turbo Stream. %>
+<%= turbo_stream_from @business, :bookings %>
+
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t("bookings.upcoming") %></h1>
+    <p class="text-sm opacity-60 mt-1"><%= t("bookings.page_subtitle") %></p>
+  </div>
+  <%= link_to t("common.back"), business_path(@business), class: "btn btn-outline btn-sm" %>
+</div>
+
+<div id="bookings_list">
+  <% if @bookings.empty? %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <p class="text-sm opacity-50"><%= t("bookings.no_bookings") %></p>
+      </div>
+    </div>
+  <% else %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <div class="bg-base-200 p-4 rounded-lg overflow-auto">
+          <%= render "shared/bookings_table", bookings: @bookings, zone: @business.time_zone_object, show_contact: true %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

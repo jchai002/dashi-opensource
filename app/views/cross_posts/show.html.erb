@@ -1,0 +1,128 @@
+<%= turbo_stream_from @item, :adaptations %>
+
+<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold">
+      <%= @item.parsed_content["title"].presence || "Content ##{@item.id}" %>
+    </h1>
+    <p class="text-sm opacity-70">
+      <%= t("platforms.#{@item.source_platform}") %> &middot;
+      <%= l(@item.created_at, format: :long) %>
+    </p>
+  </div>
+  <div class="flex gap-2 w-full sm:w-auto">
+    <%= button_to t("common.delete"), cross_post_path(@item),
+        method: :delete, class: "btn btn-sm btn-error btn-outline flex-1 sm:flex-none",
+        data: { turbo_confirm: t("cross_posts.show.delete_confirm") } %>
+    <%= link_to t("common.back"), cross_posts_path, class: "btn btn-sm btn-outline flex-1 sm:flex-none" %>
+  </div>
+</div>
+
+<%# Text-only posts: 2 columns (details + parsed content). Otherwise: 3 columns. %>
+<div class="grid grid-cols-1 gap-6 <%= @item.text? ? 'lg:grid-cols-[14rem_1fr]' : 'lg:grid-cols-[14rem_1fr_1fr]' %>">
+  <%# Column 1: Details %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-sm uppercase opacity-50"><%= t("common.details") %></h2>
+      <dl class="space-y-2 text-sm">
+        <div>
+          <dt class="font-semibold inline"><%= t("cross_posts.show.status") %></dt>
+          <dd class="inline">
+            <%= render "shared/components/status_badge", status: @item.status %>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold inline"><%= t("cross_posts.show.type") %></dt>
+          <dd class="inline">
+            <%= render "shared/components/content_type_badge", content_type: @item.post_type %>
+          </dd>
+        </div>
+        <div><dt class="font-semibold inline"><%= t("cross_posts.show.platform") %></dt> <dd class="inline"><%= render "shared/components/platform_badge", platform: @item.source_platform %></dd></div>
+        <% if @item.source_url.present? %>
+          <div><dt class="font-semibold inline"><%= t("cross_posts.show.source") %></dt> <dd class="inline"><%= link_to t("cross_posts.show.original_post"), @item.source_url, target: "_blank", class: "link link-primary" %></dd></div>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+
+  <%# Column 2: Parsed content %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-sm uppercase opacity-50"><%= t("cross_posts.show.parsed_content") %></h2>
+      <% if @item.parsed? || @item.parsed_content.present? %>
+        <% if @item.parsed_content["body"].present? %>
+          <div class="bg-base-200 p-4 rounded-lg text-sm whitespace-pre-wrap"><%= @item.parsed_content["body"] %></div>
+        <% end %>
+        <% if @item.parsed_content["hashtags"].present? %>
+          <div class="flex flex-wrap gap-1 mt-2">
+            <% Array(@item.parsed_content["hashtags"]).each do |tag| %>
+              <div class="badge badge-sm badge-outline">#<%= tag.delete("#") %></div>
+            <% end %>
+          </div>
+        <% end %>
+        <% if @item.parsed_content["author"].present? %>
+          <p class="text-xs opacity-50 mt-2"><%= t("cross_posts.show.author") %> <%= @item.parsed_content["author"] %></p>
+        <% end %>
+      <% elsif @item.pending? || @item.parsing? %>
+        <%= render "shared/loading_spinner", text: t("cross_posts.show.parsing") %>
+      <% elsif @item.failed? %>
+        <div class="alert alert-error">
+          <span><%= t("cross_posts.show.parse_failed") %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Column 3: Media (hidden for text-only posts) %>
+  <% unless @item.text? %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title text-sm uppercase opacity-50"><%= t("cross_posts.show.media") %></h2>
+        <% if @item.media.attached? %>
+          <% if @item.image? %>
+            <% images = @item.media.select { |m| m.content_type&.start_with?("image") } %>
+            <div data-controller="carousel" class="relative overflow-hidden rounded-lg">
+              <div data-carousel-target="track" class="flex transition-transform duration-300 ease-in-out">
+                <% images.each do |attachment| %>
+                  <div class="w-full flex-shrink-0">
+                    <%= image_tag url_for(attachment), class: "w-full object-contain max-h-80" %>
+                  </div>
+                <% end %>
+              </div>
+              <% if images.size > 1 %>
+                <div class="absolute left-2 right-2 top-1/2 flex -translate-y-1/2 justify-between">
+                  <button data-action="carousel#prev" class="btn btn-circle btn-sm btn-neutral opacity-70">&#10094;</button>
+                  <button data-action="carousel#next" class="btn btn-circle btn-sm btn-neutral opacity-70">&#10095;</button>
+                </div>
+                <p data-carousel-target="counter" class="text-xs opacity-50 mt-1 text-center">1 / <%= images.size %></p>
+              <% end %>
+            </div>
+          <% else %>
+            <%# Video player — only show video attachments, skip thumbnails %>
+            <% @item.media.select { |m| m.content_type&.start_with?("video") }.each do |attachment| %>
+              <video controls class="rounded-lg w-full max-h-80">
+                <source src="<%= rails_blob_path(attachment, disposition: :inline) %>" type="<%= attachment.content_type %>">
+              </video>
+            <% end %>
+          <% end %>
+        <% else %>
+          <p class="text-sm opacity-50"><%= t("cross_posts.show.no_media") %></p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%# Adaptations %>
+<div class="mt-6">
+  <h2 class="text-xl font-bold mb-4"><%= t("cross_posts.show.adaptations") %></h2>
+  <% if @item.content_adaptations.any? %>
+    <div class="grid gap-4">
+      <% @item.content_adaptations.sort_by { |a| %w[facebook instagram tiktok].index(a.target_platform) || 99 }.each do |adaptation| %>
+        <%= render "cross_posts/adaptation_card", adaptation: adaptation, item: @item %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-sm opacity-50"><%= t("cross_posts.show.no_adaptations") %></p>
+  <% end %>
+</div>

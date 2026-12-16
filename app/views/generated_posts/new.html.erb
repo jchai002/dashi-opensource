@@ -1,0 +1,105 @@
+<%# Creation form for a new generated post. Owner picks content type, selects
+    photos from the media library or uploads new ones, chooses platform, and
+    optionally writes a prompt. New uploads are auto-saved to the media library.
+    The entire page is a drag-and-drop zone for images. %>
+<div data-controller="media-picker"
+     data-media-picker-max-value="20"
+     data-media-picker-upload-limit-value="8"
+     data-media-picker-upload-limit-message-value="<%= t("generated_posts.new.upload_limit_message") %>"
+     data-media-picker-dup-message-value="<%= t("generated_posts.new.duplicates_skipped") %>"
+     data-media-picker-uploaded-message-value="<%= t("generated_posts.new.uploaded_message") %>">
+
+  <div class="max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold mb-6"><%= t("generated_posts.new.title") %></h1>
+
+    <%= form_with model: @item, url: generated_posts_path, class: "space-y-6", html: { multipart: true } do |f| %>
+
+      <%# Content type selector %>
+      <div class="form-control">
+        <label class="label"><span class="label-text"><%= t("generated_posts.new.content_type") %></span></label>
+        <div class="flex flex-wrap gap-2">
+          <% %w[slideshow photo_post].each do |ct| %>
+            <label class="cursor-pointer">
+              <%= f.radio_button :content_type, ct, class: "peer hidden", checked: ct == "slideshow" %>
+              <span class="btn btn-sm btn-outline peer-checked:btn-primary">
+                <%= t("generated_posts.new.content_types.#{ct}") %>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <%# Platform selection %>
+      <div class="form-control">
+        <label class="label"><span class="label-text"><%= t("generated_posts.new.platform") %></span></label>
+        <div class="flex flex-wrap gap-2" data-media-picker-target="platformGroup">
+          <% GeneratedPost::PLATFORMS.each do |platform| %>
+            <label class="cursor-pointer">
+              <%= f.radio_button :platform, platform, class: "peer hidden",
+                  data: { action: "media-picker#platformChanged" } %>
+              <span class="btn btn-sm btn-outline peer-checked:btn-primary">
+                <%= t("platforms.#{platform}") %>
+              </span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <%# Photos: picker + inline upload %>
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text"><%= t("generated_posts.new.select_photos") %></span>
+          <span class="label-text-alt">
+            <span data-media-picker-target="count">0</span> <%= t("common.selected") %>
+          </span>
+        </label>
+
+        <%# Inline upload with dropzone %>
+        <div class="relative overflow-visible rounded-2xl border-2 border-dashed border-base-300 bg-base-100 p-5 mb-4"
+             data-controller="dropzone"
+             data-action="dropzone:files->media-picker#handleDrop">
+          <%= render "shared/drop_overlay" %>
+          <div class="flex items-center gap-2">
+            <%= file_field_tag "new_photos[]", multiple: true, accept: "image/*",
+                class: "file-input file-input-bordered flex-1",
+                data: { media_picker_target: "fileInput", action: "change->media-picker#fileSelectionChanged" } %>
+            <div class="relative z-50" data-media-picker-target="uploadTooltip">
+              <button type="button" class="btn btn-primary"
+                      data-media-picker-target="uploadBtn"
+                      data-action="media-picker#upload">
+                <%= t("common.upload") %>
+              </button>
+            </div>
+          </div>
+          <p class="text-xs opacity-50 mt-2"><%= t("generated_posts.new.upload_auto_save") %></p>
+        </div>
+
+        <%# Scrollable media library grid (also receives AJAX-uploaded items) %>
+        <% if @media_items.any? %>
+          <p class="text-xs opacity-60 mb-2"><%= t("generated_posts.new.or_pick_existing") %></p>
+        <% end %>
+        <div class="max-h-72 overflow-y-auto rounded-lg border border-base-300 p-2">
+          <%= render "generated_posts/media_picker", media_items: @media_items, has_more: @has_more_media %>
+        </div>
+
+        <%# Hidden fields container — populated by Stimulus controller %>
+        <div data-media-picker-target="hiddenFields"></div>
+        <p class="text-xs opacity-50 mt-2"><%= t("generated_posts.new.photos_hint") %></p>
+      </div>
+
+      <%# User prompt (optional) %>
+      <div class="form-control">
+        <label class="label"><span class="label-text"><%= t("generated_posts.new.prompt_label") %></span></label>
+        <%= f.text_area :user_prompt, rows: 3, class: "textarea textarea-bordered w-full",
+                        placeholder: t("generated_posts.new.prompt_placeholder") %>
+        <p class="text-xs opacity-50 mt-1"><%= t("generated_posts.new.prompt_hint") %></p>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <%= link_to t("common.cancel"), generated_posts_path, class: "btn btn-outline" %>
+        <%= f.submit t("generated_posts.new.generate"), class: "btn btn-primary", disabled: true,
+            data: { media_picker_target: "submitBtn" } %>
+      </div>
+    <% end %>
+  </div>
+</div>

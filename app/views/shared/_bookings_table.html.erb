@@ -1,0 +1,43 @@
+<%# Shared bookings table used by both the dashboard card and full bookings page.
+    Locals:
+      bookings: collection of Booking records
+      zone:     ActiveSupport::TimeZone for time display
+      show_contact: (optional) whether to show the contact column (default: false) %>
+<% show_contact = local_assigns.fetch(:show_contact, false) %>
+<% col_count = show_contact ? 5 : 4 %>
+<% grouped = bookings.group_by { |b| b.starts_at.in_time_zone(zone).to_date } %>
+
+<table class="table table-sm table-zebra w-full">
+  <thead>
+    <tr>
+      <th><%= t("bookings.time") %></th>
+      <th><%= t("bookings.resource") %></th>
+      <th><%= t("bookings.customer") %></th>
+      <% if show_contact %>
+        <th><%= t("bookings.contact") %></th>
+      <% end %>
+      <th><%= t("bookings.notes") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% grouped.each do |date, day_bookings| %>
+      <tr>
+        <td colspan="<%= col_count %>" class="text-sm font-semibold bg-base-300/50 py-1"><%= l(date, format: :long) %></td>
+      </tr>
+      <% day_bookings.each do |booking| %>
+        <tr>
+          <td class="text-sm">
+            <%= l(booking.starts_at.in_time_zone(zone), format: :time_only) %> –
+            <%= l(booking.ends_at.in_time_zone(zone), format: :time_only) %>
+          </td>
+          <td class="text-sm"><%= booking.bookable_resource&.name || t("bookings.unassigned") %></td>
+          <td class="text-sm"><%= booking.customer_name %></td>
+          <% if show_contact %>
+            <td class="text-sm opacity-60"><%= booking.customer_contact %></td>
+          <% end %>
+          <td class="text-sm opacity-60"><%= booking.notes %></td>
+        </tr>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,8 @@
+<%# Turbo-replaceable wrapper for the bookings card. Hidden when no resources exist. %>
+<div id="bookings_section">
+  <% if upcoming_bookings.present? || business.bookable_resources.active.exists? %>
+    <div class="mt-6">
+      <%= render "businesses/bookings_card", business: business, upcoming_bookings: upcoming_bookings %>
+    </div>
+  <% end %>
+</div>

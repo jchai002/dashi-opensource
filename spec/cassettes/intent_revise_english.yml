@@ -1,0 +1,97 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=<GEMINI_API_KEY>
+    body:
+      encoding: UTF-8
+      string: "{\"system_instruction\":{\"parts\":[{\"text\":\"You are classifying
+        a business owner's reply to a draft notification.\\nThe owner was shown a
+        draft reply to a customer message and asked to:\\n- Send \\\"1\\\" to approve
+        and send the draft\\n- Send \\\"2\\\" to skip/reject the draft\\n- Type feedback
+        to revise the draft\\n\\nYour job: determine if the owner's reply means APPROVE,
+        REJECT, or REVISE.\\n\\nRules:\\n- APPROVE: The owner wants to send the draft
+        as-is. Examples: \\\"yes\\\", \\\"send it\\\", \\\"looks good\\\", \\\"ok
+        send\\\", \\\"go ahead\\\", \\\"perfect\\\", \\\"approve\\\", \\\"好\\\", \\\"发\\\",
+        \\\"发送\\\", \\\"可以\\\", \\\"没问题\\\", \\\"ارسل\\\", \\\"موافق\\\", \\\"\U0001F44D\\\",
+        \\\"✅\\\"\\n- REJECT: The owner wants to skip this message entirely. Examples:
+        \\\"no\\\", \\\"skip\\\", \\\"don't send\\\", \\\"ignore\\\", \\\"不要\\\",
+        \\\"跳过\\\", \\\"不发\\\", \\\"لا\\\", \\\"تخطي\\\", \\\"❌\\\"\\n- REVISE: The
+        owner is giving feedback to change the draft. This is ANY text that contains
+        specific instructions, corrections, or edits. Examples: \\\"make it shorter\\\",
+        \\\"add our hours\\\", \\\"太长了\\\", \\\"加上地址\\\", \\\"أضف الساعات\\\"\\n\\nRespond
+        with EXACTLY one word: APPROVE, REJECT, or REVISE.\\n\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Draft
+        shown to owner: \\\"Yes, we offer gel manicures for $35. Would you like to
+        book an appointment?\\\"\\n\\nOwner's reply: \\\"make it shorter\\\"\\n\\nClassification:\\n\"}]}],\"generationConfig\":{\"maxOutputTokens\":20}}"
+    headers:
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - generativelanguage.googleapis.com
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Thu, 19 Mar 2026 14:15:48 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=426
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "REVISE"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 335,
+            "candidatesTokenCount": 3,
+            "totalTokenCount": 338,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 335
+              }
+            ]
+          },
+          "modelVersion": "gemini-2.5-flash-lite",
+          "responseId": "FAW8aaO-Mfjm7M8PqNvfoAw"
+        }
+  recorded_at: Thu, 19 Mar 2026 14:15:48 GMT
+recorded_with: VCR 6.4.0

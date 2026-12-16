@@ -1,0 +1,849 @@
+---
+ur:
+  shared:
+    notification_banner: "اطلاعات سیٹ اپ نہیں ہیں — جب صارفین آپ کو پیغام بھیجیں گے تو آپ کو الرٹ نہیں ملیں گے۔"
+    notification_banner_link: "ابھی سیٹ کریں"
+
+  common:
+    app_name: Dashi
+    you: آپ
+    websites_crawled:
+      one: 1 ویب سائٹ کرال ہوئی
+      other: "%{count} ویب سائٹس کرال ہوئیں"
+    documents_uploaded:
+      one: 1 دستاویز اپلوڈ ہوئی
+      other: "%{count} دستاویزات اپلوڈ ہوئیں"
+    back: واپس
+    cancel: منسوخ
+    save: محفوظ کریں
+    edit: ترمیم
+    delete: حذف کریں
+    details: تفصیلات
+    connect: جوڑیں
+    disconnect: منقطع کریں
+    regenerate: دوبارہ بنائیں
+    retry: دوبارہ کوشش
+    not_connected: جڑا نہیں
+    selected: منتخب
+    ai_draft: AI مسودہ
+    posting_to: 'شائع ہو رہا ہے:'
+    no_page_added: کوئی %{platform} صفحہ شامل نہیں کیا گیا۔
+    no_oauth_hint: براہ راست پوسٹنگ فعال کرنے کے لیے %{platform} کو OAuth کے ذریعے
+      جوڑیں۔ اس کے بجائے "براؤزر سے شائع کریں" استعمال کریں۔
+    publishing_to: "%{platform} پر شائع ہو رہا ہے..."
+    view_post: پوسٹ دیکھیں
+    posted_at: 'شائع ہوا:'
+    post_via_browser: براؤزر سے شائع کریں
+    mark_as_posted: شائع شدہ کے طور پر نشان لگائیں
+    mark_as_posted_confirm: پلیٹ فارم پر کامیابی سے شائع کرنے کے بعد ہی اسے شائع شدہ کے طور پر نشان لگائیں۔
+    confirm: تصدیق کریں
+    error: کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔
+    facebook_page: Facebook صفحہ
+    facebook_messenger: Facebook Messenger
+    sending: بھیجا جا رہا ہے...
+    sent_to_extension: ایکسٹینشن کو بھیج دیا گیا!
+    crawling_website: ویب سائٹ کرال ہو رہی ہے...
+    processing_files: "فائلیں پروسیس ہو رہی ہیں..."
+    send_failed_retry: بھیجنا ناکام ہو گیا۔ دوبارہ کوشش کے لیے کلک کریں۔
+    files_skipped: "%{count} فائل(یں) چھوڑ دی گئیں — غیر تعاون یافتہ قسم۔ قابل قبول:
+      PDF، Word، Excel، CSV، TXT، Markdown۔"
+    more_files: "+%{count} مزید فائل(یں)"
+    extension_not_configured: ایکسٹینشن ID ترتیب نہیں دی گئی۔
+    chrome_not_available: Chrome ایکسٹینشن دستیاب نہیں۔
+    extension_not_responding: ایکسٹینشن جواب نہیں دے رہی۔
+    knowledge_base: کاروباری نالج بیس
+    unlimited: لامحدود
+    upload: اپ لوڈ
+    tos_agreement_html: "Dashi استعمال کرکے، آپ ہماری %{tos_link} سے اتفاق کرتے ہیں۔"
+  activerecord:
+    attributes:
+      business:
+        name: کاروبار کا نام
+        owner_name: مالک کا نام
+        timezone: ٹائم زون
+        preferred_language: اطلاع کی زبان
+        notification_channel: اطلاع کا ذریعہ
+        notification_address: اطلاع کا نمبر
+        knowledge_base: کاروباری نالج بیس
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: JPEG، PNG، WebP، یا GIF تصویر ہونی چاہیے
+              file_size: بہت بڑی ہے (زیادہ سے زیادہ %{max})
+  statuses:
+    pending: زیر التوا
+    pending_draft: مسودہ زیر التوا
+    pending_approval: منظوری زیر التوا
+    approved: منظور شدہ
+    rejected: مسترد
+    expired: میعاد ختم
+    sent: بھیجا گیا
+    revising: نظر ثانی جاری
+    parsing: تجزیہ جاری
+    parsed: تجزیہ مکمل
+    failed: ناکام
+    adapting: موافقت جاری
+    ready: تیار
+    posted: شائع شدہ
+    publishing: شائع ہو رہا ہے
+    active: فعال
+    archived: محفوظ شدہ
+    analyzing: تجزیہ جاری
+    planning: منصوبہ بندی جاری
+    rendering: رینڈرنگ جاری
+    unprocessed: قطار میں
+    draft_failed: "ڈرافٹ ناکام"
+    send_failed: "بھیجنا ناکام"
+    no_response: "جواب کی ضرورت نہیں"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: انگریزی
+    zh_CN: چینی (آسان)
+    zh_TW: چینی (روایتی)
+    vi: ویتنامی
+    ko: کوریائی
+    es: ہسپانوی
+    ja: جاپانی
+    ar: عربی
+    hi: ہندی
+    gu: گجراتی
+    pa: پنجابی
+    pt: پرتگالی
+    fr: فرانسیسی
+    ru: روسی
+    fa: فارسی
+    ur: اردو
+    th: تھائی
+    tl: فلپائنی
+    sr: سربیائی
+  conversation_types:
+    dm: پیغام
+    comment: تبصرہ
+    review: جائزہ
+  post_types:
+    text: متن
+    image: تصویر
+    video: ویڈیو
+  dropzone:
+    drop_photos_here: تصاویر یہاں چھوڑیں
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: "%{platform} پر %{customer_name} کو جواب بھیجنے میں ناکامی۔"
+    send_failed_instructions: دوبارہ کوشش کے لیے 1، یا منسوخ کرنے کے لیے 2 بھیجیں۔
+    new_message: |-
+      آپ کے %{platform} اکاؤنٹ کے لیے نیا صارف پیغام موصول ہوا۔
+
+      %{customer_name} کی طرف سے:
+      "%{customer_message}"
+    new_comment: |-
+      آپ کی %{platform} پوسٹ پر نیا تبصرہ۔
+
+      %{customer_name} کی طرف سے:
+      "%{customer_message}"
+    draft_reply: |-
+      تجویز کردہ جواب:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 پیغام
+      other: "%{count} پیغامات"
+    pending_reviews:
+      one: 1 جائزہ
+      other: "%{count} جائزے"
+    pending_comments:
+      one: 1 تبصرہ
+      other: "%{count} تبصرے"
+    pending_waiting: "+%{items} منتظر"
+    instructions: بھیجنے کے لیے 1، چھوڑنے کے لیے 2 بھیجیں، یا اپنی رائے لکھیں۔
+    auto_replied: "Dashi نے آپ کے %{platform} اکاؤنٹ پر ایک پیغام کا خودکار جواب دیا۔\n\n%{customer_name} نے کہا:\n\"%{customer_message}\"\n\nDashi نے جواب دیا:\n\"%{reply}\""
+
+  bookings:
+    upcoming: آنے والی بکنگز
+    no_bookings: کوئی آنے والی بکنگ نہیں
+    time: وقت
+    resource: وسیلہ
+    customer: گاہک
+    contact: رابطہ
+    notes: نوٹس
+    unassigned: غیر تفویض شدہ
+    view_all: "سب دیکھیں"
+    page_subtitle: "Dashi کی جانب سے منظم تمام آنے والی بکنگ"
+
+  sms:
+    rejected: چھوڑ دیا گیا۔ دستی جواب دینے کے لیے اپنی سوشل میڈیا چیک کریں۔
+    kb_suggestion: |-
+      Dashi نے محسوس کیا کہ آپ نے اپنے آخری جواب میں ایک حقیقت درست کی:
+      "%{suggestion}"
+
+      کیا میں آپ کا کاروباری نالج بیس اپ ڈیٹ کروں؟
+      1 = ہاں
+      2 = نہیں
+    kb_updated: 'ہو گیا! آپ کا نالج بیس اس کے ساتھ اپ ڈیٹ ہو گیا: "%{fact}"'
+    kb_temp_suggestion: "Dashi نے آپ کے آخری جواب میں ایک عارضی صورتحال دیکھی:\n\"%{suggestion}\"\n\nکیا اسے آپ کے عارضی نوٹس میں شامل کروں?\n1 = ہاں\n2 = نہیں"
+    kb_temp_updated: "ہو گیا! عارضی نوٹ شامل کیا گیا: \"%{fact}\""
+    booking_confirmed: "بکنگ کی تصدیق: %{customer} %{resource} کے ساتھ %{date} کو %{time} بجے۔"
+    booking_conflict: "%{customer} کی %{time} بجے بکنگ کی تصدیق نہیں ہو سکی — وقت کا ٹکراؤ۔ براہ کرم اپنا ڈیش بورڈ چیک کریں۔"
+    resource_voided: "'%{name}' آپ کے علمی ذخیرے سے ہٹا دیا گیا لیکن %{count} آنے والی بکنگ ہیں۔ براہ کرم ڈیش بورڈ پر دوبارہ تفویض یا منسوخ کریں۔"
+  telegram:
+    btn_approve: منظور کریں اور بھیجیں
+    btn_reject: چھوڑیں
+    btn_kb_yes: ہاں
+    btn_kb_no: نہیں
+    kb_suggestion: |-
+      Dashi نے محسوس کیا کہ آپ نے اپنے آخری جواب میں ایک حقیقت درست کی:
+      "%{suggestion}"
+
+      کیا میں آپ کا کاروباری نالج بیس اپ ڈیٹ کروں؟
+    kb_accepted: ہو گیا! آپ کا نالج بیس اپ ڈیٹ ہو گیا۔
+    kb_temp_suggestion: "Dashi نے آپ کے آخری جواب میں ایک عارضی صورتحال دیکھی:\n\"%{suggestion}\"\n\nکیا اسے آپ کے عارضی نوٹس میں شامل کروں?"
+    kb_temp_accepted: ہو گیا! عارضی نوٹ شامل کیا گیا۔
+    kb_rejected: ٹھیک ہے، کوئی تبدیلی نہیں کی گئی۔
+    linked_success: "%{business_name} سے جڑ گیا! آپ کو مسودہ جواب کی اطلاعات یہاں
+      ملیں گی۔"
+    approved: بھیج دیا!
+    rejected: چھوڑ دیا۔
+    btn_retry: دوبارہ کوشش
+    btn_dismiss: منسوخ
+    retrying: دوبارہ کوشش جاری...
+    dismissed: منسوخ کر دیا۔
+    revision_received: موصول ہوا، مسودہ میں ترمیم جاری...
+    instructions: نیچے بٹن دبائیں، یا ترمیم کے لیے رائے لکھیں۔
+    notification_expired: "اس اطلاع کی میعاد ختم ہو گئی ہے۔"
+    suggestion_expired: "اس تجویز کی میعاد ختم ہو گئی ہے۔"
+  navbar:
+    dashboard: ڈیش بورڈ
+    businesses: کاروبار
+    conversations: گفتگو
+    posts_menu: پوسٹس
+    cross_posts: کراس پوسٹس
+    posts: تیار کردہ پوسٹس
+    media: میڈیا
+    bookings: بکنگ
+    business_settings: کاروبار کی ترتیبات
+    account_settings: اکاؤنٹ کی ترتیبات
+    sign_out: لاگ آؤٹ
+    admin: ایڈمن
+    settings: ترتیبات
+    language: زبان
+  sessions:
+    new:
+      tagline: آپ کا سوشل میڈیا سفیر
+      email: ای میل
+      password: پاس ورڈ
+      sign_in: لاگ ان
+      or: یا
+      sign_in_google: Google سے لاگ ان کریں
+      no_account: اکاؤنٹ نہیں ہے؟
+      sign_up: سائن اپ
+      forgot_password: پاس ورڈ بھول گئے؟
+  password_resets:
+    new:
+      title: پاس ورڈ بھول گئے
+      instructions: اپنا ای میل درج کریں اور ہم آپ کو پاس ورڈ دوبارہ ترتیب دینے کا
+        لنک بھیجیں گے۔
+      submit: ری سیٹ لنک بھیجیں
+      back_to_login: لاگ ان پر واپس جائیں
+    create:
+      check_email: اگر اس ای میل سے کوئی اکاؤنٹ موجود ہے تو ہم نے پاس ورڈ ری سیٹ لنک
+        بھیج دیا ہے۔
+      use_oauth: یہ اکاؤنٹ %{provider} سائن ان استعمال کرتا ہے۔ %{provider} سے لاگ
+        ان کریں۔
+    edit:
+      title: پاس ورڈ دوبارہ ترتیب دیں
+      invalid_token: یہ ری سیٹ لنک غلط ہے یا اس کی میعاد ختم ہو چکی ہے۔ براہ کرم نیا
+        لنک حاصل کریں۔
+      submit: پاس ورڈ دوبارہ ترتیب دیں
+    update:
+      success: پاس ورڈ کامیابی سے دوبارہ ترتیب دیا گیا۔ آپ اب لاگ ان ہیں۔
+  registrations:
+    new:
+      tagline: شروع کرنے کے لیے اپنا اکاؤنٹ بنائیں۔
+      name: نام
+      email: ای میل
+      password: پاس ورڈ
+      confirm_password: پاس ورڈ کی تصدیق
+      sign_up: سائن اپ
+      have_account: پہلے سے اکاؤنٹ ہے؟
+      sign_in: لاگ ان
+  account:
+    edit:
+      title: اکاؤنٹ کی ترتیبات
+      change_password: پاس ورڈ تبدیل کریں
+      set_password: پاس ورڈ مقرر کریں
+      set_password_hint: پاس ورڈ شامل کریں تاکہ آپ ای میل سے بھی لاگ ان کر سکیں۔
+      current_password: موجودہ پاس ورڈ
+      current_password_incorrect: موجودہ پاس ورڈ غلط ہے۔
+      new_password: نیا پاس ورڈ
+      confirm_password: پاس ورڈ کی تصدیق
+      update_password: پاس ورڈ اپ ڈیٹ کریں
+      password_blank: نیا پاس ورڈ خالی نہیں ہو سکتا۔
+      password_too_short: نیا پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔
+      password_mismatch: پاس ورڈ کی تصدیق مماثل نہیں ہے۔
+      password_updated: پاس ورڈ اپ ڈیٹ ہو گیا۔
+      change_email: ای میل تبدیل کریں
+      current_email: موجودہ ای میل
+      new_email: نیا ای میل
+      update_email: ای میل اپ ڈیٹ کریں
+      email_blank: ای میل خالی نہیں ہو سکتا۔
+      email_same: یہ پہلے سے آپ کا موجودہ ای میل ہے۔
+      email_taken: یہ ای میل پہلے سے استعمال میں ہے۔
+      email_confirmation_sent: تصدیقی ای میل %{email} پر بھیج دیا گیا۔ اپنا ان باکس
+        چیک کریں۔
+      email_pending: "%{email} کی تصدیق زیر التوا ہے۔ اپنا ان باکس چیک کریں۔"
+      email_changed: ای میل کامیابی سے اپ ڈیٹ ہو گیا۔
+      delete_account: اکاؤنٹ حذف کریں
+      delete_warning: یہ آپ کا اکاؤنٹ، کاروبار اور تمام متعلقہ ڈیٹا مستقل طور پر حذف
+        کر دے گا۔ یہ عمل واپس نہیں ہو سکتا۔
+      delete_confirm: کیا آپ کو یقین ہے؟ آپ کا اکاؤنٹ اور تمام ڈیٹا مستقل طور پر حذف
+        ہو جائے گا۔
+      delete_password_incorrect: پاس ورڈ غلط ہے۔
+      account_deleted: آپ کا اکاؤنٹ حذف ہو گیا۔
+      admin_email_locked: ایڈمن کا ای میل تبدیل نہیں کیا جا سکتا۔
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: کاروبار
+      conversations:
+        one: "%{count} گفتگو"
+        other: "%{count} گفتگو"
+    show:
+      owner: 'مالک:'
+      language: 'زبان:'
+      channel: 'ذریعہ:'
+      notification_channel: 'اطلاع کا ذریعہ:'
+      phone: 'فون:'
+      notification_number: 'اطلاع نمبر:'
+      timezone: 'ٹائم زون:'
+      daily_remaining: 'روزانہ AI استعمال باقی:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: AI سے ترمیم کریں
+      kb_empty: آپ کا کاروباری نالج بیس خالی ہے۔ Dashi کو صارفین کو جواب دینے کے لیے
+        اس کی ضرورت ہے۔
+      platform_connections: پلیٹ فارم کنکشنز
+      platform_connections_subtitle: اپنے سوشل پلیٹ فارمز جوڑیں تاکہ Dashi صارفین
+        کے پیغامات وصول کر سکے اور جواب دے سکے۔
+      comments: تبصرے
+      no_comments: ابھی تک کوئی تبصرے نہیں۔
+      instagram_dms: Instagram پیغامات
+      connected: جڑا ہوا
+      disconnect_instagram: Instagram منقطع کریں؟
+      instagram_connect_prompt: اپنا Instagram پروفیشنل اکاؤنٹ جوڑیں (بزنس یا کریئیٹر)۔
+      connect_instagram: Instagram جوڑیں
+      google_business: Google بزنس پروفائل
+      disconnect_google: Google بزنس پروفائل منقطع کریں؟
+      connect_google: Google جوڑیں
+      messages: پیغامات
+      google_reviews: Google جائزے
+      no_messages: ابھی تک کوئی پیغام نہیں۔
+      no_reviews: ابھی تک کوئی جائزہ درآمد نہیں ہوا۔ جائزے ہر 15 منٹ میں خود بخود
+        حاصل ہوتے ہیں۔
+      connect_google_reviews: جائزے دیکھنے کے لیے Google بزنس پروفائل جوڑیں۔
+      reply_all_reviews:
+        one: 1 غیر جواب شدہ جائزے کا جواب دیں
+        other: "%{count} غیر جواب شدہ جائزوں کا جواب دیں"
+      bulk_reply_confirm: یہ تمام غیر جواب شدہ جائزوں کے لیے خودکار طور پر جوابات تیار کرے گا اور پوسٹ کرے گا۔ ہر جواب آپ کی منظوری مانگے بغیر بھیجا جائے گا۔ اس میں چند منٹ لگ سکتے ہیں۔ جاری رکھیں؟
+      recent_activity: حالیہ سرگرمی
+    edit:
+      title: "%{name} میں ترمیم"
+      business_info: کاروبار کی معلومات
+      notifications: اطلاعات
+      contact_details: رابطہ تفصیلات
+      channel_needs_sms: اطلاعات نہیں بھیجی جائیں گی — نیچے رابطہ تفصیلات میں SMS نمبر شامل کریں۔
+      channel_needs_whatsapp: اطلاعات نہیں بھیجی جائیں گی — نیچے رابطہ تفصیلات میں WhatsApp نمبر شامل کریں۔
+      channel_needs_telegram: اطلاعات نہیں بھیجی جائیں گی — نیچے رابطہ تفصیلات میں Telegram لنک کریں۔
+      notification_language: اطلاع کی زبان
+      notification_channel: اطلاع کا ذریعہ
+      sms_number: SMS نمبر
+      whatsapp_number: WhatsApp نمبر
+      telegram_status: Telegram
+      telegram_linked: جڑا ہوا
+      telegram_not_linked: جڑا نہیں
+      telegram_relink: Telegram دوبارہ جوڑیں
+      telegram_unlink: منقطع کریں
+      telegram_unlink_confirm: اس Telegram اکاؤنٹ کو منقطع کریں؟ آپ بعد میں ایک مختلف
+        اکاؤنٹ جوڑ سکتے ہیں۔
+      telegram_unlinked: Telegram اکاؤنٹ منقطع ہو گیا۔
+      telegram_channel_warning: اطلاعات Telegram جڑنے تک نہیں بھیجی جائیں گی!
+      telegram_unlink_disabled_tip: منقطع کرنے سے پہلے اطلاع کا ذریعہ تبدیل کریں
+      telegram_unlink_blocked: Telegram کو منقطع نہیں کیا جا سکتا جب تک یہ آپ کا فعال
+        اطلاع کا ذریعہ ہے۔
+      sms_channel_warning: SMS نمبر کے بغیر اطلاعات نہیں بھیجی جائیں گی!
+      sms_us_only_warning: SMS اطلاعات صرف امریکی فون نمبروں (+1) کے لیے دستیاب ہیں۔ بین الاقوامی نمبروں کے لیے براہ کرم WhatsApp یا Telegram استعمال کریں۔
+      whatsapp_channel_warning: WhatsApp نمبر کے بغیر اطلاعات نہیں بھیجی جائیں گی!
+      phone_format_hint: ملکی کوڈ کے ساتھ درست فون نمبر درج کریں (مثلاً +92 300 1234567)
+      notifications_enabled: پُش اطلاعات
+      notifications_enabled_hint: جب کسی مسودے کو آپ کی منظوری کی ضرورت ہو تو SMS، WhatsApp یا Telegram الرٹ حاصل کریں۔
+      notifications_off_warning: اطلاعات بند ہیں۔ کچھ سرگرمیوں کو آپ کی منظوری درکار ہے — باقاعدگی سے ڈیش بورڈ چیک کریں یا اطلاعات دوبارہ چالو کریں۔
+      auto_reply: AI خودکار جواب
+      auto_reply_hint: فعال ہونے پر، Dashi آپ کی منظوری کا انتظار کیے بغیر AI کے تیار
+        کردہ جوابات خود بخود بھیج دے گا۔
+      auto_reply_facebook: Facebook پیغامات کا خودکار جواب
+      auto_reply_instagram: Instagram پیغامات کا خودکار جواب
+      auto_reply_google: Google جائزوں کا خودکار جواب
+      require_booking_approval: بکنگ کے لیے منظوری لازمی کریں
+      require_booking_approval_hint: فعال ہونے پر، Dashi بکنگ کی تصدیق سے پہلے ہمیشہ آپ کی منظوری مانگے گا — چاہے خودکار جواب چالو ہو۔
+      temporary_notes: عارضی نوٹس
+      temporary_notes_hint: وقت کے حساس حالات (سٹاک میں نہیں، مکمل بُک، عارضی بندش)۔ جب AI صارفین کو جواب دیتا ہے تو یہ آپ کے نالج بیس پر فوقیت رکھتے ہیں۔ لاگو نہ ہونے پر ہٹا دیں۔
+      temporary_notes_placeholder: "- کنگ کریب 31 مارچ تک دستیاب نہیں\n- 23 مارچ مکمل بُک\n- 25-28 مارچ تزئین و آرائش کے لیے بند"
+      clear_temporary_notes: سب صاف کریں
+      clear_temporary_notes_confirm: تمام عارضی نوٹس حذف کریں؟
+      social_pages: سوشل میڈیا صفحات
+      social_pages_hint: کراس پوسٹنگ کے لیے اپنے Facebook صفحات اور Instagram اکاؤنٹس
+        شامل کریں۔ OAuth کے ذریعے شامل کیے گئے صفحات براہ راست پوسٹ کر سکتے ہیں۔
+      facebook_pages: Facebook صفحات
+      instagram_accounts: Instagram اکاؤنٹس
+      select_timezone: "-- ٹائم زون منتخب کریں --"
+      message_consent: اپنا فون نمبر محفوظ کرکے، آپ Dashi سے SMS یا WhatsApp پیغامات
+        وصول کرنے پر رضامند ہوتے ہیں، بشمول AI ڈرافٹ جواب کی اطلاعات۔ پیغام اور ڈیٹا
+        کی شرحیں لاگو ہو سکتی ہیں۔ آپ کسی بھی وقت اپنا نمبر ہٹا کر آپٹ آؤٹ کر سکتے
+        ہیں۔
+      auto_reply_off: بند
+      auto_reply_off_hint: جواب دینے سے پہلے ہمیشہ ڈرافٹ آپ کی منظوری کے لیے بھیجیں۔
+      auto_reply_confident: جب اعتماد ہو
+      auto_reply_confident_hint: جب AI کو اعتماد ہو تو خودکار جواب دیں۔ غیر یقینی
+        ہونے پر یا جواب نالج بیس میں نہ ہونے پر پہلے آپ سے پوچھیں۔
+      auto_reply_all: ہمیشہ
+      auto_reply_all_hint: بغیر پوچھے ہر پیغام کا خودکار جواب دیں۔ آپ ابھی بھی ڈیش
+        بورڈ پر بھیجے گئے جوابات دیکھ سکتے ہیں۔
+  conversations:
+    index:
+      title: گفتگو
+      subtitle: آپ اور آپ کے صارفین کے درمیان گفتگو کی مکمل تاریخ۔
+      customer: صارف
+      business: کاروبار
+      platform: پلیٹ فارم
+      status: حیثیت
+      messages: پیغامات
+      last_activity: آخری سرگرمی
+      no_conversations: ابھی تک کوئی گفتگو نہیں۔
+      unknown: نامعلوم
+    show:
+      owner_edit: مالک کی ترمیم
+  cross_posts:
+    index:
+      title: کراس پوسٹس
+      subtitle: درآمد شدہ پوسٹس جو دوسرے سوشل پلیٹ فارمز پر دوبارہ شائع کی جا سکتی
+        ہیں۔
+      empty: ابھی تک کوئی مواد درآمد نہیں ہوا۔
+      empty_hint: اپنی پوسٹس درآمد کرنے کے لیے Dashi Content Bridge ایکسٹینشن استعمال
+        کریں۔
+      extension_required: Dashi Content Bridge نہیں ملا
+      extension_hint: اپنی سوشل میڈیا پوسٹس کے لیے "براؤزر سے پوسٹ کریں" کی سہولت
+        فعال کرنے کے لیے Chrome ایکسٹینشن انسٹال کریں۔
+      install_extension: ایکسٹینشن انسٹال کریں
+    show:
+      delete_confirm: یہ مواد اور اس کی تمام موافقتیں حذف کریں؟
+      status: 'حیثیت:'
+      type: 'قسم:'
+      platform: 'پلیٹ فارم:'
+      source: 'ماخذ:'
+      original_post: اصل پوسٹ
+      parsed_content: تجزیہ شدہ مواد
+      author: 'مصنف:'
+      parsing: مواد کا تجزیہ جاری...
+      parse_failed: تجزیہ ناکام ہو گیا۔ آپ API سے دوبارہ کوشش کر سکتے ہیں۔
+      media: میڈیا
+      no_media: کوئی میڈیا منسلک نہیں۔
+      adaptations: موافقتیں
+      no_adaptations: ابھی تک کوئی موافقت نہیں۔ موافقتیں بنانے کے لیے اوپر کے بٹن
+        استعمال کریں۔
+    item_card:
+      importing: درآمد جاری
+      processing: "%{platform} مواد کی پروسیسنگ جاری..."
+      untitled: بلا عنوان
+      failed: ناکام
+      parsed: تجزیہ مکمل
+      no_adaptations: کوئی موافقت نہیں
+    facebook_card:
+      active_page: 'فعال صفحہ:'
+      active_page_hint: Dashi اس صفحے پر بھیجے گئے پیغامات کی نگرانی کرتا ہے اور ان
+        کا جواب دیتا ہے
+      disconnect_confirm: Facebook منقطع کریں؟ اس سے Instagram بھی منقطع ہو جائے گا۔
+      connect_facebook: Facebook جوڑیں
+      page_id: صفحہ ID
+    adaptation_card:
+      tiktok_video_only: TikTok صرف ویڈیو پوسٹس کی اجازت دیتا ہے۔
+      adapting: "%{platform} کے لیے موافقت جاری..."
+      reel_title: ریل کا عنوان
+      your_edit: آپ کی ترمیم
+      not_connected: کوئی %{platform} اکاؤنٹ جڑا نہیں۔
+      adapt_to_english: انگریزی میں تبدیل کریں
+      post_to: "%{platform} پر شائع کریں"
+      edit_text: موافق شدہ متن میں ترمیم
+    publish:
+      not_ready: موافقت شائع کرنے کے لیے تیار نہیں ہے۔
+      started: "%{platform} پر شائع ہو رہا ہے..."
+  media_items:
+    index:
+      title: میڈیا لائبریری
+      subtitle: تیار کردہ پوسٹس بناتے وقت استعمال کے لیے یہاں تصاویر اپ لوڈ کریں۔
+      upload_label: تصاویر اپ لوڈ کریں
+      upload_hint: ڈپلیکیٹ تصاویر خود بخود چھوڑ دی جاتی ہیں۔
+      empty: ابھی تک کوئی تصویر نہیں۔
+      empty_hint: اپنی میڈیا لائبریری بنانے کے لیے تصاویر اپ لوڈ کریں۔
+      clear_selection: صاف کریں
+      confirm_bulk_delete: یہ تصاویر حذف کریں؟ یہ واپس نہیں ہو سکتا۔
+      previous: پچھلا
+      next: اگلا
+    item_card:
+      analyzed: تجزیہ مکمل
+      used:
+        one: "%{count} بار استعمال ہوا"
+        other: "%{count} بار استعمال ہوا"
+      posted:
+        one: "%{count} بار شائع ہوا"
+        other: "%{count} بار شائع ہوا"
+      delete_confirm: یہ تصویر اپنی لائبریری سے حذف کریں؟
+    flash:
+      uploaded:
+        one: "%{count} تصویر اپ لوڈ ہو گئی۔"
+        other: "%{count} تصاویر اپ لوڈ ہو گئیں۔"
+      duplicates_skipped:
+        one: "%{count} ڈپلیکیٹ چھوڑ دی گئی۔"
+        other: "%{count} ڈپلیکیٹس چھوڑ دی گئیں۔"
+      deleted: تصویر حذف ہو گئی۔
+      bulk_deleted:
+        one: "%{count} تصویر حذف ہو گئی۔"
+        other: "%{count} تصاویر حذف ہو گئیں۔"
+      no_files: براہ کرم کم از کم ایک فائل منتخب کریں۔
+      no_selection: کوئی تصویر منتخب نہیں۔
+      upload_errors:
+        one: "%{count} فائل کی توثیق ناکام ہو گئی۔"
+        other: "%{count} فائلوں کی توثیق ناکام ہو گئی۔"
+  generated_posts:
+    index:
+      title: تیار کردہ پوسٹس
+      subtitle: آپ کی تصاویر سے بنائی گئی AI سے تیار کردہ پوسٹس۔
+      new_post: نئی پوسٹ
+      create_title: بنائیں
+      quick_video: فوری ویڈیو
+      quick_photo: فوری تصویر
+      custom_post: حسب ضرورت پوسٹ
+      your_posts: آپ کی پوسٹس
+      empty: ابھی تک کوئی پوسٹ نہیں۔
+      empty_hint: AI سے مواد تیار کرنے کے لیے تصاویر اپ لوڈ کریں۔
+    new:
+      title: نئی پوسٹ
+      title_label: عنوان (اختیاری)
+      title_placeholder: اپنی پوسٹ کا نام دیں...
+      content_type: مواد کی قسم
+      content_types:
+        slideshow: سلائیڈ شو ویڈیو
+        photo_post: فوٹو پوسٹ
+        ai_video: AI ویڈیو
+      platform: ہدف پلیٹ فارم
+      select_photos: تصاویر
+      upload_auto_save: اپ لوڈ آپ کی میڈیا لائبریری میں محفوظ ہو جاتے ہیں اور خود
+        بخود منتخب ہو جاتے ہیں۔
+      uploaded_message: تصویر(یں) اپ لوڈ ہو گئیں۔
+      upload_limit_message: "ایک وقت میں صرف پہلی 8 تصاویر اپ لوڈ کی جا سکتی ہیں۔"
+      duplicates_skipped: ڈپلیکیٹ(س) پہلے سے لائبریری میں ہیں — چھوڑ دیے گئے۔
+      or_pick_existing: 'یا اپنی لائبریری سے منتخب کریں:'
+      photos_hint: سلائیڈ شو ویڈیوز کے لیے 5-20 تصاویر بہتر ہیں — AI بہترین منتخب
+        کرے گا۔ فوٹو پوسٹس کسی بھی تعداد میں ہو سکتی ہیں۔
+      load_more: مزید لوڈ کریں
+      no_media: ابھی تک لائبریری میں کوئی تصویر نہیں۔ اوپر سے اپ لوڈ کریں۔
+      prompt_label: حسب ضرورت ہدایت (اختیاری)
+      prompt_placeholder: 'مثلاً: ہمارے نئے مینو آئٹمز پر توجہ دیں، گرم اور آرام دہ
+        ماحول استعمال کریں...'
+      prompt_hint: اگر فراہم کیا جائے تو AI اسے مواد کی رہنمائی کے لیے استعمال کرے
+        گا۔ خالی چھوڑنے پر AI خود فیصلہ کرے گا۔
+      generate: پوسٹ بنائیں
+    errors:
+      photos_required: براہ کرم کم از کم ایک تصویر منتخب کریں۔
+      tiktok_no_photo_post: TikTok فوٹو پوسٹس کی اجازت نہیں دیتا۔ براہ کرم اس کی بجائے
+        سلائیڈ شو منتخب کریں۔
+      no_media: آپ کی میڈیا لائبریری میں ابھی تک کوئی تصویر نہیں۔ پہلے کچھ اپ لوڈ
+        کریں۔
+    show:
+      delete_confirm: یہ پوسٹ اور تمام تیار کردہ مواد حذف کریں؟
+      analyzing: آپ کی تصاویر کا تجزیہ ہو رہا ہے...
+      planning: ترتیب کی منصوبہ بندی ہو رہی ہے...
+      rendering: ویڈیو رینڈر ہو رہی ہے...
+      generation_failed: تیاری ناکام ہو گئی۔ دوبارہ بنانے کی کوشش کریں۔
+      video_preview: ویڈیو پیش نظارہ
+      share_save_video: ویڈیو شیئر / محفوظ کریں
+      mobile_save_video_hint: شیئر شیٹ استعمال کریں اور اگر Save Video نظر آئے تو اسے منتخب کریں۔
+      output_images: تیار کردہ تصاویر
+      mobile_save_image_hint: تصویر کو کیمرہ رول میں محفوظ کرنے کے لیے دبائے رکھیں۔
+      download: MP4 ڈاؤن لوڈ کریں
+      download_image: تصویر ڈاؤن لوڈ کریں
+      photos: تصاویر
+      platform_label: 'پلیٹ فارم:'
+      content_type_label: 'قسم:'
+      aspect_ratio: 'تناسب:'
+      music: 'موسیقی:'
+      slides_label: 'سلائیڈز:'
+      user_prompt: 'آپ کی ہدایت:'
+      caption_hashtags: کیپشن اور ہیش ٹیگز
+      title_placeholder: عنوان (زیادہ سے زیادہ 20 حروف)
+      hashtags_placeholder: "#ہیش_ٹیگ1 #ہیش_ٹیگ2 #ہیش_ٹیگ3"
+      save_caption: محفوظ کریں
+      photo_analysis: تصویر کا تجزیہ
+      quality: معیار
+      composition: منصوبہ بند ترتیب
+      photo: تصویر
+      generate_other: دوسرے پلیٹ فارمز کے لیے بنائیں
+      generate_other_hint: انہی تصاویر سے دوسرے پلیٹ فارمز کے لیے بہتر مواد بنائیں۔
+      generate_for: "%{platform} کے لیے بنائیں"
+      post_share: پوسٹ اور شیئر کریں
+      copy_caption: کیپشن کاپی کریں
+      copy_title: عنوان کاپی کریں
+      copy_post_body: پوسٹ کا متن کاپی کریں
+      copied: کاپی ہو گیا!
+      select_account: 'اکاؤنٹ پر پوسٹ کریں:'
+      post_directly: براہ راست پوسٹ کریں
+      publishing_btn: شائع ہو رہا ہے...
+      publish_failed: 'شائع کرنا ناکام ہو گیا:'
+      post_hint: مواد ڈاؤن لوڈ کریں اور اپنے پلیٹ فارم پر پوسٹ کرنے کے لیے کیپشن چسپاں
+        کریں۔
+      revise_with_feedback: رائے کے ساتھ نظر ثانی کریں
+      feedback_placeholder: 'مثلاً: مختصر کریں، تصویر 2 اور 3 بدلیں، زوم اثرات زیادہ
+        استعمال کریں...'
+      revise: نظر ثانی
+    item_card:
+      untitled: بلا عنوان پوسٹ
+      photos: تصاویر
+      slides: سلائیڈز
+      analyzing: تصاویر کا تجزیہ جاری...
+      planning: ترتیب کی منصوبہ بندی جاری...
+      rendering: ویڈیو رینڈر ہو رہی ہے...
+  onboarding:
+    notification_setup:
+      title: Dashi آپ تک کیسے پہنچے؟
+      subtitle: جب کوئی صارف آپ کے کاروبار کو پیغام بھیجتا ہے، Dashi جواب کا مسودہ
+        تیار کر کے آپ کو منظوری کے لیے بھیجتا ہے۔ اطلاعات کا طریقہ منتخب کریں۔
+      channel_label: ترجیحی ذریعہ
+      phone_label: فون نمبر
+      phone_placeholder: "+92 300 1234567"
+      phone_hint: "ملکی کوڈ شامل کریں۔ Dashi مسودہ جوابات آپ کی منظوری کے لیے اس نمبر پر بھیجے گا۔ SMS کے لیے Dashi صرف امریکی نمبرز (+1) کو سپورٹ کرتا ہے؛ بین الاقوامی نمبرز کے لیے WhatsApp استعمال کریں۔"
+      phone_required: براہ کرم اپنا فون نمبر درج کریں۔
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: جاری رکھیں
+      telegram_link: Telegram بوٹ کھولیں
+      telegram_hint: Dashi کا Telegram بوٹ کھولنے کے لیے بٹن دبائیں، پھر جوڑنے کے
+        لیے Start دبائیں۔
+      telegram_linking: Telegram جوڑنے کا انتظار...
+      telegram_linked: Telegram جڑ گیا!
+      skip: ابھی چھوڑیں
+  business_assistant:
+    show:
+      title: کاروباری معاون
+      subtitle: اپنا نالج بیس اپ ڈیٹ کریں، عارضی نوٹس شامل کریں، یا اپنے کاروبار کے بارے میں Dashi سے کچھ بھی پوچھیں۔
+      done: میں نے مکمل کر لیا
+      back_to_dashboard: ڈیش بورڈ
+      dashi: Dashi
+      drop_file_here: اپنی فائل یہاں چھوڑیں
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: بات چیت کے ساتھ تیار ہو رہا ہے...
+      kb_empty: سوالات کے جواب دینے پر آپ کا نالج بیس یہاں ظاہر ہو گا۔
+      tn_empty: ابھی تک کوئی عارضی نوٹس نہیں ہیں۔
+      reply_placeholder: جواب...
+  message_actions:
+    ai_draft_reply: AI مسودہ جواب
+    sent: بھیجا گیا
+    direct_owner_reply: جواب دیا گیا
+    approve_send: منظور کریں اور بھیجیں
+    edit_with_ai: AI سے ترمیم
+    reject: مسترد کریں
+    edit_draft: مسودہ میں ترمیم
+    edit_reply: جواب میں ترمیم
+    ai_feedback_prompt: AI کو بتائیں جواب کو کیسے بہتر کرے
+    ai_feedback_placeholder: 'مثلاً: مختصر کریں، ہفتے کے آخر کے اوقات شامل کریں...'
+    redraft_with_ai: AI سے دوبارہ مسودہ
+    generating_draft: مسودہ تیار ہو رہا ہے...
+    draft_ai_response: AI جواب تیار کریں
+    delete_reply: جواب حذف کریں
+    delete_reply_confirm: یہ جواب Google سے حذف کریں؟
+    save_update_google: محفوظ کریں اور Google پر اپ ڈیٹ کریں
+    retry_send: دوبارہ بھیجیں
+    bad_response: "خراب جواب؟ مجھے بتائیں۔"
+    bad_response_detail: "کیا غلط تھا؟ (اختیاری)"
+    bad_response_placeholder: "مثلاً: بہت رسمی، غلط معلومات، سوال کا جواب نہیں دیا..."
+    send_feedback: رائے بھیجیں
+    feedback_sent: رائے بھیج دی گئی
+  google_location:
+    title: مقام منتخب کریں
+    subtitle: آپ کے Google اکاؤنٹ میں متعدد مقامات ہیں۔ %{name} سے جوڑنے کے لیے ایک
+      منتخب کریں۔
+  admin:
+    dashboard:
+      title: ایڈمن ڈیش بورڈ
+      businesses: کاروبار
+      name: نام
+      owner: مالک
+      daily_limit: یومیہ حد
+      view: دیکھیں
+    businesses:
+      daily_limit: یومیہ AI حد
+      daily_limit_hint: لامحدود کے لیے 0 مقرر کریں۔ اس کاروبار کے لیے یومیہ AI کالز
+        کی حد مقرر کرتا ہے۔
+      daily_remaining: آج باقی
+      recent_usage: حالیہ استعمال
+      time: وقت
+      caller: کالر
+      provider: فراہم کنندہ
+      tokens: ٹوکنز
+      cost: لاگت
+      latency: تاخیر
+      no_usage: ابھی تک کوئی استعمال ریکارڈ نہیں۔
+      limit_updated: یومیہ حد اپ ڈیٹ ہو گئی۔
+      limit_update_failed: حد اپ ڈیٹ ناکام ہو گئی۔
+    common:
+      calls_today: آج کی کالز
+      cost_today: آج کی لاگت
+      calls_this_month: اس ماہ کی کالز
+      cost_this_month: اس ماہ کی لاگت
+  platform_connections:
+    invalid_platform: غلط پلیٹ فارم۔
+    blank_identifier: براہ کرم صفحہ ID، ہینڈل، یا URL درج کریں۔
+    invalid_identifier: وہ %{platform} شناخت کنندہ سمجھ نہیں آیا۔ مکمل URL چسپاں کرنے
+      کی کوشش کریں۔
+    connected: "%{platform} جڑ گیا!"
+    already_connected: وہ %{platform} صفحہ پہلے سے جڑا ہوا ہے۔
+    disconnected: "%{platform} منقطع ہو گیا۔"
+    updated: "%{platform} کنکشن اپ ڈیٹ ہو گیا۔"
+    manual_badge: دستی
+    oauth_badge: OAuth
+    default_badge: طے شدہ
+    add_manually: دستی طور پر شامل کریں
+    add: شامل کریں
+    remove: ہٹائیں
+    remove_confirm: یہ کنکشن ہٹائیں؟
+    remove_oauth_hint: یہ کنکشن ہٹانے کے لیے، کاروبار کے صفحے سے اپنا OAuth منقطع
+      کریں۔
+    change: تبدیل کریں
+    select_page: "%{platform} صفحہ منتخب کریں"
+    select_page_hint: اس موافقت کے لیے کس صفحے پر پوسٹ کرنا ہے منتخب کریں۔
+    add_facebook_title: Facebook صفحہ شامل کریں
+    add_facebook_hint: اپنے Facebook صفحے کا URL یا عددی Page ID چسپاں کریں۔
+    edit_facebook_title: Facebook صفحہ میں ترمیم
+    facebook_placeholder: https://facebook.com/81531376566572 or 81531376566572
+    add_instagram_title: Instagram اکاؤنٹ شامل کریں
+    add_instagram_hint: اپنے Instagram پروفائل کا URL یا ہینڈل چسپاں کریں۔
+    edit_instagram_title: Instagram اکاؤنٹ میں ترمیم
+    instagram_placeholder: https://instagram.com/yourhandle or @yourhandle
+  flash:
+    not_found: صفحہ نہیں ملا۔
+    sign_in_required: جاری رکھنے کے لیے براہ کرم لاگ ان کریں۔
+    not_authorized: اجازت نہیں ہے۔
+    access_denied: رسائی سے انکار۔
+    signed_in: "%{email} کے طور پر لاگ ان ہو گئے"
+    signed_out: لاگ آؤٹ ہو گئے
+    oauth_provider_hint: یہ اکاؤنٹ %{provider} سائن ان استعمال کرتا ہے۔ نیچے "%{provider}
+      سے لاگ ان کریں" بٹن استعمال کریں، یا اکاؤنٹ کی ترتیبات میں پاس ورڈ مقرر کریں۔
+    invalid_credentials: غلط ای میل یا پاس ورڈ۔
+    confirm_email_first: براہ کرم پہلے اپنا ای میل تصدیق کریں۔ ایک نیا تصدیقی ای میل
+      بھیج دیا گیا ہے۔
+    auth_failed: 'تصدیق ناکام ہو گئی: %{message}'
+    qr_login_invalid: 'یہ لاگ ان لنک غلط ہے یا اس کی میعاد ختم ہو گئی ہے۔'
+    invalid_confirmation_link: غلط یا میعاد ختم شدہ تصدیقی لنک۔
+    email_confirmed: ای میل تصدیق ہو گیا! Dashi میں خوش آمدید۔
+    check_email_confirm: اپنا اکاؤنٹ تصدیق کرنے کے لیے اپنا ای میل چیک کریں۔
+    business_updated: کاروبار اپ ڈیٹ ہو گیا۔
+    bulk_reviews_started: "پس منظر میں بغیر جواب کے جائزوں کا جواب دیا جا رہا ہے..."
+    bulk_reviews_done: "مکمل! %{replied} جائزوں کا جواب دیا گیا (%{skipped} چھوڑ دیے گئے)۔"
+    default_page_set: طے شدہ پوسٹنگ صفحہ %{name} مقرر ہو گیا۔
+    now_monitoring: 'اب نگرانی جاری ہے: %{name}۔'
+    similar_post_exists: حال ہی میں ایک ملتی جلتی پوسٹ بنائی گئی تھی، اس لیے ہم نے وہی کھول دی۔
+    marked_as_posted: شائع شدہ کے طور پر نشان لگا دیا گیا۔
+    message_not_pending: پیغام منظوری کے لیے زیر التوا نہیں ہے۔
+    message_not_failed: پیغام ناکام نہیں ہوا۔
+    retry_queued: دوبارہ بھیجا جا رہا ہے...
+    response_approved: جواب منظور اور بھیج دیا گیا!
+    response_rejected: جواب مسترد ہو گیا۔
+    draft_requested: AI مسودے کی درخواست ہو گئی۔ چند سیکنڈ بعد ریفریش کریں۔
+    reply_not_editable: جواب صرف بھیجنے کے بعد ترمیم کیا جا سکتا ہے۔
+    reply_updated: جواب اپ ڈیٹ ہو گیا!
+    reply_deleted: جواب Google سے حذف ہو گیا۔
+    draft_updated: مسودہ اپ ڈیٹ ہو گیا۔
+    draft_feedback_received: رائے کا شکریہ!
+    ai_redrafting: AI دوبارہ مسودہ تیار کر رہا ہے...
+    adapting_for: "%{platform} کے لیے موافقت جاری..."
+    content_deleted: مواد حذف ہو گیا۔
+    adaptation_updated: "%{platform} موافقت اپ ڈیٹ ہو گئی۔"
+    business_ready: آپ کا کاروباری پروفائل تیار ہے!
+    ai_temporarily_unavailable: زیادہ طلب کی وجہ سے AI عارضی طور پر دستیاب نہیں ہے۔ براہ کرم کچھ لمحوں میں دوبارہ کوشش کریں۔
+    facebook_connect_failed: Facebook جوڑنا ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔
+    facebook_token_failed: Facebook جوڑنا ناکام ہو گیا۔ ٹوکن اپ گریڈ ناکام ہو گیا۔
+    facebook_no_pages: Facebook جوڑنا ناکام ہو گیا۔ کوئی صفحات نہیں ملے۔
+    facebook_connected: Facebook جڑ گیا! %{count} صفحہ(ات) منسلک ہو گئے۔
+    facebook_disconnected: "%{count} Facebook کنکشن(ز) منقطع ہو گئے۔"
+    instagram_connect_failed: Instagram جوڑنا ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔
+    instagram_profile_failed: Instagram جوڑنا ناکام ہو گیا۔ پروفائل حاصل نہیں ہو سکا۔
+    instagram_connected: Instagram جڑ گیا! @%{username}
+    instagram_no_connection: OAuth Instagram کنکشن نہیں ملا۔
+    instagram_disconnected: Instagram منقطع ہو گیا۔
+    google_connect_failed: Google جوڑنا ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔
+    google_no_locations: Google جوڑنا ناکام ہو گیا۔ کوئی مقامات نہیں ملے۔
+    google_connected: Google بزنس پروفائل جڑ گیا!
+    google_session_expired: سیشن کی میعاد ختم ہو گئی۔ براہ کرم Google دوبارہ جوڑیں۔
+    google_location_not_found: مقام نہیں ملا۔ براہ کرم دوبارہ کوشش کریں۔
+    google_disconnected: "%{count} Google کنکشن(ز) منقطع ہو گئے۔"
+    post_generating: آپ کی پوسٹ تیار ہو رہی ہے! پیش رفت کی تازہ کاری یہاں دیکھیں۔
+    post_deleted: پوسٹ حذف ہو گئی۔
+    post_regenerating: پوسٹ دوبارہ تیار ہو رہی ہے...
+    post_not_ready: پوسٹ دوبارہ تیاری کے لیے تیار نہیں ہے۔
+    post_generating_for: "%{platform} کے لیے پوسٹ تیار ہو رہی ہے..."
+    caption_updated: کیپشن اپ ڈیٹ ہو گیا۔
+    invalid_platform: غلط پلیٹ فارم۔
+    publish_in_progress: شائع کرنا پہلے سے جاری ہے۔ براہ کرم انتظار کریں۔
+    publish_unsupported: براہ راست شائع کرنا صرف Facebook اور Instagram کے لیے دستیاب
+      ہے۔
+    publish_no_oauth: براہ راست شائع کرنے کے لیے OAuth کنکشن درکار ہے۔
+    post_publishing: "%{platform} پر شائع ہو رہا ہے..."
+  footer:
+    terms_of_service: سروس کی شرائط
+    privacy_policy: رازداری کی پالیسی
+    contact: رابطہ
+  kb_suggestions:
+    title: نالج بیس کی تجویز کردہ تازہ کاریاں
+    hint: AI نے آپ کے ترمیم شدہ جوابات میں اصلاحات کا پتہ لگایا۔ اپنے نالج بیس کو
+      درست رکھنے کے لیے ان کا جائزہ لیں اور لاگو کریں۔
+    accept: لاگو کریں
+    reject: مسترد کریں
+    accepted: نالج بیس کی تازہ کاری لاگو ہو گئی۔
+    rejected: تجویز مسترد کر دی گئی۔
+    accept_confirm: یہ تازہ کاری اپنے نالج بیس پر لاگو کریں؟
+    expired_title: میعاد ختم شدہ تجاویز (%{count})
+    expired_hint: یہ تجاویز وقت پر منظور نہ ہونے کی وجہ سے ختم ہو گئیں۔ آپ ابھی بھی
+      انہیں لاگو کر سکتے ہیں۔

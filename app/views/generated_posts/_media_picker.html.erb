@@ -1,0 +1,26 @@
+<%# Grid of selectable media items from the business's library.
+    Each thumbnail is clickable — selected items get a ring highlight.
+    Hidden fields are injected by the media_picker Stimulus controller.
+    The grid target allows the controller to inject AJAX-uploaded items. %>
+<% if media_items.any? %>
+  <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2"
+       data-media-picker-target="grid">
+    <% media_items.each do |item| %>
+      <%= render "media_items/picker_card", item: item %>
+    <% end %>
+  </div>
+  <% if local_assigns[:has_more] %>
+    <div class="text-center mt-3" data-media-picker-target="loadMoreWrapper">
+      <button type="button"
+              class="btn btn-outline btn-sm"
+              data-action="media-picker#loadMore"
+              data-media-picker-target="loadMoreBtn">
+        <%= t("generated_posts.new.load_more") %>
+      </button>
+    </div>
+  <% end %>
+<% else %>
+  <div class="text-center py-8 opacity-60" data-media-picker-target="emptyState">
+    <p><%= t("generated_posts.new.no_media") %></p>
+  </div>
+<% end %>

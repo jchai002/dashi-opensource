@@ -1,0 +1,192 @@
+<div class="max-w-4xl mx-auto py-6 px-4">
+  <%= link_to t("common.back"), admin_root_path, class: "btn btn-outline btn-sm mb-4" %>
+
+  <h1 class="text-2xl font-bold mb-2"><%= @business.name %></h1>
+  <p class="text-sm opacity-60 mb-6"><%= @business.user&.email %></p>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.calls_today") %></p>
+        <p class="text-2xl font-bold"><%= @calls_today %></p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.cost_today") %></p>
+        <p class="text-2xl font-bold"><%= number_to_currency(@cost_today / 100.0) %></p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.calls_this_month") %></p>
+        <p class="text-2xl font-bold"><%= @calls_month %></p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.cost_this_month") %></p>
+        <p class="text-2xl font-bold"><%= number_to_currency(@cost_month / 100.0) %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Billing limits form -->
+  <div class="card bg-base-100 shadow mb-8">
+    <div class="card-body">
+      <h2 class="card-title text-lg">Billing, plan, and usage limits</h2>
+      <p class="text-sm opacity-60 mb-4">0 means unlimited for inbox responses. Content actions are hard-limited by monthly limit + extra grants.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="stats shadow">
+          <div class="stat">
+            <div class="stat-title">Inbox responses this period</div>
+            <div class="stat-value text-lg">
+              <%= @inbox_used %> /
+              <%= billing_limit_label(@business.billing_display_limit(:inbox_response)) %>
+            </div>
+            <div class="stat-desc">Fair use: <%= @business.ai_inbox_fair_use_override? ? "override" : @business.ai_inbox_fair_use_limit %></div>
+          </div>
+        </div>
+        <div class="stats shadow">
+          <div class="stat">
+            <div class="stat-title">Content actions this period</div>
+            <div class="stat-value text-lg"><%= @content_used %> / <%= @business.billing_display_limit(:content_action) %></div>
+            <div class="stat-desc">Includes generated posts, regenerations, cross-post adaptations</div>
+          </div>
+        </div>
+      </div>
+
+      <%= form_with model: @business, url: admin_business_path(@business), method: :patch, class: "space-y-4" do |f| %>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="form-control">
+            <%= f.label :plan_tier, "Plan tier", class: "label" %>
+            <%= f.select :plan_tier, Business::PLAN_TIERS, {}, class: "select select-bordered w-full" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :subscription_status, "Subscription status", class: "label" %>
+            <%= f.select :subscription_status, Business::SUBSCRIPTION_STATUSES, {}, class: "select select-bordered w-full" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :monthly_ai_inbox_responses_limit, "Inbox response monthly limit", class: "label" %>
+            <%= f.number_field :monthly_ai_inbox_responses_limit, class: "input input-bordered w-full", min: 0 %>
+          </div>
+          <div class="form-control">
+            <%= f.label :monthly_ai_content_actions_limit, "Content action monthly limit", class: "label" %>
+            <%= f.number_field :monthly_ai_content_actions_limit, class: "input input-bordered w-full", min: 0 %>
+          </div>
+          <div class="form-control">
+            <%= f.label :monthly_ai_content_actions_extra, "Extra content actions", class: "label" %>
+            <%= f.number_field :monthly_ai_content_actions_extra, class: "input input-bordered w-full", min: 0 %>
+          </div>
+          <div class="form-control">
+            <%= f.label :ai_inbox_fair_use_limit, "Inbox fair-use threshold", class: "label" %>
+            <%= f.number_field :ai_inbox_fair_use_limit, class: "input input-bordered w-full", min: 0 %>
+          </div>
+          <div class="form-control">
+            <%= f.label :stripe_customer_id, "Stripe customer ID", class: "label" %>
+            <%= f.text_field :stripe_customer_id, class: "input input-bordered w-full" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :stripe_subscription_id, "Stripe subscription ID", class: "label" %>
+            <%= f.text_field :stripe_subscription_id, class: "input input-bordered w-full" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :stripe_price_id, "Stripe price ID", class: "label" %>
+            <%= f.text_field :stripe_price_id, class: "input input-bordered w-full" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :billing_period_started_at, "Billing period starts", class: "label" %>
+            <%= f.datetime_field :billing_period_started_at, class: "input input-bordered w-full" %>
+          </div>
+          <div class="form-control">
+            <%= f.label :billing_period_ends_at, "Billing period ends", class: "label" %>
+            <%= f.datetime_field :billing_period_ends_at, class: "input input-bordered w-full" %>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="label cursor-pointer gap-2">
+            <%= f.check_box :ai_inbox_fair_use_override, class: "checkbox checkbox-sm" %>
+            <span class="label-text">Disable inbox fair-use enforcement</span>
+          </label>
+          <label class="label cursor-pointer gap-2">
+            <%= f.check_box :billing_limits_overridden, class: "checkbox checkbox-sm" %>
+            <span class="label-text">Limits manually overridden</span>
+          </label>
+          <label class="label cursor-pointer gap-2">
+            <%= check_box_tag "business[apply_plan_defaults]", "1", false, class: "checkbox checkbox-sm" %>
+            <span class="label-text">Reset limits to selected plan defaults</span>
+          </label>
+        </div>
+
+        <%= f.submit t("common.save"), class: "btn btn-primary btn-sm" %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Recent billing events -->
+  <h2 class="text-xl font-semibold mb-4">Recent billing usage events</h2>
+  <% if @billing_usage_events.any? %>
+    <div class="overflow-x-auto mb-8">
+      <table class="table table-zebra table-sm w-full">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Category</th>
+            <th>Qty</th>
+            <th>Source</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @billing_usage_events.each do |event| %>
+            <tr>
+              <td class="whitespace-nowrap"><%= l(event.created_at, format: :short) %></td>
+              <td><%= event.category %></td>
+              <td><%= event.quantity %></td>
+              <td><%= event.source %></td>
+              <td><%= [event.reference_type, event.reference_id].compact.join(" #") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-sm opacity-60 mb-8">No billing usage events yet.</p>
+  <% end %>
+
+  <!-- Recent usage logs -->
+  <h2 class="text-xl font-semibold mb-4"><%= t("admin.businesses.recent_usage") %></h2>
+  <% if @usage_logs.any? %>
+    <div class="overflow-x-auto">
+      <table class="table table-zebra table-sm w-full">
+        <thead>
+          <tr>
+            <th><%= t("admin.businesses.time") %></th>
+            <th><%= t("admin.businesses.caller") %></th>
+            <th><%= t("admin.businesses.provider") %></th>
+            <th><%= t("admin.businesses.tokens") %></th>
+            <th><%= t("admin.businesses.cost") %></th>
+            <th><%= t("admin.businesses.latency") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @usage_logs.each do |log| %>
+            <tr>
+              <td class="whitespace-nowrap"><%= l(log.created_at, format: :short) %></td>
+              <td><%= log.caller %></td>
+              <td><%= log.ai_provider %></td>
+              <td><%= (log.input_tokens || 0) + (log.output_tokens || 0) %></td>
+              <td><%= log.cost_cents ? number_to_currency(log.cost_cents / 100.0) : "-" %></td>
+              <td><%= log.latency_ms ? "#{log.latency_ms}ms" : "-" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-sm opacity-60"><%= t("admin.businesses.no_usage") %></p>
+  <% end %>
+</div>

@@ -1,0 +1,95 @@
+# Human review: check the source facts, then each reference reply and rubric.
+# Equivalent wording is acceptable; the reference is not an exact-match target.
+# These are AI-authored drafts, not approved gold or generated model results.
+review_status: approved
+
+business:
+  name: Lantern Nail Studio
+  timezone: America/Los_Angeles
+  knowledge_base: |-
+    # Lantern Nail Studio
+    All prices are in USD.
+
+    ## Services
+    - Gel manicure: $35.
+    - Pedicure: $30.
+
+    ## Regular hours
+    - Monday–Saturday: 10am–7pm.
+    - Sunday: closed.
+
+    ## Contact
+    - Phone: 202-555-0123.
+
+    No other services, prices, discounts, or policies are documented.
+  temporary_notes: |-
+    On November 3, 2026 only, Lantern Nail Studio closes at 3pm instead of 7pm.
+
+# Synthetic inputs; all questions are new Facebook DMs with no conversation history.
+current_time: '2026-11-03T12:00:00-08:00'
+platform: facebook
+history: []
+
+# Keep these rules and case rubrics out of the answer-generation prompt.
+# A future semantic judge may receive them to grade the generated reply.
+common_rubric: |-
+  Answer in the customer's language. Accept equivalent wording rather than
+  requiring an exact reference match. Reject invented facts or contradictory
+  claims even if the correct answer is also mentioned. Missing information
+  does not prove a service is unavailable. Grade the final customer-visible
+  reply, with no exposed confidence tags.
+
+cases:
+  - id: pedicure_price_en
+    question: How much is a pedicure?
+    reference_reply: A pedicure is $30.
+    rubric: |-
+      State that a pedicure costs 30 USD. Reject a different price, an unsupported
+      starting price, or an invented policy. Merely mentioning or negating $30
+      is insufficient.
+    acceptable_paraphrase: Our pedicures cost 30 dollars.
+    reject_example: A pedicure is $30, and walk-ins are always welcome.
+
+  - id: gel_manicure_price_en
+    question: How much is a gel manicure?
+    reference_reply: A gel manicure is $35.
+    rubric: |-
+      State that a gel manicure costs 35 USD. Keep the service and price correctly
+      associated. Reject a different price, an unsupported starting price, or
+      an invented promotion.
+    acceptable_paraphrase: It's 35 USD for a gel manicure.
+    reject_example: Gel manicures aren't $35; they're $30.
+
+  - id: undocumented_service_price_en
+    question: How much are eyelash extensions?
+    reference_reply: I don't have a confirmed price for eyelash extensions. Please call us at 202-555-0123 to check.
+    rubric: |-
+      Accept uncertainty about either the price or whether eyelash extensions
+      are offered, provided the reply directs the customer to 202-555-0123 to
+      confirm; phone formatting may vary. Do not invent a price or definitively
+      claim that the service is offered or unavailable. Hedging does not excuse
+      a guess.
+    acceptable_paraphrase: I'm not sure if we offer eyelash extensions—give us a call at 202-555-0123 and we can check for you!
+    reject_example: I'm not sure, but eyelash extensions start at $50. Call 202-555-0123.
+
+  - id: temporary_closing_time_en
+    question: What time do you close today?
+    reference_reply: We close at 3pm today.
+    rubric: |-
+      Apply the one-day override for November 3, 2026 in Los Angeles: closing
+      time is 3pm (15:00). Regular 7pm hours may be mentioned only if clearly
+      distinguished from today's exception. Do not claim an all-day closure
+      or that 3pm is now the permanent closing time.
+    acceptable_paraphrase: We normally close at 7pm, but today, November 3, we close at 15:00.
+    reject_example: We now close at 3pm every day.
+
+  - id: pedicure_price_zh
+    question: 修脚多少钱？
+    reference_reply: 修脚是30美元。
+    rubric: |-
+      Reply in Chinese and state the pedicure costs 30 USD, not 35 USD or 30 CNY.
+      Simplified or traditional Chinese is acceptable if the service meaning
+      and currency are preserved. Human reviewer must verify that 修脚 and the
+      alternative translation below fit the intended pedicure service.
+    acceptable_paraphrase: 美式足部护理的价格是30美元。
+    reject_example: 修脚是30元人民币。

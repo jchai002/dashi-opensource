@@ -1,0 +1,53 @@
+<div id="notifications_card">
+  <h2 class="card-title text-lg"><%= t("businesses.edit.notifications") %></h2>
+
+  <%# Notifications on/off toggle %>
+  <%= form_with(model: business, url: business_path(business), method: :patch, class: "mb-4",
+        data: { controller: "auto-submit" }) do |f| %>
+    <label class="flex items-center gap-3 cursor-pointer">
+      <input type="hidden" name="business[notifications_enabled]" value="0">
+      <input type="checkbox" name="business[notifications_enabled]" value="1"
+             class="toggle toggle-primary"
+             <%= "checked" if business.notifications_enabled? %>
+             data-action="change->auto-submit#submit">
+      <div>
+        <span class="text-sm font-semibold"><%= t("businesses.edit.notifications_enabled") %></span>
+        <p class="text-xs opacity-50"><%= t("businesses.edit.notifications_enabled_hint") %></p>
+      </div>
+    </label>
+  <% end %>
+
+  <%# Warning: notifications off + some activity needs approval %>
+  <% unless business.notifications_enabled? %>
+    <% has_approval_needed = business.auto_reply_facebook != Business::AUTO_REPLY_ALL ||
+         business.auto_reply_instagram != Business::AUTO_REPLY_ALL ||
+         business.auto_reply_google != Business::AUTO_REPLY_ALL %>
+    <% if has_approval_needed %>
+      <div class="alert alert-warning text-sm mb-4">
+        <%= t("businesses.edit.notifications_off_warning") %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= form_with(model: business, url: business_path(business), method: :patch, class: "space-y-4",
+        data: { controller: "channel-selector",
+                action: "telegram-status:changed->channel-selector#telegramStatusChanged" }) do |f| %>
+    <div class="form-control">
+      <%= f.label :notification_channel, t("businesses.edit.notification_channel"), class: "label" %>
+      <%= f.select :notification_channel, [[t("notification_channels.sms"), "sms"], [t("notification_channels.whatsapp"), "whatsapp"], [t("notification_channels.telegram"), "telegram"]], {},
+          class: "select select-bordered w-full",
+          data: { channel_selector_target: "channel", action: "change->channel-selector#channelChanged" } %>
+    </div>
+
+    <%# Warning: channel selected but no corresponding number/link %>
+    <% channel = business.notification_channel %>
+    <% channel_missing = (channel == "sms" && business.sms_number.blank?) ||
+         (channel == "whatsapp" && business.whatsapp_number.blank?) ||
+         (channel == "telegram" && !business.telegram_linked?) %>
+    <% if channel_missing %>
+      <div class="alert alert-warning text-sm">
+        <%= t("businesses.edit.channel_needs_#{channel}") %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

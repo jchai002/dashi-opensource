@@ -1,0 +1,19 @@
+<%# Optional text feedback form, shown after thumbs-down click.
+    Requires an enclosing exclusive-details controller.
+    Local: message %>
+<% if message.draft_feedback.blank? %>
+  <div class="hidden mt-3" data-exclusive-details-target="feedbackForm">
+    <div class="bg-warning/10 p-4 rounded-lg">
+      <%= form_tag report_draft_message_path(message), method: :post do %>
+        <label class="text-xs font-semibold opacity-60 mb-1 block"><%= t("message_actions.bad_response_detail") %></label>
+        <%= text_area_tag :feedback, nil,
+            class: "textarea textarea-bordered w-full",
+            rows: 2, placeholder: t("message_actions.bad_response_placeholder") %>
+        <div class="flex gap-2 mt-2">
+          <%= submit_tag t("message_actions.send_feedback"), class: "btn btn-sm btn-warning" %>
+          <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

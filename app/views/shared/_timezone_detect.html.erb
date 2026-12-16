@@ -1,0 +1,5 @@
+<% if current_business && current_business.timezone.blank? %>
+  <div data-controller="timezone-detect"
+       data-timezone-detect-url-value="<%= business_path(current_business, format: :json) %>"
+       data-timezone-detect-current-value="<%= current_business.timezone %>"></div>
+<% end %>

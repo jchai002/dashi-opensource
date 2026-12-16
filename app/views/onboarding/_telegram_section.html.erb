@@ -1,0 +1,18 @@
+<div id="onboarding_telegram_section">
+  <% if business.telegram_linked? %>
+    <div class="alert alert-success">
+      <span><%= t("onboarding.notification_setup.telegram_linked") %></span>
+    </div>
+  <% else %>
+    <p class="text-sm opacity-60 mb-3"><%= t("onboarding.notification_setup.telegram_hint") %></p>
+    <% deep_link = business.telegram_deep_link %>
+    <% if deep_link %>
+      <a href="<%= deep_link %>" target="_blank" class="btn btn-outline btn-primary w-full">
+        <%= t("onboarding.notification_setup.telegram_link") %>
+      </a>
+      <p class="text-xs opacity-50 mt-2 text-center">
+        <%= t("onboarding.notification_setup.telegram_linking") %>
+      </p>
+    <% end %>
+  <% end %>
+</div>

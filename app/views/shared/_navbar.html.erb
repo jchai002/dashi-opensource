@@ -1,0 +1,135 @@
+<% if impersonating? %>
+  <div class="bg-warning text-warning-content text-center text-sm py-1 px-4 flex items-center justify-center gap-2">
+    Viewing as <strong><%= current_user.email %></strong>
+    <%= button_to "Stop", admin_stop_impersonating_path, method: :delete, class: "btn btn-xs btn-ghost font-bold" %>
+  </div>
+<% end %>
+<div class="navbar bg-base-200 shadow-sm mb-6">
+  <div class="flex-1">
+    <%= link_to root_path, class: "btn btn-ghost" do %>
+      <img src="/dashi_logo.png" alt="<%= t("common.app_name") %>" class="h-12">
+    <% end %>
+  </div>
+  <% if logged_in? %>
+    <div class="flex-none flex items-center gap-1">
+      <%# Desktop nav links — pill-shaped hover %>
+      <ul class="menu menu-horizontal px-1 hidden lg:flex">
+        <% nav_items.each do |item| %>
+          <% if item[:dropdown] %>
+            <li>
+              <details>
+                <summary class="rounded-full"><%= item[:label] %></summary>
+                <ul class="bg-base-100 rounded-box z-50 w-40 shadow-lg">
+                  <% item[:dropdown].each do |sub| %>
+                    <li><%= link_to sub[:label], sub[:path] %></li>
+                  <% end %>
+                </ul>
+              </details>
+            </li>
+          <% else %>
+            <li><%= link_to item[:label], item[:path], class: "rounded-full" %></li>
+          <% end %>
+        <% end %>
+      </ul>
+      <%# Desktop language dropdown %>
+      <div class="dropdown dropdown-end hidden lg:block">
+        <div tabindex="0" role="button" class="btn btn-ghost rounded-full gap-2 px-3 py-1.5" aria-label="Language">
+          <div class="w-7 h-7 flex items-center justify-center rounded-full bg-base-100 border border-base-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9Z" />
+            </svg>
+          </div>
+          <span class="text-sm"><%= t("navbar.language") %></span>
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-10 p-2 shadow">
+          <% ApplicationHelper::LOCALE_NAMES.each do |code, name| %>
+            <li><a href="?locale=<%= code %>" class="<%= 'active' if I18n.locale.to_s == code.to_s %>"><%= name %></a></li>
+          <% end %>
+        </ul>
+      </div>
+      <%# Desktop avatar dropdown %>
+      <div class="dropdown dropdown-end hidden lg:block">
+        <div tabindex="0" role="button" class="btn btn-ghost rounded-full gap-2 px-3 py-1.5">
+          <div class="w-7 h-7 rounded-full overflow-hidden">
+            <% if current_user.avatar_url.present? %>
+              <img src="<%= current_user.avatar_url %>" alt="<%= current_user.name %>" class="w-full h-full object-cover" />
+            <% else %>
+              <div class="bg-neutral text-neutral-content w-7 h-7 flex items-center justify-center rounded-full text-xs">
+                <%= current_user.name&.first&.upcase || "?" %>
+              </div>
+            <% end %>
+          </div>
+          <span class="text-sm"><%= t("navbar.settings") %></span>
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-10 p-2 shadow whitespace-nowrap">
+          <li class="menu-title"><%= current_user.email %></li>
+          <% if current_business %>
+            <li><%= link_to t("navbar.business_settings"), edit_business_path(current_business) %></li>
+          <% end %>
+          <li><%= link_to t("navbar.account_settings"), edit_account_path %></li>
+          <li><%= link_to t("navbar.sign_out"), logout_path, data: { turbo_method: :delete } %></li>
+        </ul>
+      </div>
+      <%# Mobile hamburger — opens slide-in drawer %>
+      <label for="mobile-drawer" class="btn btn-ghost btn-circle lg:hidden" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </label>
+    </div>
+  <% end %>
+</div>
+
+<% if logged_in? %>
+  <%# Mobile slide-in drawer %>
+  <input id="mobile-drawer" type="checkbox" class="hidden peer/drawer" />
+  <label for="mobile-drawer" class="fixed inset-0 bg-black/40 z-40 hidden peer-checked/drawer:block cursor-default"></label>
+  <div class="fixed top-0 end-0 h-full w-72 bg-base-100 shadow-xl z-50 translate-x-full rtl:-translate-x-full peer-checked/drawer:translate-x-0 rtl:peer-checked/drawer:-translate-x-0 transition-transform duration-200 ease-in-out overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-base-300">
+      <span class="font-semibold text-sm truncate"><%= current_user.name || current_user.email %></span>
+      <label for="mobile-drawer" class="btn btn-ghost btn-circle btn-sm" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </label>
+    </div>
+    <ul class="menu p-4 gap-1">
+      <% nav_items.each do |item| %>
+        <% if item[:dropdown] %>
+          <li>
+            <details>
+              <summary><%= item[:label] %></summary>
+              <ul>
+                <% item[:dropdown].each do |sub| %>
+                  <li><%= link_to sub[:label], sub[:path] %></li>
+                <% end %>
+              </ul>
+            </details>
+          </li>
+        <% else %>
+          <li><%= link_to item[:label], item[:path] %></li>
+        <% end %>
+      <% end %>
+      <li>
+        <details>
+          <summary><%= t("navbar.settings") %></summary>
+          <ul>
+            <% if current_business %>
+              <li><%= link_to t("navbar.business_settings"), edit_business_path(current_business) %></li>
+            <% end %>
+            <li><%= link_to t("navbar.account_settings"), edit_account_path %></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><%= t("navbar.language") %></summary>
+          <ul>
+            <% ApplicationHelper::LOCALE_NAMES.each do |code, name| %>
+              <li><a href="?locale=<%= code %>" class="<%= 'active' if I18n.locale.to_s == code.to_s %>"><%= name %></a></li>
+            <% end %>
+          </ul>
+        </details>
+      </li>
+      <li class="mt-3"><%= link_to t("navbar.sign_out"), logout_path, data: { turbo_method: :delete } %></li>
+    </ul>
+  </div>
+<% end %>

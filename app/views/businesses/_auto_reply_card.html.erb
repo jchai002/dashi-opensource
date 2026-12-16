@@ -1,0 +1,45 @@
+<h2 class="card-title text-lg"><%= t("businesses.edit.auto_reply") %></h2>
+<p class="text-sm text-base-content/60"><%= t("businesses.edit.auto_reply_hint") %></p>
+
+<% auto_reply_modes = [
+     { value: Business::AUTO_REPLY_OFF, label: t("businesses.edit.auto_reply_off"), hint: t("businesses.edit.auto_reply_off_hint") },
+     { value: Business::AUTO_REPLY_CONFIDENT, label: t("businesses.edit.auto_reply_confident"), hint: t("businesses.edit.auto_reply_confident_hint") },
+     { value: Business::AUTO_REPLY_ALL, label: t("businesses.edit.auto_reply_all"), hint: t("businesses.edit.auto_reply_all_hint") }
+   ] %>
+
+<%# Booking approval toggle — only show if business has bookable resources %>
+<% if business.bookable_resources.active.exists? %>
+  <%= form_with(model: business, url: business_path(business), method: :patch, class: "mt-2 mb-4",
+        data: { controller: "auto-submit" }) do |f| %>
+    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg border border-base-300 hover:bg-base-200">
+      <%= f.check_box :require_booking_approval, class: "toggle toggle-primary",
+          data: { action: "change->auto-submit#submit" } %>
+      <div>
+        <span class="text-sm font-semibold"><%= t("businesses.edit.require_booking_approval") %></span>
+        <p class="text-xs opacity-50"><%= t("businesses.edit.require_booking_approval_hint") %></p>
+      </div>
+    </label>
+  <% end %>
+<% end %>
+
+<% %w[facebook instagram google].each do |platform| %>
+  <% field = :"auto_reply_#{platform}" %>
+  <% current_value = business.send(field) %>
+  <%= form_with(model: business, url: business_path(business), method: :patch, class: "mt-4",
+      data: { controller: "auto-submit" }) do |f| %>
+    <label class="text-sm font-semibold"><%= t("businesses.edit.auto_reply_#{platform}") %></label>
+    <div class="space-y-2 mt-2">
+      <% auto_reply_modes.each do |mode| %>
+        <label class="flex items-start gap-2 p-2 rounded-lg border cursor-pointer hover:bg-base-200 <%= current_value == mode[:value] ? 'border-primary bg-base-200' : 'border-base-300' %>">
+          <%= f.radio_button field, mode[:value], checked: current_value == mode[:value],
+              class: "radio radio-primary radio-sm mt-0.5",
+              data: { action: "change->auto-submit#submit" } %>
+          <div>
+            <span class="text-sm"><%= mode[:label] %></span>
+            <p class="text-xs opacity-50"><%= mode[:hint] %></p>
+          </div>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

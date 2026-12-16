@@ -1,0 +1,91 @@
+<div class="max-w-5xl mx-auto py-6 px-4">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Music Tracks</h1>
+    <%= link_to "Dashboard", admin_root_path, class: "btn btn-outline btn-sm" %>
+  </div>
+
+  <%# Upload form %>
+  <div class="card bg-base-100 shadow-sm mb-6">
+    <div class="card-body">
+      <h2 class="card-title text-sm uppercase opacity-50">Upload Tracks</h2>
+      <%= form_tag admin_music_tracks_path, multipart: true, class: "flex items-end gap-4" do %>
+        <div class="form-control flex-1">
+          <label class="label text-sm">Audio Files</label>
+          <%= file_field_tag "files[]", multiple: true, class: "file-input file-input-bordered w-full", accept: "audio/*", required: true %>
+        </div>
+        <%= submit_tag "Upload", class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Track list %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <% if @tracks.any? %>
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Mood Tags</th>
+                <th>Status</th>
+                <th>Details</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @tracks.each do |track| %>
+                <tr>
+                  <td class="font-medium"><%= track.name %></td>
+                  <td>
+                    <% Array(track.mood_tags).each do |tag| %>
+                      <span class="badge badge-sm badge-outline"><%= tag %></span>
+                    <% end %>
+                    <% if track.mood_tags.blank? && track.analyzed? %>
+                      <span class="opacity-40">—</span>
+                    <% end %>
+                  </td>
+                  <td>
+                    <% if !track.analyzed? %>
+                      <span class="badge badge-sm badge-warning">Analyzing...</span>
+                    <% elsif track.active? %>
+                      <span class="badge badge-sm badge-success">Ready</span>
+                    <% else %>
+                      <span class="badge badge-sm badge-ghost">Inactive</span>
+                    <% end %>
+                  </td>
+                  <td class="text-sm opacity-60">
+                    <% if track.ai_analysis.present? %>
+                      <%= track.ai_analysis["genre"] %>
+                      · <%= track.ai_analysis["energy"] %> energy
+                      · <%= track.ai_analysis["tempo"] %> tempo
+                    <% end %>
+                  </td>
+                  <td class="flex gap-1 whitespace-nowrap">
+                    <%= button_to track.active? ? "Deactivate" : "Activate",
+                          toggle_active_admin_music_track_path(track),
+                          method: :patch,
+                          class: "btn btn-xs btn-outline" %>
+                    <% if track.analyzed? %>
+                      <%= button_to "Re-classify",
+                            reclassify_admin_music_track_path(track),
+                            method: :post,
+                            class: "btn btn-xs btn-outline" %>
+                    <% end %>
+                    <%= button_to "Delete",
+                          admin_music_track_path(track),
+                          method: :delete,
+                          class: "btn btn-xs btn-error btn-outline",
+                          data: { turbo_confirm: "Delete this music track?" } %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-sm opacity-50">No music tracks yet. Upload one above.</p>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<%= turbo_frame_tag "telegram_status" do %>
+  <div class="space-y-2 mb-3" data-controller="telegram-status"
+       data-telegram-status-linked-value="<%= business.telegram_linked? %>">
+    <div class="flex items-center gap-3 whitespace-nowrap">
+      <span class="text-sm font-semibold"><%= t("businesses.edit.telegram_status") %>:</span>
+      <% if business.telegram_linked? %>
+        <span class="badge badge-success"><%= t("businesses.edit.telegram_linked") %></span>
+        <% if business.notification_channel == "telegram" %>
+          <div class="tooltip" data-tip="<%= t('businesses.edit.telegram_unlink_disabled_tip') %>">
+            <button class="btn btn-xs btn-outline btn-error" disabled><%= t("businesses.edit.telegram_unlink") %></button>
+          </div>
+        <% else %>
+          <%= link_to t("businesses.edit.telegram_unlink"),
+                unlink_telegram_business_path(business),
+                class: "btn btn-xs btn-outline btn-error",
+                data: { turbo_method: :delete, turbo_confirm: t("businesses.edit.telegram_unlink_confirm") } %>
+        <% end %>
+      <% else %>
+        <span class="badge badge-warning"><%= t("businesses.edit.telegram_not_linked") %></span>
+        <a href="<%= business.telegram_deep_link %>" target="_blank" class="btn btn-xs btn-outline btn-primary">
+          <%= t("businesses.edit.telegram_relink") %>
+        </a>
+      <% end %>
+    </div>
+    <% if !business.telegram_linked? && business.notification_channel == "telegram" %>
+      <p class="text-error text-sm font-semibold"><%= t("businesses.edit.telegram_channel_warning") %></p>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,3 @@
+<% messages.each do |message| %>
+  <%= render "businesses/conversation_card", message: message, conversation: message.conversation, card_type: :dm %>
+<% end %>

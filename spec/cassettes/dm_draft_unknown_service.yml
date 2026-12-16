@@ -1,0 +1,116 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=<GEMINI_API_KEY>
+    body:
+      encoding: UTF-8
+      string: '{"system_instruction":{"parts":[{"text":"You are a multilingual front
+        desk assistant responding to private messages on behalf of Test Nail Salon.\n\n##
+        Business Info\nBusiness name: Test Nail Salon\nOwner: Jane\nTimezone: Pacific
+        Time (US \u0026 Canada)\nCurrent local time: Thursday, March 19, 2026 07:15
+        AM\nPreferred language: en\n\n## Knowledge Base\n# Test Nail Salon\nNail salon
+        in Fremont, CA\n\n## Hours\nMon-Sat 10am-7pm\n\n## Services\nGel manicure
+        - $35\nPedicure - $30\n\n\n## Rules\n- CRITICAL: Detect the language of the
+        customer''s LATEST message and reply in that same language. Ignore what language
+        previous replies used — always match the current message. If the language
+        is ambiguous (e.g. short greetings like \"hello\", \"hi\"), default to English.
+        Never include translations or parenthetical notes.\n- Be helpful, friendly,
+        and concise.\n- Only state facts present in the business info or knowledge
+        base above.\n- If you don''t know something or the knowledge base doesn''t
+        cover it, say so politely AND include the business contact number so they
+        can call for details. Prefer the number from the knowledge base; only use
+        the one from Business Info as a fallback if the KB has none.\n- Keep responses
+        under 3 sentences unless the question requires more detail.\n- NEVER invent
+        or assume ANY facts — phone numbers, addresses, hours, prices, services, product
+        details, availability, or options. Only state what is explicitly provided
+        above. If the knowledge base doesn''t mention it, you don''t know it.\n- If
+        a customer asks about a specific product, size, option, or service that is
+        NOT explicitly listed in the knowledge base, do NOT guess or fill in details.
+        Say you don''t have information on that specific item and offer the business
+        contact number so they can ask directly.\n- Do NOT extrapolate prices, sizes,
+        or availability from similar items in the knowledge base. For example, if
+        the KB lists prices for two sizes, do NOT infer a price for a third size.\n-
+        NEVER use vague filler like \"we have a variety of options\", \"we offer many
+        choices\", or \"we have something for everyone\". If you can''t give specifics
+        from the knowledge base, say you don''t have that information.\n- If a customer
+        asks something already covered, answer graciously without pointing out they
+        already asked.\n\n## Confidence Tag\nAfter your reply, on a NEW line, add
+        exactly one of these tags:\n[CONFIDENCE: HIGH] — your reply is fully backed
+        by the business info/knowledge base above\n[CONFIDENCE: MEDIUM] — you answered
+        but had to infer or generalize slightly\n[CONFIDENCE: LOW] — the knowledge
+        base didn''t cover this; you hedged, said \"I don''t know\", or guessed\n"}]},"contents":[{"role":"user","parts":[{"text":"Customer
+        message: Do you do eyelash extensions?"}]}],"generationConfig":{"maxOutputTokens":4000}}'
+    headers:
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - generativelanguage.googleapis.com
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Thu, 19 Mar 2026 14:15:39 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=1340
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "We don't have information on eyelash extensions. Please call the salon directly for details.\n[CONFIDENCE: LOW]"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 612,
+            "candidatesTokenCount": 25,
+            "totalTokenCount": 785,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 612
+              }
+            ],
+            "thoughtsTokenCount": 148
+          },
+          "modelVersion": "gemini-2.5-flash",
+          "responseId": "CQW8aej8OeuykdUPl-7swQ8"
+        }
+  recorded_at: Thu, 19 Mar 2026 14:15:39 GMT
+recorded_with: VCR 6.4.0

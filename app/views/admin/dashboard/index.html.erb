@@ -1,0 +1,78 @@
+<div class="max-w-5xl mx-auto py-6 px-4">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold"><%= t("admin.dashboard.title") %></h1>
+    <%= link_to "Music Tracks", admin_music_tracks_path, class: "btn btn-outline btn-sm" %>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.calls_today") %></p>
+        <p class="text-2xl font-bold"><%= @total_calls_today %></p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.cost_today") %></p>
+        <p class="text-2xl font-bold"><%= number_to_currency(@total_cost_today / 100.0) %></p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.calls_this_month") %></p>
+        <p class="text-2xl font-bold"><%= @total_calls_month %></p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow">
+      <div class="card-body p-4">
+        <p class="text-sm opacity-60"><%= t("admin.common.cost_this_month") %></p>
+        <p class="text-2xl font-bold"><%= number_to_currency(@total_cost_month / 100.0) %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Businesses table -->
+  <h2 class="text-xl font-semibold mb-4"><%= t("admin.dashboard.businesses") %></h2>
+  <div class="overflow-x-auto">
+    <table class="table table-zebra w-full">
+      <thead>
+        <tr>
+          <th><%= t("admin.dashboard.name") %></th>
+          <th><%= t("admin.dashboard.owner") %></th>
+          <th>Plan</th>
+          <th>Inbox usage</th>
+          <th>Content usage</th>
+          <th><%= t("admin.common.calls_today") %></th>
+          <th><%= t("admin.common.cost_today") %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @businesses.each do |biz| %>
+          <tr>
+            <td><%= biz.name %></td>
+            <td><%= biz.user&.email %></td>
+            <td><%= biz.plan_tier %> / <%= biz.subscription_status %></td>
+            <td>
+              <%= @biz_billing[biz.id][:inbox] %> /
+              <%= billing_limit_label(@biz_billing[biz.id][:inbox_limit]) %>
+            </td>
+            <td>
+              <%= @biz_billing[biz.id][:content] %> /
+              <%= billing_limit_label(@biz_billing[biz.id][:content_limit]) %>
+            </td>
+            <td><%= @biz_today[biz.id][:calls] %></td>
+            <td><%= number_to_currency(@biz_today[biz.id][:cost] / 100.0) %></td>
+            <td class="flex gap-1 whitespace-nowrap">
+              <%= link_to t("admin.dashboard.view"), admin_business_path(biz), class: "btn btn-sm btn-outline" %>
+              <% if biz.user %>
+                <%= button_to "Log in as", admin_impersonate_path(biz.user), method: :post, class: "btn btn-sm btn-primary btn-outline" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div id="temporary_notes_form">
+  <%= form_with(model: business, url: business_path(business), class: "space-y-4") do |f| %>
+    <div class="form-control">
+      <%= f.text_area :temporary_notes, class: "textarea textarea-bordered w-full h-32 font-mono text-sm",
+          placeholder: t("businesses.edit.temporary_notes_placeholder") %>
+    </div>
+
+    <div class="flex gap-2">
+      <%= f.submit t("common.save"), class: "btn btn-primary btn-sm" %>
+      <% if business.temporary_notes.present? %>
+        <%= link_to t("businesses.edit.clear_temporary_notes"),
+            business_path(business, business: { temporary_notes: "" }),
+            data: { turbo_method: :patch, turbo_confirm: t("businesses.edit.clear_temporary_notes_confirm") },
+            class: "btn btn-outline btn-error btn-sm" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

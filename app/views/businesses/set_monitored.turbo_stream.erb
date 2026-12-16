@@ -1,0 +1,10 @@
+<%= turbo_stream.update "facebook_card" do %>
+  <div class="card-body py-4">
+    <h3 class="card-title text-base"><%= t("common.facebook_messenger") %></h3>
+    <%= render "businesses/facebook_card_body", business: @business, fb_conns: @fb_conns, monitored_conn: @monitored_conn %>
+  </div>
+<% end %>
+
+<%= turbo_stream.append "async_flash" do %>
+  <%= render "businesses/toast", message: t("flash.now_monitoring", name: @conn_name) %>
+<% end %>

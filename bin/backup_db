@@ -1,0 +1,70 @@
+#!/bin/bash
+# Daily PostgreSQL backup.
+# Runs on the host VM via cron — not inside Docker.
+# Reads DATABASE_URL from .env.production, dumps + gzips, keeps a local copy,
+# and uploads to S3 when AWS-compatible credentials are available.
+#
+# Setup (one-time on the VM):
+#   crontab -e
+#   0 3 * * * /path/to/dashi/bin/backup_db >> /path/to/dashi/log/backup.log 2>&1
+#
+# Backup destination defaults to s3://$STORAGE_BUCKET/db-backups/.
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+FILENAME="dashi_${TIMESTAMP}.sql.gz"
+BACKUP_DIR="${BACKUP_DIR:-${APP_DIR}/backups}"
+RETENTION_DAYS="${RETENTION_DAYS:-30}"
+BACKUP_BUCKET="${BACKUP_BUCKET:-}"
+BACKUP_PREFIX="${BACKUP_PREFIX:-db-backups}"
+TMPFILE="/tmp/${FILENAME}"
+
+# Load DATABASE_URL from production env
+set -a
+source "${APP_DIR}/.env.production"
+set +a
+
+if [ -z "${DATABASE_URL:-}" ]; then
+  echo "[$(date)] ERROR: DATABASE_URL not set in .env.production"
+  exit 1
+fi
+
+# Replace Docker's internal hostname with localhost for host-side access
+DATABASE_URL="${DATABASE_URL//host.docker.internal/localhost}"
+
+echo "[$(date)] Starting backup..."
+pg_dump "$DATABASE_URL" | gzip > "$TMPFILE"
+
+SIZE=$(du -h "$TMPFILE" | cut -f1)
+mkdir -p "$BACKUP_DIR"
+cp "$TMPFILE" "${BACKUP_DIR}/${FILENAME}"
+find "$BACKUP_DIR" -name 'dashi_*.sql.gz' -mtime "+${RETENTION_DAYS}" -delete
+
+echo "[$(date)] Dump complete (${SIZE}), saved local copy: ${BACKUP_DIR}/${FILENAME}"
+
+BACKUP_BUCKET="${BACKUP_BUCKET:-${STORAGE_BUCKET:-}}"
+S3_URI="s3://${BACKUP_BUCKET}/${BACKUP_PREFIX}/${FILENAME}"
+
+if [ -n "$BACKUP_BUCKET" ] && command -v aws >/dev/null 2>&1; then
+  echo "[$(date)] Uploading backup to ${S3_URI}..."
+  export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID:-${STORAGE_ACCESS_KEY_ID:-}}"
+  export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY:-${STORAGE_SECRET_ACCESS_KEY:-}}"
+  export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-${STORAGE_REGION:-us-east-1}}"
+
+  AWS_ARGS=()
+  if [ -n "${STORAGE_ENDPOINT:-}" ]; then
+    AWS_ARGS+=(--endpoint-url "$STORAGE_ENDPOINT")
+  fi
+
+  aws "${AWS_ARGS[@]}" s3 cp "$TMPFILE" "$S3_URI" \
+    --content-type application/gzip \
+    --sse AES256
+  echo "[$(date)] S3 upload complete: ${S3_URI}"
+else
+  echo "[$(date)] AWS CLI or backup bucket unavailable; retained local backup only."
+fi
+
+rm "$TMPFILE"
+
+echo "[$(date)] Backup complete (${SIZE})"

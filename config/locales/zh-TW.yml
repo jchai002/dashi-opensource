@@ -1,0 +1,866 @@
+---
+zh-TW:
+  shared:
+    notification_banner: "通知尚未設定 — 客戶發訊息時您將無法收到提醒。"
+    notification_banner_link: "立即設定"
+
+  common:
+    app_name: Dashi
+    you: 你
+    websites_crawled:
+      one: 1 個網站已擷取
+      other: "%{count} 個網站已擷取"
+    documents_uploaded:
+      one: 1 個文件已上傳
+      other: "%{count} 個文件已上傳"
+    back: 返回
+    cancel: 取消
+    save: 儲存
+    edit: 編輯
+    delete: 刪除
+    details: 詳情
+    connect: 連接
+    disconnect: 中斷
+    regenerate: 重新產生
+    retry: 重試
+    not_connected: 未連結
+    selected: 已選
+    ai_draft: AI 草稿
+    posting_to: 發佈到：
+    no_page_added: 未新增 %{platform} 頁面。
+    no_oauth_hint: 透過 OAuth 連接%{platform}以啟用直接發佈。請使用「透過瀏覽器發佈」。
+    publishing_to: 正在發佈到 %{platform}...
+    view_post: 查看貼文
+    posted_at: 已發佈：
+    post_via_browser: 透過瀏覽器發佈
+    mark_as_posted: 標記為已發佈
+    mark_as_posted_confirm: 請只在平台上成功發佈後再標記為已發佈。
+    confirm: 確認
+    error: 發生錯誤，請再試一次。
+    facebook_page: Facebook 專頁
+    facebook_messenger: Facebook Messenger
+    sending: 傳送中...
+    sent_to_extension: 已傳送至擴充功能！
+    crawling_website: 正在擷取網站...
+    processing_files: "正在處理檔案..."
+    send_failed_retry: 傳送失敗，點擊重試。
+    files_skipped: "%{count} 個檔案被跳過 — 不支援的檔案類型。支援：PDF、Word、Excel、CSV、TXT、Markdown。"
+    more_files: "+%{count} 個檔案"
+    extension_not_configured: 擴充功能 ID 未設定。
+    chrome_not_available: Chrome 擴充功能不可用。
+    extension_not_responding: 擴充功能未回應。
+    knowledge_base: 商家知識庫
+    unlimited: 無限制
+    upload: 上傳
+    tos_agreement_html: "使用 Dashi 即表示您同意我們的%{tos_link}。"
+  activerecord:
+    attributes:
+      business:
+        name: 商家名稱
+        owner_name: 店主姓名
+        timezone: 時區
+        preferred_language: 通知語言
+        notification_channel: 通知方式
+        notification_address: 通知號碼
+        knowledge_base: 商家知識庫
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: 必須是 JPEG、PNG、WebP、GIF、HEIC 或 HEIF 圖片
+              file_size: 太大（最大 %{max}）
+  statuses:
+    pending: 待處理
+    pending_draft: 待起草
+    pending_approval: 待審批
+    approved: 已批准
+    rejected: 已拒絕
+    expired: 已過期
+    sent: 已發送
+    revising: 修改中
+    parsing: 解析中
+    parsed: 已解析
+    failed: 失敗
+    adapting: 適配中
+    ready: 就緒
+    posted: 已發布
+    publishing: 發布中
+    active: 活躍
+    archived: 已歸檔
+    analyzing: 分析中
+    planning: 策劃中
+    rendering: 渲染中
+    unprocessed: 排隊中
+    draft_failed: "草稿失敗"
+    send_failed: "傳送失敗"
+    no_response: "無需回覆"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: 小紅書
+    douyin: 抖音
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: 英語
+    zh_CN: 中文（簡體）
+    zh_TW: 中文（繁體）
+    vi: 越南語
+    ko: 韓語
+    es: 西班牙語
+    ja: 日語
+    ar: 阿拉伯語
+    hi: 印地語
+    gu: 古吉拉特語
+    pa: 旁遮普語
+    pt: 葡萄牙語
+    fr: 法語
+    ru: 俄語
+    fa: 波斯語
+    ur: 烏爾都語
+    th: 泰語
+    tl: 菲律賓語
+    sr: 塞爾維亞語
+  conversation_types:
+    dm: 私訊
+    comment: 留言
+    review: 評價
+  post_types:
+    text: 文字
+    image: 圖片
+    video: 影片
+  dropzone:
+    drop_photos_here: 將照片拖放到此處
+    accepted_formats: JPG、PNG、WebP、GIF
+  notifications:
+    reply_delivery_unknown: "您向 %{platform} 上的 %{customer_name} 傳送的回覆狀態不確定。自動重試已暫停，請先檢查平台，避免重複傳送。"
+    reply_delivery_failed: "%{platform} 拒絕了您向 %{customer_name} 傳送的回覆。重試前請檢查連線和回覆內容。"
+    booking_commit_failed: "無法套用 %{customer_name} 的預約變更。未傳送確認訊息。重試前請檢查預約和草稿。"
+    booking_delivery_failed: "%{customer_name} 的預約變更仍已儲存，但 %{platform} 拒絕了確認訊息。請檢查連線並重試傳送。"
+    booking_delivery_unknown: "%{customer_name} 的預約變更仍已儲存。%{platform} 上的確認訊息送達狀態不確定。自動重試已暫停，請先檢查平台，避免重複傳送。"
+    send_failed: 向 %{platform} 上的 %{customer_name} 傳送回覆失敗，已多次重試。
+    send_failed_instructions: 回覆 1 重試，或回覆 2 取消。
+    new_message: |-
+      您的 %{platform} 帳戶收到新客戶訊息。
+
+      來自 %{customer_name}：
+      "%{customer_message}"
+    new_comment: |-
+      您的 %{platform} 貼文收到新留言。
+
+      來自 %{customer_name}：
+      "%{customer_message}"
+    draft_reply: |-
+      建議回覆：
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 則訊息
+      other: "%{count} 則訊息"
+    pending_reviews:
+      one: 1 則評價
+      other: "%{count} 則評價"
+    pending_comments:
+      one: 1 則留言
+      other: "%{count} 則留言"
+    pending_waiting: "+%{items}等待處理"
+    instructions: 回覆1傳送，2跳過，或直接輸入您的修改意見。
+    auto_replied: "Dashi 自動回覆了您的 %{platform} 帳戶上的一則訊息。\n\n%{customer_name} 說：\n\"%{customer_message}\"\n\nDashi 回覆了：\n\"%{reply}\""
+
+  bookings:
+    upcoming: 即將到來的預約
+    no_bookings: 沒有即將到來的預約
+    time: 時間
+    resource: 資源
+    customer: 客戶
+    contact: 聯絡方式
+    notes: 備註
+    unassigned: 未指派
+    view_all: "查看全部"
+    page_subtitle: "Dashi 管理的所有即將到來的預約"
+
+  sms:
+    rejected: 已跳過。如需回覆請直接在社交媒體上操作。
+    kb_suggestion: |-
+      Dashi 發現您在上次回覆中更正了一項事實：
+      "%{suggestion}"
+
+      是否更新您的知識庫？
+      1 = 是
+      2 = 否
+    kb_updated: 好的！您的知識庫已更新："%{fact}"
+    kb_temp_suggestion: "Dashi 發現您上次回覆中提到了一個臨時狀況：\n\"%{suggestion}\"\n\n要將此新增到您的臨時備註中嗎？\n1 = 是\n2 = 否"
+    kb_temp_updated: "已新增臨時備註：\"%{fact}\""
+    booking_confirmed: "預約已確認：%{customer} 與 %{resource}，%{date} %{time}。"
+    booking_conflict: "無法確認 %{customer} 在 %{time} 的預約——時間衝突。請查看您的儀表板。"
+    resource_voided: "'%{name}' 已從您的知識庫中移除，但有 %{count} 個即將到來的預約。請在儀表板上重新指派或取消。"
+  telegram:
+    btn_approve: 批准並傳送
+    btn_reject: 跳過
+    btn_kb_yes: 是
+    btn_kb_no: 否
+    kb_suggestion: |-
+      Dashi 發現您在上次回覆中更正了一項事實：
+      "%{suggestion}"
+
+      是否更新您的知識庫？
+    kb_accepted: 已更新您的知識庫！
+    kb_temp_suggestion: "Dashi 發現您上次回覆中提到了一個臨時狀況：\n\"%{suggestion}\"\n\n要將此新增到您的臨時備註中嗎？"
+    kb_temp_accepted: 已新增臨時備註！
+    kb_rejected: 好的，未做更改。
+    linked_success: 已連結到 %{business_name}！您將在此處收到回覆草稿通知。
+    approved: 已傳送！
+    rejected: 已跳過。
+    btn_retry: 重試
+    btn_dismiss: 取消
+    retrying: 正在重試...
+    dismissed: 已取消。
+    revision_received: 收到，正在修改草稿...
+    notification_expired: "此通知已過期。"
+    suggestion_expired: "此建議已過期。"
+    instructions: 點擊下方按鈕，或直接輸入您的修改意見。
+  navbar:
+    dashboard: 儀表板
+    businesses: 商家管理
+    conversations: 對話
+    posts_menu: 貼文
+    cross_posts: 跨平台發帖
+    posts: AI生成貼文
+    media: 媒體庫
+    bookings: 預約
+    business_settings: 商家設定
+    account_settings: 帳號設定
+    sign_out: 登出
+    admin: 管理後台
+    settings: 設定
+    language: 語言
+  sessions:
+    new:
+      tagline: 您的社群媒體大使
+      email: 電子郵件
+      password: 密碼
+      sign_in: 登入
+      or: 或
+      sign_in_google: 使用 Google 登入
+      no_account: 還沒有帳號？
+      sign_up: 註冊
+      forgot_password: 忘記密碼？
+  password_resets:
+    new:
+      title: 忘記密碼
+      instructions: 輸入您的電子郵件，我們將發送密碼重設連結。
+      submit: 發送重設連結
+      back_to_login: 返回登入
+    create:
+      check_email: 如果該電子郵件存在帳號，我們已發送密碼重設連結。
+      use_oauth: 該帳號使用 %{provider} 登入。請嘗試使用 %{provider} 登入。
+    edit:
+      title: 重設密碼
+      invalid_token: 此重設連結無效或已過期，請重新申請。
+      submit: 重設密碼
+    update:
+      success: 密碼重設成功，您已登入。
+  registrations:
+    new:
+      tagline: 建立帳號開始使用。
+      name: 姓名
+      email: 電子郵件
+      password: 密碼
+      confirm_password: 確認密碼
+      sign_up: 註冊
+      have_account: 已有帳號？
+      sign_in: 登入
+  account:
+    edit:
+      title: 帳號設定
+      change_password: 變更密碼
+      set_password: 設定密碼
+      set_password_hint: 新增密碼，以便您也可以使用電子郵件登入。
+      current_password: 目前密碼
+      current_password_incorrect: 目前密碼不正確。
+      new_password: 新密碼
+      confirm_password: 確認密碼
+      update_password: 更新密碼
+      password_blank: 新密碼不能為空。
+      password_too_short: 新密碼至少需要8個字元。
+      password_mismatch: 密碼確認不符。
+      password_updated: 密碼已更新。
+      change_email: 變更電子郵件
+      current_email: 目前電子郵件
+      new_email: 新電子郵件
+      update_email: 更新電子郵件
+      email_blank: 電子郵件不能為空。
+      email_same: 這已經是您目前的電子郵件。
+      email_taken: 該電子郵件已被使用。
+      email_confirmation_sent: 確認郵件已發送至 %{email}，請查收。
+      email_pending: 等待確認 %{email}，請查收郵件。
+      email_changed: 電子郵件已更新。
+      delete_account: 刪除帳號
+      delete_warning: 這將永久刪除您的帳號、商家及所有相關資料，此操作無法復原。
+      delete_confirm: 確定嗎？這將永久刪除您的帳號及所有資料。
+      delete_password_incorrect: 密碼不正確。
+      account_deleted: 您的帳號已刪除。
+      admin_email_locked: 管理員電子郵件不可更改。
+  billing:
+    title: 用量和帳單
+    subtitle: 管理您的方案和每月 AI 用量。
+    manage_billing: 管理帳單
+    account_summary: 目前方案：%{plan}
+    current_plan: 目前方案
+    subscription_status: 狀態：%{status}
+    billing_period: 帳單週期
+    monthly_usage: 每月用量
+    inbox_responses: AI 收件匣回覆
+    content_actions: AI 內容操作
+    pro_title: 升級到 Pro
+    pro_description: 取得無限 AI 收件匣回覆、每月 100 次 AI 內容操作，以及完整發布工具。
+    upgrade_to_pro: 升級到 Pro
+    already_pro: 您已經是 Pro 用戶。
+    portal_title: 管理訂閱
+    portal_description: 在 Stripe 中更新付款方式、查看發票或取消訂閱。
+    checkout_success: Stripe 結帳已完成。您的方案稍後會更新。
+    smoke_test:
+      badge: 僅限管理員
+      title: 即時付款測試
+      description: 使用最低真實金額測試完整的 Stripe 即時結帳流程。只有管理員代登入此帳戶時可見。
+      cta: 測試即時結帳
+    errors:
+      business_required: 請先建立商家資料再管理帳單。
+      stripe_not_configured: Stripe 尚未設定。請先加入 Stripe 金鑰和價格 ID。
+      smoke_test_not_configured: Stripe 即時付款測試尚未設定。
+      checkout_failed: 無法啟動 Stripe 結帳，請再試一次。
+      portal_not_available: 此帳戶目前無法使用 Stripe 帳單管理。
+      portal_failed: 無法開啟 Stripe 帳單管理，請再試一次。
+    limit_exceeded:
+      default: 您的每月 AI 用量已達上限。
+      inbox_response: 您的每月 AI 收件匣回覆額度已用完。請升級到 Pro 或聯絡支援調整額度。
+      content_action: 您的每月 AI 內容操作額度已用完。請升級或聯絡支援取得更多內容操作。
+    upsell:
+      badge: 每月額度已用完
+      title:
+        default: 本月 AI 額度已用完
+        inbox_response: 您已用完 50 則免費 AI 回覆
+        content_action: 您已用完 5 次免費貼文建立
+      body:
+        default: 升級到 Pro，讓 Dashi 在業務忙碌時繼續工作。
+        inbox_response: Pro 可讓私訊、留言和評論的 AI 回覆不受每月額度限制。
+        content_action: Pro 每月包含 100 次貼文建立和跨平台改寫操作。
+      usage_label: 本月用量
+      benefits:
+        inbox: 無限 AI 收件匣回覆
+        content: 每月 100 次 AI 貼文建立和跨平台改寫
+        publishing: 已連接社群帳號的完整發布工具
+      secondary_cta: 查看用量
+  businesses:
+    index:
+      title: 商家管理
+      conversations:
+        one: "%{count} 個對話"
+        other: "%{count} 個對話"
+    show:
+      owner: 店主：
+      language: 語言：
+      channel: 通知方式：
+      notification_channel: 通知管道：
+      phone: 電話：
+      notification_number: 通知號碼：
+      timezone: 時區：
+      daily_remaining: 每日 AI 用量剩餘：
+      inbox_usage: AI 收件匣回覆：
+      content_usage: AI 內容操作：
+      edit_with_ai: AI 編輯
+      kb_empty: 商家知識庫為空。Dashi 需要商家知識庫來回覆客戶。
+      platform_connections: 平台連結
+      platform_connections_subtitle: 連結您的社交平台，以便 Dashi 接收和回覆客戶訊息。
+      instagram_dms: Instagram 私訊
+      connected: 已連結
+      disconnect_instagram: 中斷 Instagram？
+      instagram_connect_prompt: 連結您的 Instagram 專業帳號（商家或創作者）。
+      connect_instagram: 連結 Instagram
+      google_business: Google 商家檔案
+      disconnect_google: 中斷 Google 商家檔案？
+      connect_google: 連結 Google
+      messages: 訊息
+      google_reviews: Google 評價
+      comments: 留言
+      no_comments: 尚無留言。
+      no_messages: 尚無訊息。
+      no_reviews: 尚無評價。評價每15分鐘自動擷取一次。
+      connect_google_reviews: 連結 Google 商家檔案以查看評價。
+      reply_all_reviews:
+        one: 回覆 1 則未回覆的評價
+        other: 回覆 %{count} 則未回覆的評價
+      bulk_reply_confirm: 系統將自動為所有未回覆的評價起草並發布回覆。每則回覆將直接發送，無需您逐一核准。此過程可能需要幾分鐘。是否繼續？
+      recent_activity: 近期動態
+    edit:
+      title: 編輯 %{name}
+      business_info: 商家資訊
+      notifications: 通知設定
+      contact_details: 聯絡方式
+      channel_needs_sms: 通知將無法傳送——請在下方聯絡方式中新增簡訊號碼。
+      channel_needs_whatsapp: 通知將無法傳送——請在下方聯絡方式中新增WhatsApp號碼。
+      channel_needs_telegram: 通知將無法傳送——請在下方聯絡方式中連結Telegram。
+      notification_language: 通知語言
+      notification_channel: 通知方式
+      sms_number: 簡訊號碼
+      whatsapp_number: WhatsApp 號碼
+      telegram_status: Telegram 狀態
+      telegram_linked: 已連結
+      telegram_not_linked: 未連結
+      telegram_relink: 連結 Telegram
+      telegram_unlink: 取消連結
+      telegram_unlink_confirm: 取消連結此 Telegram 帳號？之後可以連結其他帳號。
+      telegram_unlinked: Telegram 帳號已取消連結。
+      telegram_channel_warning: Telegram 未連結，通知無法發送！
+      telegram_unlink_disabled_tip: 請先更改通知頻道再取消連結
+      telegram_unlink_blocked: Telegram 是目前的通知頻道，無法取消連結。
+      sms_channel_warning: 沒有簡訊號碼，通知無法發送！
+      sms_us_only_warning: 簡訊通知僅適用於美國手機號碼（+1）。國際號碼請使用 WhatsApp 或 Telegram。
+      whatsapp_channel_warning: 沒有 WhatsApp 號碼，通知無法發送！
+      phone_format_hint: 請輸入有效的電話號碼（含國碼，如 +1 555 123 4567）
+      notifications_enabled: 推播通知
+      notifications_enabled_hint: 當草稿需要您審批時，接收簡訊、WhatsApp 或 Telegram 提醒。
+      notifications_off_warning: 通知已關閉。部分活動需要您的審批——請定期查看儀表板，或重新開啟通知。
+      auto_reply: AI 自動回覆
+      auto_reply_hint: 開啟後，Dashi 將自動發送 AI 起草的回覆，無需等待您的審批。
+      auto_reply_facebook: 自動回覆 Facebook 訊息
+      auto_reply_instagram: 自動回覆 Instagram 訊息
+      auto_reply_google: 自動回覆 Google 評價
+      require_booking_approval: 預約需要審批
+      require_booking_approval_hint: 開啟後，Dashi 在確認預約前會始終徵詢您的同意——即使自動回覆已開啟。
+      temporary_notes: 臨時備註
+      temporary_notes_hint: 時效性資訊（缺貨、已滿、臨時關閉）。當 AI 回覆客戶時，這些內容會覆蓋您的知識庫。不再適用時請刪除。
+      temporary_notes_placeholder: "- 帝王蟹缺貨至3月31日\n- 3月23日已滿\n- 3月25-28日裝修停業"
+      clear_temporary_notes: 全部清除
+      clear_temporary_notes_confirm: 刪除所有臨時備註？
+      social_pages: 社群媒體專頁
+      social_pages_hint: 新增您的 Facebook 粉絲專頁和 Instagram 帳號用於跨平台發佈。透過 OAuth 新增的專頁可直接發佈。
+      facebook_pages: Facebook 粉絲專頁
+      instagram_accounts: Instagram 帳號
+      select_timezone: "-- 選擇時區 --"
+      message_consent: 儲存您的電話號碼即表示您同意接收來自 Dashi 的簡訊或 WhatsApp 訊息，包括 AI 起草的回覆通知。可能會產生訊息和數據費用。您可以隨時刪除號碼來退出。
+      auto_reply_off: 關閉
+      auto_reply_off_hint: 始終先將草稿傳送給您審批，然後再回覆。
+      auto_reply_confident: 有把握時
+      auto_reply_confident_hint: 當 AI 有把握時自動回覆。不確定或知識庫中沒有答案時先徵詢您的意見。
+      auto_reply_all: 始終
+      auto_reply_all_hint: 自動回覆所有訊息，無需詢問。您仍可以在儀表板上查看已發送的回覆。
+  conversations:
+    index:
+      title: 對話
+      subtitle: 您與客戶之間的完整對話記錄。
+      customer: 客戶
+      business: 商家
+      platform: 平台
+      status: 狀態
+      messages: 訊息
+      last_activity: 最近活動
+      no_conversations: 尚無對話。
+      unknown: 未知
+    show:
+      owner_edit: 店主修改
+  cross_posts:
+    index:
+      title: 跨平台發帖
+      subtitle: 匯入的貼文可以轉發到其他社交平台。
+      empty: 尚未匯入任何內容。
+      empty_hint: 使用 Dashi Content Bridge 擴充功能匯入您的帖子。
+      extension_required: 未偵測到 Dashi Content Bridge
+      extension_hint: 安裝 Chrome 擴充功能以啟用「透過瀏覽器發佈」功能，發佈您的社群媒體貼文。
+      install_extension: 安裝擴充功能
+    show:
+      delete_confirm: 刪除此內容及所有適配？
+      status: 狀態：
+      type: 類型：
+      platform: 平台：
+      source: 來源：
+      original_post: 原始貼文
+      parsed_content: 解析內容
+      author: 作者：
+      parsing: 正在解析內容...
+      parse_failed: 解析失敗。可透過 API 重試。
+      media: 媒體
+      no_media: 尚無媒體。
+      adaptations: 適配
+      no_adaptations: 尚無適配。使用上方按鈕產生適配。
+    item_card:
+      importing: 匯入中
+      processing: 正在處理 %{platform} 內容...
+      untitled: 無標題
+      failed: 失敗
+      parsed: 已解析
+      no_adaptations: 無適配
+    facebook_card:
+      active_page: 當前頁面：
+      active_page_hint: Dashi 會監控並回覆傳送到此頁面的訊息
+      disconnect_confirm: 中斷 Facebook？這也會中斷 Instagram。
+      connect_facebook: 連結 Facebook
+      page_id: 頁面 ID
+    adaptation_card:
+      tiktok_video_only: TikTok 僅支援影片貼文。
+      adapting: 正在適配 %{platform}...
+      reel_title: Reel 標題
+      your_edit: 您的修改
+      not_connected: 未連結 %{platform} 帳號。
+      adapt_to_english: 適配為英文
+      post_to: 發佈到 %{platform}
+      edit_text: 編輯適配文字
+    publish:
+      not_ready: 適配尚未準備好發佈。
+      started: 正在發佈到 %{platform}...
+  media_items:
+    index:
+      title: 媒體庫
+      subtitle: 在此上傳照片，用於建立AI生成貼文。
+      upload_label: 上傳照片
+      upload_hint: 重複照片會自動跳過。
+      empty: 還沒有照片。
+      empty_hint: 上傳照片來建立您的媒體庫。
+      clear_selection: 清除選擇
+      confirm_bulk_delete: 確定要刪除這些照片嗎？此操作無法撤銷。
+      previous: 上一頁
+      next: 下一頁
+    item_card:
+      analyzed: 已分析
+      used:
+        one: 已使用 %{count} 次
+        other: 已使用 %{count} 次
+      posted:
+        one: 已發佈 %{count} 次
+        other: 已發佈 %{count} 次
+      delete_confirm: 確定要從媒體庫中刪除這張照片嗎？
+    flash:
+      uploaded:
+        one: 已上傳 %{count} 張照片。
+        other: 已上傳 %{count} 張照片。
+      duplicates_skipped:
+        one: 跳過 %{count} 張重複照片。
+        other: 跳過 %{count} 張重複照片。
+      deleted: 照片已刪除。
+      bulk_deleted:
+        one: 已刪除 %{count} 張照片。
+        other: 已刪除 %{count} 張照片。
+      no_files: 請至少選擇一個檔案。
+      no_selection: 未選擇任何照片。
+      upload_errors:
+        one: "%{count} 個檔案驗證失敗。"
+        other: "%{count} 個檔案驗證失敗。"
+  generated_posts:
+    index:
+      title: AI生成貼文
+      subtitle: 使用您的照片建立的AI生成貼文。
+      new_post: 新建貼文
+      create_title: 建立
+      quick_video: 快速影片
+      quick_photo: 快速圖文
+      custom_post: 自訂貼文
+      your_posts: 我的貼文
+      empty: 還沒有貼文。
+      empty_hint: 上傳照片，AI 將為您生成精美內容。
+    new:
+      title: 新建貼文
+      title_label: 標題（選填）
+      title_placeholder: 給貼文起個名字...
+      content_type: 內容類型
+      content_types:
+        slideshow: 幻燈片影片
+        photo_post: 圖文貼文
+        ai_video: AI 影片
+      platform: 目標平台
+      select_photos: 選擇照片
+      photos_hint: 幻燈片影片建議選 5-20 張照片，AI 會挑選最佳的。圖片貼文不限數量。
+      upload_auto_save: 上傳的照片會自動儲存到媒體庫並被選取。
+      uploaded_message: 張照片已上傳。
+      upload_limit_message: "一次最多只能上傳前 8 張圖片。"
+      duplicates_skipped: 張重複照片已跳過。
+      load_more: 載入更多
+      no_media: 媒體庫還沒有照片。
+      or_pick_existing: 或從媒體庫選擇：
+      prompt_label: 自訂提示（可選）
+      prompt_placeholder: 例如：重點展示新菜品，用溫馨舒適的風格...
+      prompt_hint: 填寫後 AI 會參考您的提示來創作內容。留空則由 AI 自主決定。
+      generate: 生成貼文
+    errors:
+      photos_required: 請至少選擇一張照片。
+      no_media: 媒體庫中還沒有照片，請先上傳一些。
+      tiktok_no_photo_post: TikTok 不支援圖片貼文，請選擇幻燈片模式。
+    show:
+      delete_confirm: 確定刪除此貼文及所有生成內容？
+      analyzing: 正在分析照片...
+      planning: 正在策劃影片構圖...
+      rendering: 正在渲染媒體...
+      generation_failed: 生成失敗，請嘗試重新生成。
+      video_preview: 影片預覽
+      share_save_video: 分享/儲存影片
+      mobile_save_video_hint: 使用分享面板，若出現「儲存影片」請選擇它。
+      output_images: 生成的圖片
+      mobile_save_image_hint: 長按圖片即可儲存到相簿。
+      download: 下載 MP4
+      download_image: 下載圖片
+      photos: 照片
+      platform_label: 平台：
+      content_type_label: 類型：
+      aspect_ratio: 畫面比例：
+      music: 背景音樂：
+      slides_label: 幻燈片：
+      user_prompt: 您的提示：
+      caption_hashtags: 文案和標籤
+      title_placeholder: 標題（最多20字）
+      hashtags_placeholder: "#標籤1 #標籤2 #標籤3"
+      save_caption: 儲存
+      photo_analysis: 照片分析
+      quality: 品質
+      composition: 策劃構圖
+      photo: 照片
+      generate_other: 為其他平台生成
+      generate_other_hint: 使用相同照片，為其他平台生成最佳化內容。
+      generate_for: 生成 %{platform} 貼文
+      post_share: 發布和分享
+      copy_caption: 複製文案
+      copy_title: 複製標題
+      copy_post_body: 複製正文
+      copied: 已複製！
+      select_account: 發佈到帳號：
+      post_directly: 直接發佈
+      publishing_btn: 發佈中...
+      publish_failed: 發佈失敗：
+      post_hint: 下載內容並貼上文案到您的平台發布。
+      revise_with_feedback: 根據反饋修改
+      feedback_placeholder: 例如：縮短一些、交換照片2和3、多用縮放效果...
+      revise: 修改
+    item_card:
+      untitled: 未命名貼文
+      photos: 張照片
+      slides: 張幻燈片
+      analyzing: 正在分析照片...
+      planning: 正在策劃構圖...
+      rendering: 正在渲染媒體...
+  onboarding:
+    notification_setup:
+      title: Dashi 如何聯繫您？
+      subtitle: 當客戶發訊息給您時，Dashi 會起草回覆並傳送給您審批。請選擇您希望接收通知的方式。
+      channel_label: 首選管道
+      phone_label: 手機號碼
+      phone_placeholder: "+886 912 345 678"
+      phone_hint: "請包含國碼。Dashi 將透過此號碼傳送回覆草稿供您審批。Dashi 簡訊僅支援美國號碼（+1）；國際號碼請使用 WhatsApp。"
+      phone_required: 請輸入您的手機號碼。
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: 繼續
+      telegram_link: 連結您的 Telegram
+      telegram_hint: 點擊下方按鈕開啟 Telegram 並連結您的帳號。
+      telegram_linking: 等待您傳送訊息給機器人...
+      telegram_linked: Telegram 已連結！
+      skip: 暫時跳過
+  business_assistant:
+    show:
+      title: 商業助手
+      subtitle: 更新您的知識庫、新增臨時備註，或向 Dashi 詢問任何關於您商家的問題。
+      done: 完成了
+      back_to_dashboard: 儀表板
+      dashi: Dashi
+      drop_file_here: 將檔案拖放到此處
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: 隨著對話逐步建立...
+      kb_empty: 您的知識庫將在回答問題後顯示在這裡。
+      tn_empty: 暫無臨時備註。
+      reply_placeholder: 回覆...
+  message_actions:
+    ai_draft_reply: AI 回覆草稿
+    sent: 已發送
+    direct_owner_reply: 已回覆
+    approve_send: 批准並發送
+    edit_with_ai: AI 編輯
+    reject: 拒絕
+    edit_draft: 編輯草稿
+    edit_reply: 編輯回覆
+    ai_feedback_prompt: 告訴 AI 如何改進回覆
+    ai_feedback_placeholder: 例如：縮短一些，加上我們的週末營業時間...
+    redraft_with_ai: AI 重新起草
+    generating_draft: 正在產生草稿...
+    draft_ai_response: AI 起草回覆
+    delete_reply: 刪除回覆
+    delete_reply_confirm: 從 Google 刪除此回覆？
+    save_update_google: 儲存並更新到 Google
+    retry_send: 重試傳送
+    bad_response: 回覆不好？告訴我。
+    bad_response_detail: 哪裡不好？（可選）
+    bad_response_placeholder: 例如：太正式、資訊有誤、沒回答到問題...
+    send_feedback: 傳送回饋
+    feedback_sent: 回饋已傳送
+  google_location:
+    title: 選擇位置
+    subtitle: 您的 Google 帳號有多個位置。請選擇要連結到 %{name} 的位置。
+  admin:
+    dashboard:
+      title: 管理後台
+      businesses: 商家
+      name: 名稱
+      owner: 擁有者
+      daily_limit: 每日限額
+      view: 檢視
+    businesses:
+      daily_limit: 每日 AI 限額
+      daily_limit_hint: 設為 0 表示無限制。此項限制該商家每日的 AI 呼叫次數。
+      daily_remaining: 今日剩餘
+      recent_usage: 近期使用紀錄
+      time: 時間
+      caller: 呼叫方
+      provider: 提供商
+      tokens: 令牌數
+      cost: 費用
+      latency: 延遲
+      no_usage: 尚無使用紀錄。
+      limit_updated: 每日限額已更新。
+      limit_update_failed: 更新限額失敗。
+    common:
+      calls_today: 今日呼叫
+      cost_today: 今日費用
+      calls_this_month: 本月呼叫
+      cost_this_month: 本月費用
+  platform_connections:
+    invalid_platform: 無效的平台。
+    blank_identifier: 請輸入主頁ID、用戶名或網址。
+    invalid_identifier: 無法解析該%{platform}標識。請嘗試貼上完整網址。
+    connected: "%{platform}已連接！"
+    already_connected: 該%{platform}主頁已連接。
+    disconnected: "%{platform}已斷開。"
+    updated: "%{platform}連接已更新。"
+    manual_badge: 手動
+    oauth_badge: OAuth
+    default_badge: 預設
+    add_manually: 手動新增
+    add: 新增
+    remove: 移除
+    remove_confirm: 移除此連接？
+    remove_oauth_hint: 要移除此連接，請先在商家頁面中斷 OAuth。
+    change: 更改
+    select_page: 選擇 %{platform} 頁面
+    select_page_hint: 選擇此適配要發佈到的頁面。
+    add_facebook_title: 新增 Facebook 粉絲專頁
+    add_facebook_hint: 貼上您的 Facebook 粉絲專頁網址或數字專頁ID。
+    edit_facebook_title: 編輯 Facebook 粉絲專頁
+    facebook_placeholder: https://facebook.com/81531376566572 或 81531376566572
+    add_instagram_title: 新增 Instagram 帳號
+    add_instagram_hint: 貼上您的 Instagram 個人檔案網址或用戶名。
+    edit_instagram_title: 編輯 Instagram 帳號
+    instagram_placeholder: https://instagram.com/yourhandle 或 @yourhandle
+  flash:
+    delivery_unknown: "回覆送達狀態不確定，自動重試已暫停。請先檢查平台再重試。"
+    delivery_unresolved: "目前回覆正在傳送或狀態不確定。請等待送達或核實狀態後再修改。"
+    bulk_reviews_queued: "已排程 %{replied} 則評論回覆，略過 %{skipped} 則。"
+    not_found: 找不到頁面。
+    sign_in_required: 請先登入。
+    not_authorized: 無權限。
+    access_denied: 存取被拒絕。
+    signed_in: 已登入為 %{email}
+    signed_out: 已登出
+    oauth_provider_hint: 此帳號使用 %{provider} 登入。請使用下方的「透過 %{provider} 登入」按鈕，或在帳號設定中設定密碼。
+    invalid_credentials: 電子郵件或密碼不正確。
+    confirm_email_first: 請先確認您的電子郵件。已重新發送確認信。
+    auth_failed: 驗證失敗：%{message}
+    qr_login_invalid: 此登入連結無效或已過期。
+    invalid_confirmation_link: 確認連結無效或已過期。
+    email_confirmed: 電子郵件已確認！歡迎使用 Dashi。
+    check_email_confirm: 請檢查您的電子郵件以確認帳號。
+    business_updated: 商家資訊已更新。
+    bulk_reviews_started: "正在背景回覆未回答的評論..."
+    bulk_reviews_done: "完成！已回覆 %{replied} 則評論（跳過 %{skipped} 則）。"
+    default_page_set: 預設發布頁面已設為 %{name}。
+    now_monitoring: 正在監控：%{name}。
+    similar_post_exists: 最近已經產生過類似貼文，所以已為你開啟那一篇。
+    marked_as_posted: 已標記為已發佈。
+    message_not_pending: 訊息未處於待審批狀態。
+    message_not_failed: 訊息未失敗。
+    retry_queued: 正在重試傳送...
+    response_approved: 回覆已審批並發送！
+    response_rejected: 回覆已拒絕。
+    draft_requested: 已請求 AI 草稿。請稍後重新整理。
+    reply_not_editable: 只能在發送後編輯回覆。
+    reply_updated: 回覆已更新！
+    reply_deleted: 回覆已從 Google 刪除。
+    draft_updated: 草稿已更新。
+    draft_feedback_received: 感謝您的回饋！
+    ai_redrafting: AI 正在重新起草...
+    adapting_for: 正在適配 %{platform}...
+    content_deleted: 內容已刪除。
+    adaptation_updated: "%{platform} 適配已更新。"
+    business_ready: 您的商家資料已準備就緒！
+    ai_temporarily_unavailable: AI因需求量大暫時無法使用，請稍後再試。
+    facebook_connect_failed: 連接 Facebook 失敗。請重試。
+    facebook_token_failed: 連接 Facebook 失敗。權杖升級失敗。
+    facebook_no_pages: 連接 Facebook 失敗。未找到粉絲專頁。
+    facebook_connected: Facebook 已連接！已連結 %{count} 個粉絲專頁。
+    facebook_disconnected: 已中斷 %{count} 個 Facebook 連線。
+    instagram_connect_failed: 連接 Instagram 失敗。請重試。
+    instagram_profile_failed: 連接 Instagram 失敗。無法取得個人資料。
+    instagram_connected: Instagram 已連接！@%{username}
+    instagram_no_connection: 未找到 OAuth Instagram 連線。
+    instagram_disconnected: Instagram 已中斷連線。
+    google_connect_failed: 連接 Google 失敗。請重試。
+    google_no_locations: 連接 Google 失敗。未找到營業地點。
+    google_connected: Google 商家檔案已連接！
+    google_session_expired: 工作階段已過期。請重新連接 Google。
+    google_location_not_found: 未找到營業地點。請重試。
+    google_disconnected: 已中斷 %{count} 個 Google 連線。
+    post_generating: 正在生成貼文！進度將在此頁面更新。
+    post_deleted: 貼文已刪除。
+    post_regenerating: 正在重新生成貼文...
+    post_not_ready: 貼文尚未準備好重新生成。
+    post_generating_for: 正在為 %{platform} 生成貼文...
+    caption_updated: 文案已更新。
+    invalid_platform: 無效的平台。
+    publish_in_progress: 正在發佈中，請稍候。
+    publish_unsupported: 直接發佈僅支援 Facebook 和 Instagram。
+    publish_no_oauth: 需要 OAuth 連接才能直接發佈。
+    post_publishing: 正在發佈到 %{platform}...
+  footer:
+    terms_of_service: 服務條款
+    privacy_policy: 隱私政策
+    contact: 聯絡我們
+  kb_suggestions:
+    title: 建議的知識庫更新
+    hint: AI 在您編輯的回覆中偵測到修正。請審核並套用以保持知識庫準確。
+    accept: 套用
+    reject: 忽略
+    accepted: 知識庫更新已套用。
+    rejected: 建議已忽略。
+    accept_confirm: 將此更新套用到您的知識庫？
+    expired_title: 已過期的建議（%{count}）
+    expired_hint: 這些建議因未及時審批而過期。您仍可以套用它們。
+  api:
+    mobile:
+      errors:
+        unauthorized: 需要有效的行動端 Bearer 權杖。
+        not_found: 找不到請求的行動 API 資源。
+        parameter_missing: 缺少必填欄位：%{param}。
+        invalid_credentials: 電子郵件或密碼不正確。
+        oauth_provider_required: 請使用 %{provider} 登入此帳號。
+        email_unconfirmed: 請先確認電子郵件再登入。我們已寄出新的確認信。
+        oauth_account_exists: 請使用此電子郵件對應的第三方登入方式。
+        email_taken: 已存在使用此電子郵件的帳號。
+        unsupported_oauth_provider: 不支援的 OAuth 提供者。
+        invalid_redirect_uri: 不允許使用此重新導向 URI。
+        oauth_code_invalid: OAuth 授權碼無效或已過期。
+        apple_login_failed: Apple 登入失敗。請再試一次。
+        apple_email_missing: Apple 未提供此帳號的電子郵件。請重新使用 Apple 登入並共享電子郵件。
+
+  voice_onboarding:
+    idle: "準備就緒"
+    permission: "請允許使用麥克風…"
+    connecting: "正在連線…"
+    listening: "正在聆聽…"
+    speaking: "Dashi 正在說話…"
+    microphone: "請允許使用麥克風，並檢查麥克風是否可用。"
+    unsupported: "瀏覽器不支援此語音功能。請使用新版桌面瀏覽器。"
+    unavailable: "無法啟動語音，請重試。"
+    disconnected: "語音已中斷。您可以檢視未儲存的逐字稿或將其捨棄。"
+    start: "語音訊息"
+    stop: "停止麥克風"
+    ending: "正在結束…"
+    sending: "正在傳送語音訊息…"
+    send_failed: "無法儲存語音內容。重試前請檢查對話。"
+    extraction_failed: "語音訊息已儲存，但知識庫更新失敗。"

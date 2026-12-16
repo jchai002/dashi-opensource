@@ -1,0 +1,43 @@
+<%# Edit page: update the platform connections card %>
+<%= turbo_stream.update "edit_platform_connections" do %>
+  <div class="card-body">
+    <%= render "businesses/platform_connections_card", business: @business, fb_conns: @fb_conns, ig_conns: @ig_conns %>
+  </div>
+<% end %>
+
+<%# Cross-post page: update platform info and post buttons for affected adaptations %>
+<% @affected_adaptations.each do |adaptation| %>
+  <%
+    item = adaptation.cross_post
+    all_conns = item.business.platform_connections.active.where(platform: adaptation.target_platform).to_a
+    platform_conn = item.business.cross_post_connection(adaptation.target_platform)
+    platform_url = case adaptation.target_platform
+      when "facebook"
+        platform_conn ? "https://www.facebook.com/profile.php?id=#{platform_conn.platform_asset_id}" : nil
+      when "instagram"
+        username = platform_conn&.credentials&.dig("username") || platform_conn&.platform_asset_id
+        platform_conn ? "https://www.instagram.com/#{username}/" : nil
+      end
+    platform_label = case adaptation.target_platform
+      when "facebook"
+        platform_conn&.credentials&.dig("name") || platform_conn&.platform_asset_id || t("common.facebook_page")
+      when "instagram"
+        username = platform_conn&.credentials&.dig("username") || platform_conn&.platform_asset_id
+        platform_conn ? "@#{username}" : nil
+      end
+    has_api_access = platform_conn&.oauth?
+  %>
+  <%= turbo_stream.update "platform_info_#{dom_id(adaptation)}" do %>
+    <%= render "cross_posts/platform_info", adaptation: adaptation, item: item,
+        all_conns: all_conns, platform_conn: platform_conn, platform_url: platform_url,
+        platform_label: platform_label, has_api_access: has_api_access %>
+  <% end %>
+  <%= turbo_stream.update "post_btns_#{dom_id(adaptation)}" do %>
+    <%= render "cross_posts/post_buttons", adaptation: adaptation, item: item,
+        platform_conn: platform_conn, platform_url: platform_url, has_api_access: has_api_access %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.append "async_flash" do %>
+  <%= render "businesses/toast", message: t("flash.default_page_set", name: @conn_name) %>
+<% end %>

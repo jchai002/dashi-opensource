@@ -1,0 +1,11 @@
+<%# Sync flash alerts — rendered inside #async_flash container.
+    Same structure as async toasts so they stack together. %>
+<% if notice.present? %>
+  <div class="alert alert-success" data-controller="auto-dismiss"><span><%= notice %></span></div>
+<% end %>
+<% if flash[:warning].present? %>
+  <div class="alert alert-warning" data-controller="auto-dismiss"><span><%= flash[:warning] %></span></div>
+<% end %>
+<% if alert.present? %>
+  <div class="alert alert-error" data-controller="auto-dismiss"><span><%= alert %></span></div>
+<% end %>

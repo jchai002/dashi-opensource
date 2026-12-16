@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-theme="dashi" dir="<%= html_dir %>" lang="<%= I18n.locale %>" class="overflow-x-hidden">
+  <head>
+    <title><%= content_for(:title) || t("common.app_name") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Dashi">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= action_cable_meta_tag %>
+    <%= tag.meta name: "dashi-extension-id", content: ENV.fetch("DASHI_EXTENSION_ID", "") %>
+    <%= tag.meta name: "i18n-cancel", content: t("common.cancel") %>
+    <%= tag.meta name: "i18n-confirm", content: t("common.confirm") %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col overflow-x-hidden"
+        data-controller="session-guard"
+        data-session-guard-user-id-value="<%= current_user&.id || 0 %>">
+    <%= render "shared/timezone_detect" %>
+    <%= turbo_stream_from current_business, :settings if current_business %>
+    <%= render "shared/notification_banner" if current_business %>
+    <%= render "shared/navbar" %>
+    <%# Unified toast container — sync flashes + async Turbo Stream toasts stack here %>
+    <div id="async_flash" class="toast toast-bottom toast-end z-50">
+      <%= render "shared/flash" %>
+    </div>
+    <div id="modal_root">
+      <% if flash[:billing_limit_exceeded_category].present? && current_business %>
+        <%= render "billing/limit_modal",
+              business: current_business,
+              category: flash[:billing_limit_exceeded_category] %>
+      <% end %>
+    </div>
+    <main class="container mx-auto px-4 sm:px-5 flex-1">
+      <%= yield %>
+    </main>
+    <%= render "shared/footer" %>
+  </body>
+</html>

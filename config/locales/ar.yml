@@ -1,0 +1,892 @@
+---
+ar:
+  shared:
+    notification_banner: "لم يتم إعداد الإشعارات — لن تتلقى تنبيهات عندما يراسلك العملاء."
+    notification_banner_link: "إعداد الآن"
+
+  common:
+    app_name: Dashi
+    you: أنت
+    websites_crawled:
+      one: موقع واحد تم جلبه
+      other: "%{count} مواقع تم جلبها"
+    documents_uploaded:
+      one: مستند واحد تم رفعه
+      other: "%{count} مستندات تم رفعها"
+    back: رجوع
+    cancel: إلغاء
+    save: حفظ
+    edit: تعديل
+    delete: حذف
+    details: التفاصيل
+    connect: ربط
+    disconnect: قطع الاتصال
+    regenerate: إعادة إنشاء
+    retry: إعادة المحاولة
+    not_connected: غير متصل
+    selected: محددة
+    ai_draft: مسودة الذكاء الاصطناعي
+    posting_to: 'النشر إلى:'
+    no_page_added: لم تتم إضافة صفحة %{platform}.
+    no_oauth_hint: قم بربط %{platform} عبر OAuth لتمكين النشر المباشر. استخدم "النشر
+      عبر المتصفح" بدلاً من ذلك.
+    publishing_to: جاري النشر على %{platform}...
+    view_post: عرض المنشور
+    posted_at: 'تم النشر:'
+    post_via_browser: النشر عبر المتصفح
+    mark_as_posted: وضع علامة كمنشور
+    mark_as_posted_confirm: ضع علامة كمنشور فقط بعد النشر بنجاح على المنصة.
+    confirm: تأكيد
+    error: حدث خطأ ما. يرجى المحاولة مرة أخرى.
+    facebook_page: صفحة فيسبوك
+    facebook_messenger: Facebook Messenger
+    sending: جاري الإرسال...
+    sent_to_extension: تم الإرسال للإضافة!
+    crawling_website: جاري جلب الموقع...
+    processing_files: "جارٍ معالجة الملفات..."
+    send_failed_retry: فشل الإرسال. انقر لإعادة المحاولة.
+    files_skipped: 'تم تخطي %{count} ملف(ات) — نوع غير مدعوم. المقبول: PDF، Word،
+      Excel، CSV، TXT، Markdown.'
+    more_files: "+%{count} ملف(ات) إضافية"
+    extension_not_configured: معرّف الإضافة غير مُعدّ.
+    chrome_not_available: إضافة Chrome غير متاحة.
+    extension_not_responding: الإضافة لا تستجيب.
+    knowledge_base: قاعدة معرفة النشاط التجاري
+    unlimited: غير محدود
+    upload: رفع
+    tos_agreement_html: "باستخدامك لـ Dashi، فإنك توافق على %{tos_link} الخاصة بنا."
+  activerecord:
+    attributes:
+      business:
+        name: اسم النشاط التجاري
+        owner_name: اسم المالك
+        timezone: المنطقة الزمنية
+        preferred_language: لغة الإشعارات
+        notification_channel: قناة الإشعارات
+        notification_address: رقم الإشعارات
+        knowledge_base: قاعدة معرفة النشاط التجاري
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: يجب أن تكون صورة بصيغة JPEG أو PNG أو WebP أو GIF أو HEIC أو HEIF
+              file_size: كبير جداً (الحد الأقصى %{max})
+  statuses:
+    pending: قيد الانتظار
+    pending_draft: بانتظار المسودة
+    pending_approval: بانتظار الموافقة
+    approved: تمت الموافقة
+    rejected: مرفوض
+    expired: منتهي الصلاحية
+    sent: تم الإرسال
+    revising: قيد المراجعة
+    parsing: جاري التحليل
+    parsed: تم التحليل
+    failed: فشل
+    adapting: جاري التعديل
+    ready: جاهز
+    posted: تم النشر
+    publishing: جارٍ النشر
+    active: نشط
+    archived: مؤرشف
+    analyzing: جاري التحليل
+    planning: جاري التخطيط
+    rendering: جاري العرض
+    unprocessed: في الانتظار
+    draft_failed: "فشل المسودة"
+    send_failed: "فشل الإرسال"
+    no_response: "لا حاجة للرد"
+  platforms:
+    facebook: فيسبوك
+    instagram: إنستغرام
+    tiktok: تيك توك
+    google: جوجل
+    xiaohongshu: شياوهونغشو
+    douyin: دوين
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: الإنجليزية
+    zh_CN: الصينية (المبسطة)
+    zh_TW: الصينية (التقليدية)
+    vi: الفيتنامية
+    ko: الكورية
+    es: الإسبانية
+    ja: اليابانية
+    ar: العربية
+    hi: الهندية
+    gu: الغوجاراتية
+    pa: البنجابية
+    pt: البرتغالية
+    fr: الفرنسية
+    ru: الروسية
+    fa: الفارسية
+    ur: الأردية
+    th: التايلاندية
+    tl: الفلبينية
+    sr: الصربية
+  conversation_types:
+    dm: رسالة
+    comment: تعليق
+    review: مراجعة
+  post_types:
+    text: نص
+    image: صورة
+    video: فيديو
+  dropzone:
+    drop_photos_here: أفلت الصور هنا
+    accepted_formats: JPG، PNG، WebP، GIF
+  notifications:
+    reply_delivery_unknown: "وصول ردك إلى %{customer_name} على %{platform} غير مؤكد. تحقق من المنصة لتجنب التكرار. أوقفت المحاولات التلقائية."
+    reply_delivery_failed: "رفضت %{platform} ردك إلى %{customer_name}. راجع الاتصال والرد قبل إعادة المحاولة."
+    booking_commit_failed: "تعذر تطبيق تغييرات حجز %{customer_name}. لم يُرسل تأكيد. راجع الموعد والمسودة قبل إعادة المحاولة."
+    booking_delivery_failed: "لا تزال تغييرات حجز %{customer_name} محفوظة، لكن %{platform} رفضت التأكيد. راجع الاتصال وأعد محاولة الإرسال."
+    booking_delivery_unknown: "لا تزال تغييرات حجز %{customer_name} محفوظة. وصول التأكيد عبر %{platform} غير مؤكد. تحقق من المنصة لتجنب التكرار. أوقفت المحاولات التلقائية."
+    send_failed: فشل إرسال ردك إلى %{customer_name} على %{platform} بعد عدة محاولات.
+    send_failed_instructions: أرسل 1 لإعادة المحاولة، أو 2 لإلغاء.
+    new_message: |-
+      تم استلام رسالة عميل جديدة لحسابك على %{platform}.
+
+      من %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      تعليق جديد على منشورك في %{platform}.
+
+      من %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      الرد المقترح:
+      "%{draft_reply}"
+    pending_messages:
+      one: رسالة واحدة
+      other: "%{count} رسائل"
+    pending_reviews:
+      one: تقييم واحد
+      other: "%{count} تقييمات"
+    pending_comments:
+      one: تعليق واحد
+      other: "%{count} تعليقات"
+    pending_waiting: "+%{items} في الانتظار"
+    instructions: أرسل 1 للإرسال، 2 للتخطي، أو اكتب ردك لتعديل المسودة.
+    auto_replied: "رد داشي تلقائيًا على رسالة في حسابك على %{platform}.\n\n%{customer_name} قال:\n\"%{customer_message}\"\n\nرد داشي بـ:\n\"%{reply}\""
+
+  bookings:
+    upcoming: الحجوزات القادمة
+    no_bookings: لا توجد حجوزات قادمة
+    time: الوقت
+    resource: المورد
+    customer: العميل
+    contact: جهة الاتصال
+    notes: ملاحظات
+    unassigned: غير مخصص
+    view_all: "عرض الكل"
+    page_subtitle: "جميع الحجوزات القادمة التي يديرها Dashi"
+
+  sms:
+    rejected: تم التخطي. إذا أردت الرد، تحقق من وسائل التواصل الاجتماعي مباشرة.
+    kb_suggestion: |-
+      لاحظ داشي أنك صححت معلومة في ردك الأخير:
+      "%{suggestion}"
+
+      هل تريد تحديث قاعدة معرفتك؟
+      1 = نعم
+      2 = لا
+    kb_updated: 'تم! تم تحديث قاعدة معرفتك بـ: "%{fact}"'
+    kb_temp_suggestion: "لاحظ داشي وضعاً مؤقتاً في ردك الأخير:\n\"%{suggestion}\"\n\nهل تريد إضافته إلى ملاحظاتك المؤقتة؟\n1 = نعم\n2 = لا"
+    kb_temp_updated: "تم! تمت إضافة ملاحظة مؤقتة: \"%{fact}\""
+    booking_confirmed: "تم تأكيد الحجز: %{customer} مع %{resource} في %{date} الساعة %{time}."
+    booking_conflict: "تعذر تأكيد حجز %{customer} في الساعة %{time} — تعارض في المواعيد. يرجى التحقق من لوحة التحكم."
+    resource_voided: "تمت إزالة '%{name}' من قاعدة معارفك ولكن لديه %{count} حجز/حجوزات قادمة. يرجى إعادة التعيين أو الإلغاء من لوحة التحكم."
+  telegram:
+    btn_approve: موافقة وإرسال
+    btn_reject: تخطي
+    btn_kb_yes: نعم
+    btn_kb_no: لا
+    kb_suggestion: |-
+      لاحظ داشي أنك صححت معلومة في ردك الأخير:
+      "%{suggestion}"
+
+      هل تريد تحديث قاعدة معرفتك؟
+    kb_accepted: تم تحديث قاعدة المعرفة!
+    kb_temp_suggestion: "لاحظ داشي وضعاً مؤقتاً في ردك الأخير:\n\"%{suggestion}\"\n\nهل تريد إضافته إلى ملاحظاتك المؤقتة؟"
+    kb_temp_accepted: تم! تمت إضافة ملاحظة مؤقتة.
+    kb_rejected: حسنًا، لم يتم إجراء أي تغييرات.
+    linked_success: تم الربط بـ %{business_name}! ستتلقى إشعارات مسودات الردود هنا.
+    approved: تم الإرسال!
+    rejected: تم التخطي.
+    btn_retry: إعادة المحاولة
+    btn_dismiss: إلغاء
+    retrying: جاري إعادة المحاولة...
+    dismissed: تم الإلغاء.
+    revision_received: تم الاستلام، جاري مراجعة المسودة...
+    notification_expired: "انتهت صلاحية هذا الإشعار."
+    suggestion_expired: "انتهت صلاحية هذا الاقتراح."
+    instructions: اضغط على زر أدناه، أو اكتب ردك لتعديل المسودة.
+  navbar:
+    dashboard: لوحة التحكم
+    businesses: الأنشطة التجارية
+    conversations: المحادثات
+    posts_menu: المنشورات
+    cross_posts: النشر المتعدد
+    posts: المنشورات المُنشأة
+    media: مكتبة الوسائط
+    bookings: الحجوزات
+    business_settings: إعدادات النشاط التجاري
+    account_settings: إعدادات الحساب
+    sign_out: تسجيل الخروج
+    admin: لوحة الإدارة
+    settings: الإعدادات
+    language: اللغة
+  sessions:
+    new:
+      tagline: مساعد ذكي لرسائل العملاء لنشاطك التجاري.
+      email: البريد الإلكتروني
+      password: كلمة المرور
+      sign_in: تسجيل الدخول
+      or: أو
+      sign_in_google: تسجيل الدخول بحساب Google
+      no_account: ليس لديك حساب؟
+      sign_up: إنشاء حساب
+      forgot_password: نسيت كلمة المرور؟
+  password_resets:
+    new:
+      title: نسيت كلمة المرور
+      instructions: أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور.
+      submit: إرسال رابط إعادة التعيين
+      back_to_login: العودة لتسجيل الدخول
+    create:
+      check_email: إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا رابط إعادة
+        تعيين كلمة المرور.
+      use_oauth: هذا الحساب يستخدم تسجيل الدخول عبر %{provider}. جرّب تسجيل الدخول
+        باستخدام %{provider} بدلاً من ذلك.
+    edit:
+      title: إعادة تعيين كلمة المرور
+      invalid_token: رابط إعادة التعيين غير صالح أو منتهي الصلاحية. يرجى طلب رابط
+        جديد.
+      submit: إعادة تعيين كلمة المرور
+    update:
+      success: تم إعادة تعيين كلمة المرور بنجاح. تم تسجيل دخولك.
+  registrations:
+    new:
+      tagline: أنشئ حسابك للبدء.
+      name: الاسم
+      email: البريد الإلكتروني
+      password: كلمة المرور
+      confirm_password: تأكيد كلمة المرور
+      sign_up: إنشاء حساب
+      have_account: لديك حساب بالفعل؟
+      sign_in: تسجيل الدخول
+  account:
+    edit:
+      title: إعدادات الحساب
+      change_password: تغيير كلمة المرور
+      set_password: تعيين كلمة المرور
+      set_password_hint: أضف كلمة مرور لتتمكن أيضاً من تسجيل الدخول بالبريد الإلكتروني.
+      current_password: كلمة المرور الحالية
+      current_password_incorrect: كلمة المرور الحالية غير صحيحة.
+      new_password: كلمة المرور الجديدة
+      confirm_password: تأكيد كلمة المرور
+      update_password: تحديث كلمة المرور
+      password_blank: كلمة المرور الجديدة لا يمكن أن تكون فارغة.
+      password_too_short: كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.
+      password_mismatch: تأكيد كلمة المرور غير مطابق.
+      password_updated: تم تحديث كلمة المرور.
+      change_email: تغيير البريد الإلكتروني
+      current_email: البريد الإلكتروني الحالي
+      new_email: البريد الإلكتروني الجديد
+      update_email: تحديث البريد الإلكتروني
+      email_blank: البريد الإلكتروني لا يمكن أن يكون فارغاً.
+      email_same: هذا هو بريدك الإلكتروني الحالي بالفعل.
+      email_taken: هذا البريد الإلكتروني مستخدم بالفعل.
+      email_confirmation_sent: تم إرسال رسالة تأكيد إلى %{email}. تحقق من بريدك الوارد.
+      email_pending: بانتظار تأكيد %{email}. تحقق من بريدك الوارد.
+      email_changed: تم تحديث البريد الإلكتروني بنجاح.
+      delete_account: حذف الحساب
+      delete_warning: سيتم حذف حسابك ونشاطك التجاري وجميع البيانات المرتبطة نهائياً.
+        لا يمكن التراجع عن هذا الإجراء.
+      delete_confirm: هل أنت متأكد؟ سيتم حذف حسابك وجميع البيانات نهائياً.
+      delete_password_incorrect: كلمة المرور غير صحيحة.
+      account_deleted: تم حذف حسابك.
+      admin_email_locked: لا يمكن تغيير البريد الإلكتروني للمسؤول.
+  billing:
+    title: الاستخدام والفوترة
+    subtitle: إدارة خطتك واستخدام الذكاء الاصطناعي الشهري.
+    manage_billing: إدارة الفوترة
+    account_summary: 'الخطة الحالية: %{plan}'
+    current_plan: الخطة الحالية
+    subscription_status: 'الحالة: %{status}'
+    billing_period: فترة الفوترة
+    monthly_usage: الاستخدام الشهري
+    inbox_responses: ردود صندوق الوارد بالذكاء الاصطناعي
+    content_actions: إجراءات المحتوى بالذكاء الاصطناعي
+    pro_title: الترقية إلى Pro
+    pro_description: احصل على ردود صندوق وارد غير محدودة، و100 إجراء محتوى بالذكاء الاصطناعي شهرياً، وأدوات نشر كاملة.
+    upgrade_to_pro: الترقية إلى Pro
+    already_pro: أنت بالفعل على خطة Pro.
+    portal_title: إدارة الاشتراك
+    portal_description: حدّث طريقة الدفع، أو اعرض الفواتير، أو ألغِ اشتراكك في Stripe.
+    checkout_success: اكتمل الدفع عبر Stripe. سيتم تحديث خطتك قريباً.
+    smoke_test:
+      badge: للمسؤول فقط
+      title: اختبار دفع مباشر
+      description: شغّل مسار الدفع المباشر الكامل في Stripe بأصغر مبلغ حقيقي. يظهر فقط عندما ينتحل مسؤول هذا الحساب.
+      cta: اختبار الدفع المباشر
+    errors:
+      business_required: أنشئ ملفاً تجارياً قبل إدارة الفوترة.
+      stripe_not_configured: لم يتم إعداد Stripe بعد. أضف مفاتيح Stripe ومعرّف السعر أولاً.
+      smoke_test_not_configured: لم يتم إعداد اختبار الدفع المباشر في Stripe بعد.
+      checkout_failed: تعذر بدء الدفع عبر Stripe. حاول مرة أخرى.
+      portal_not_available: إدارة فوترة Stripe غير متاحة لهذا الحساب حالياً.
+      portal_failed: تعذر فتح إدارة فوترة Stripe. حاول مرة أخرى.
+    limit_exceeded:
+      default: وصلت إلى حد استخدام الذكاء الاصطناعي الشهري.
+      inbox_response: وصلت إلى حد ردود صندوق الوارد الشهرية بالذكاء الاصطناعي. قم بالترقية إلى Pro أو اطلب من الدعم تعديل الحد.
+      content_action: وصلت إلى حد إجراءات المحتوى الشهرية بالذكاء الاصطناعي. قم بالترقية أو اطلب من الدعم إجراءات محتوى إضافية.
+    upsell:
+      badge: تم الوصول إلى الحد الشهري
+      title:
+        default: استخدمت حد الذكاء الاصطناعي لهذا الشهر
+        inbox_response: استخدمت كل ردود الذكاء الاصطناعي المجانية الخمسين
+        content_action: استخدمت كل عمليات إنشاء المنشورات المجانية الخمس
+      body:
+        default: قم بالترقية إلى Pro ليستمر Dashi في العمل عندما يكون نشاطك التجاري مشغولاً.
+        inbox_response: تبقي خطة Pro ردود الذكاء الاصطناعي للرسائل والتعليقات والمراجعات مستمرة بدون حد شهري.
+        content_action: تتضمن خطة Pro مئة عملية إنشاء منشورات وإعادة صياغة عبر المنصات كل شهر.
+      usage_label: استخدام هذا الشهر
+      benefits:
+        inbox: ردود صندوق وارد غير محدودة بالذكاء الاصطناعي
+        content: مئة عملية إنشاء منشورات وإعادة صياغة بالذكاء الاصطناعي شهرياً
+        publishing: أدوات نشر كاملة للحسابات الاجتماعية المتصلة
+      secondary_cta: عرض الاستخدام
+  businesses:
+    index:
+      title: الأنشطة التجارية
+      conversations:
+        one: محادثة %{count}
+        other: "%{count} محادثات"
+    show:
+      owner: 'المالك:'
+      language: 'اللغة:'
+      channel: 'القناة:'
+      notification_channel: 'قناة الإشعارات:'
+      phone: 'الهاتف:'
+      notification_number: 'رقم الإشعارات:'
+      timezone: 'المنطقة الزمنية:'
+      daily_remaining: 'استخدام AI اليومي المتبقي:'
+      inbox_usage: 'ردود صندوق الوارد بالذكاء الاصطناعي:'
+      content_usage: 'إجراءات المحتوى بالذكاء الاصطناعي:'
+      edit_with_ai: تعديل بالذكاء الاصطناعي
+      kb_empty: قاعدة معرفة النشاط التجاري فارغة. يحتاجها داشي للرد على العملاء.
+      platform_connections: ربط المنصات
+      platform_connections_subtitle: اربط منصاتك الاجتماعية حتى يتمكن داشي من استقبال
+        رسائل العملاء والرد عليها.
+      instagram_dms: رسائل إنستغرام
+      connected: متصل
+      disconnect_instagram: قطع اتصال إنستغرام؟
+      instagram_connect_prompt: اربط حسابك المهني على إنستغرام (تجاري أو منشئ محتوى).
+      connect_instagram: ربط إنستغرام
+      google_business: ملف Google التجاري
+      disconnect_google: قطع اتصال ملف Google التجاري؟
+      connect_google: ربط Google
+      messages: الرسائل
+      google_reviews: تقييمات Google
+      comments: التعليقات
+      no_comments: لا توجد تعليقات بعد.
+      no_messages: لا توجد رسائل بعد.
+      no_reviews: لم يتم استيراد تقييمات بعد. يتم جلب التقييمات تلقائياً كل 15 دقيقة.
+      connect_google_reviews: اربط ملف Google التجاري لعرض التقييمات.
+      reply_all_reviews:
+        one: الرد على تقييم واحد لم يُرد عليه
+        other: الرد على %{count} تقييمات لم يُرد عليها
+      bulk_reply_confirm: سيقوم النظام بصياغة ونشر ردود على جميع التقييمات التي لم يُرد عليها تلقائياً. سيتم إرسال كل رد دون طلب موافقتك. قد يستغرق هذا بضع دقائق. هل تريد المتابعة؟
+      recent_activity: النشاط الأخير
+    edit:
+      title: تعديل %{name}
+      business_info: معلومات النشاط التجاري
+      notifications: الإشعارات
+      contact_details: تفاصيل الاتصال
+      channel_needs_sms: لن يتم إرسال الإشعارات — أضف رقم SMS في تفاصيل الاتصال أدناه.
+      channel_needs_whatsapp: لن يتم إرسال الإشعارات — أضف رقم WhatsApp في تفاصيل الاتصال أدناه.
+      channel_needs_telegram: لن يتم إرسال الإشعارات — اربط Telegram في تفاصيل الاتصال أدناه.
+      notification_language: لغة الإشعارات
+      notification_channel: قناة الإشعارات
+      sms_number: رقم الرسائل القصيرة
+      whatsapp_number: رقم واتساب
+      telegram_status: حالة Telegram
+      telegram_linked: مرتبط
+      telegram_not_linked: غير مرتبط
+      telegram_relink: ربط Telegram
+      telegram_unlink: إلغاء الربط
+      telegram_unlink_confirm: إلغاء ربط حساب Telegram هذا؟ يمكنك ربط حساب آخر بعد
+        ذلك.
+      telegram_unlinked: تم إلغاء ربط حساب Telegram.
+      telegram_channel_warning: لن يتم إرسال الإشعارات حتى يتم ربط Telegram!
+      telegram_unlink_disabled_tip: قم بتغيير قناة الإشعارات أولاً قبل إلغاء الربط
+      telegram_unlink_blocked: لا يمكن إلغاء ربط Telegram أثناء استخدامه كقناة إشعارات
+        نشطة.
+      sms_channel_warning: لن يتم إرسال الإشعارات بدون رقم SMS!
+      sms_us_only_warning: إشعارات الرسائل النصية متاحة فقط لأرقام الهواتف الأمريكية (+1). يرجى استخدام واتساب أو تيليجرام للأرقام الدولية.
+      whatsapp_channel_warning: لن يتم إرسال الإشعارات بدون رقم WhatsApp!
+      phone_format_hint: أدخل رقم هاتف صالح مع رمز البلد (مثل 4567 123 555 1+)
+      notifications_enabled: الإشعارات الفورية
+      notifications_enabled_hint: استلم تنبيهات عبر SMS أو WhatsApp أو Telegram عندما تحتاج مسودة لموافقتك.
+      notifications_off_warning: الإشعارات معطّلة. بعض الأنشطة تحتاج موافقتك — تحقق من لوحة التحكم بانتظام أو أعد تشغيل الإشعارات.
+      auto_reply: الرد التلقائي بالذكاء الاصطناعي
+      auto_reply_hint: عند التفعيل، سيرسل داشي الردود المُعدّة بالذكاء الاصطناعي تلقائياً
+        دون انتظار موافقتك.
+      auto_reply_facebook: الرد التلقائي على رسائل فيسبوك
+      auto_reply_instagram: الرد التلقائي على رسائل إنستغرام
+      auto_reply_google: الرد التلقائي على تقييمات Google
+      require_booking_approval: طلب الموافقة على الحجوزات
+      require_booking_approval_hint: عند التفعيل، سيطلب داشي موافقتك دائمًا قبل تأكيد الحجز — حتى لو كان الرد التلقائي مفعّلاً.
+      temporary_notes: ملاحظات مؤقتة
+      temporary_notes_hint: حالات مؤقتة (نفاد المخزون، حجوزات مكتملة، إغلاق مؤقت). تتجاوز هذه الملاحظات قاعدة معرفتك عند رد الذكاء الاصطناعي على العملاء. احذفها عندما لا تعود سارية.
+      temporary_notes_placeholder: "- سلطعون الملك غير متوفر حتى 31 مارس\n- محجوز بالكامل 23 مارس\n- مغلق للتجديد 25-28 مارس"
+      clear_temporary_notes: مسح الكل
+      clear_temporary_notes_confirm: هل تريد حذف جميع الملاحظات المؤقتة؟
+      social_pages: صفحات التواصل الاجتماعي
+      social_pages_hint: أضف صفحات فيسبوك وحسابات إنستغرام للنشر المتعدد. الصفحات
+        المضافة عبر OAuth يمكنها النشر مباشرة.
+      facebook_pages: صفحات فيسبوك
+      instagram_accounts: حسابات إنستغرام
+      select_timezone: "-- اختر المنطقة الزمنية --"
+      message_consent: بحفظ رقم هاتفك، فإنك توافق على تلقي رسائل SMS أو WhatsApp من
+        Dashi، بما في ذلك إشعارات الردود المعدّة بالذكاء الاصطناعي. قد تُطبّق رسوم
+        الرسائل والبيانات. يمكنك إلغاء الاشتراك في أي وقت بإزالة رقمك.
+      auto_reply_off: إيقاف
+      auto_reply_off_hint: أرسل المسودات إليك دائمًا للموافقة قبل الرد.
+      auto_reply_confident: عند الثقة
+      auto_reply_confident_hint: الرد التلقائي عندما يكون الذكاء الاصطناعي واثقًا.
+        يسألك أولاً عندما يكون غير متأكد أو الإجابة ليست في قاعدة المعرفة.
+      auto_reply_all: دائمًا
+      auto_reply_all_hint: الرد التلقائي على كل رسالة دون سؤال. لا يزال بإمكانك مراجعة
+        الردود المرسلة في لوحة التحكم.
+  conversations:
+    index:
+      title: المحادثات
+      subtitle: السجل الكامل للمحادثات بينك وبين عملائك.
+      customer: العميل
+      business: النشاط التجاري
+      platform: المنصة
+      status: الحالة
+      messages: الرسائل
+      last_activity: آخر نشاط
+      no_conversations: لا توجد محادثات بعد.
+      unknown: غير معروف
+    show:
+      owner_edit: تعديل المالك
+  cross_posts:
+    index:
+      title: النشر المتعدد
+      subtitle: المنشورات المستوردة التي يمكن إعادة نشرها على منصات أخرى.
+      empty: لم يتم استيراد محتوى بعد.
+      empty_hint: استخدم إضافة داشي لمتصفح Chrome لاستخراج المحتوى من منصات التواصل
+        الاجتماعي.
+      extension_required: لم يتم اكتشاف Dashi Content Bridge
+      extension_hint: ثبّت إضافة Chrome لتمكين ميزة "النشر عبر المتصفح" لمنشوراتك
+        على وسائل التواصل الاجتماعي.
+      install_extension: تثبيت الإضافة
+    show:
+      delete_confirm: حذف هذا المحتوى وجميع تعديلاته؟
+      status: 'الحالة:'
+      type: 'النوع:'
+      platform: 'المنصة:'
+      source: 'المصدر:'
+      original_post: المنشور الأصلي
+      parsed_content: المحتوى المحلل
+      author: 'الكاتب:'
+      parsing: جاري تحليل المحتوى...
+      parse_failed: فشل التحليل. يمكنك إعادة المحاولة من الواجهة البرمجية.
+      media: الوسائط
+      no_media: لا توجد وسائط مرفقة.
+      adaptations: التعديلات
+      no_adaptations: لا توجد تعديلات بعد. استخدم الأزرار أعلاه لإنشاء التعديلات.
+    item_card:
+      importing: جاري الاستيراد
+      processing: جاري معالجة محتوى %{platform}...
+      untitled: بدون عنوان
+      failed: فشل
+      parsed: تم التحليل
+      no_adaptations: لا توجد تعديلات
+    facebook_card:
+      active_page: 'الصفحة النشطة:'
+      active_page_hint: يراقب Dashi الرسائل المرسلة إلى هذه الصفحة ويرد عليها
+      disconnect_confirm: قطع اتصال فيسبوك؟ سيتم أيضاً قطع اتصال إنستغرام.
+      connect_facebook: ربط فيسبوك
+      page_id: معرّف الصفحة
+    adaptation_card:
+      tiktok_video_only: تيك توك يدعم مقاطع الفيديو فقط.
+      adapting: جاري التعديل لـ %{platform}...
+      reel_title: عنوان الريل
+      your_edit: تعديلك
+      not_connected: لا يوجد حساب %{platform} متصل.
+      adapt_to_english: ترجمة للإنجليزية
+      post_to: نشر إلى %{platform}
+      edit_text: تعديل النص المُعدّل
+    publish:
+      not_ready: التعديل غير جاهز للنشر.
+      started: جاري النشر على %{platform}...
+  media_items:
+    index:
+      title: مكتبة الوسائط
+      subtitle: ارفع صورك هنا لاستخدامها في إنشاء المنشورات.
+      upload_label: رفع الصور
+      upload_hint: يتم تخطي الصور المكررة تلقائياً.
+      empty: لا توجد صور بعد.
+      empty_hint: ارفع صوراً لبناء مكتبة الوسائط الخاصة بك.
+      clear_selection: مسح التحديد
+      confirm_bulk_delete: حذف هذه الصور؟ لا يمكن التراجع عن هذا.
+      previous: السابق
+      next: التالي
+    item_card:
+      analyzed: تم التحليل
+      used:
+        one: استُخدمت مرة واحدة
+        other: استُخدمت %{count} مرة
+      posted:
+        one: نُشرت مرة واحدة
+        other: نُشرت %{count} مرة
+      delete_confirm: هل تريد حذف هذه الصورة من مكتبتك؟
+    flash:
+      uploaded:
+        one: تم رفع صورة واحدة.
+        other: تم رفع %{count} صورة.
+      duplicates_skipped:
+        one: تم تخطي صورة مكررة واحدة.
+        other: تم تخطي %{count} صورة مكررة.
+      deleted: تم حذف الصورة.
+      bulk_deleted:
+        one: تم حذف صورة واحدة.
+        other: تم حذف %{count} صورة.
+      no_files: يرجى اختيار ملف واحد على الأقل.
+      no_selection: لم يتم تحديد أي صور.
+      upload_errors:
+        one: ملف واحد لم يجتز التحقق.
+        other: "%{count} ملفات لم تجتز التحقق."
+  generated_posts:
+    index:
+      title: المنشورات المُنشأة
+      subtitle: منشورات مُنشأة بالذكاء الاصطناعي من صورك.
+      new_post: منشور جديد
+      create_title: إنشاء
+      quick_video: فيديو سريع
+      quick_photo: صورة سريعة
+      custom_post: منشور مخصص
+      your_posts: منشوراتك
+      empty: لا توجد منشورات بعد.
+      empty_hint: قم بتحميل الصور لإنشاء محتوى بالذكاء الاصطناعي.
+    new:
+      title: منشور جديد
+      title_label: العنوان (اختياري)
+      title_placeholder: أعطِ المنشور اسمًا...
+      content_type: نوع المحتوى
+      content_types:
+        slideshow: فيديو شرائح
+        photo_post: منشور صور
+        ai_video: فيديو AI
+      platform: المنصة المستهدفة
+      select_photos: اختر الصور
+      photos_hint: لمقاطع الفيديو، يُفضل 5-20 صورة — سيختار AI الأفضل. للمنشورات المصورة،
+        أي عدد يناسبك.
+      upload_auto_save: الصور المرفوعة تُحفظ تلقائياً في المكتبة وتُحدد.
+      uploaded_message: صورة تم رفعها.
+      upload_limit_message: "يمكن تحميل أول 8 صور فقط في كل مرة."
+      duplicates_skipped: صورة مكررة تم تخطيها.
+      load_more: تحميل المزيد
+      no_media: لا توجد صور في مكتبتك بعد.
+      or_pick_existing: 'أو اختر من مكتبتك:'
+      prompt_label: توجيه مخصص (اختياري)
+      prompt_placeholder: 'مثال: ركز على أصناف القائمة الجديدة، استخدم أجواء دافئة...'
+      prompt_hint: إذا تم تقديمه، سيستخدمه AI لتوجيه المحتوى. إذا تُرك فارغاً، يقرر
+        AI كل شيء بنفسه.
+      generate: إنشاء منشور
+    errors:
+      photos_required: يرجى اختيار صورة واحدة على الأقل.
+      no_media: لا توجد صور في مكتبة الوسائط بعد. قم بتحميل بعض الصور أولاً.
+      tiktok_no_photo_post: TikTok لا يدعم منشورات الصور. يرجى اختيار عرض الشرائح
+        بدلاً من ذلك.
+    show:
+      delete_confirm: هل أنت متأكد من حذف هذا المنشور وكل المحتوى المُنشأ؟
+      analyzing: جاري تحليل الصور...
+      planning: جاري تخطيط تكوين الفيديو...
+      rendering: جاري عرض المحتوى...
+      generation_failed: فشل الإنشاء. حاول إعادة الإنشاء.
+      video_preview: معاينة الفيديو
+      share_save_video: مشاركة / حفظ الفيديو
+      mobile_save_video_hint: استخدم ورقة المشاركة واختر حفظ الفيديو إذا ظهر.
+      output_images: الصور المُنشأة
+      mobile_save_image_hint: اضغط مطولًا على الصورة لحفظها في ألبوم الكاميرا.
+      download: تحميل MP4
+      download_image: تحميل الصورة
+      photos: الصور
+      platform_label: 'المنصة:'
+      content_type_label: 'النوع:'
+      aspect_ratio: 'نسبة العرض:'
+      music: 'الموسيقى:'
+      slides_label: 'الشرائح:'
+      user_prompt: 'توجيهك:'
+      caption_hashtags: التعليق والوسوم
+      title_placeholder: العنوان (حد أقصى 20 حرف)
+      hashtags_placeholder: "#وسم1 #وسم2 #وسم3"
+      save_caption: حفظ
+      photo_analysis: تحليل الصور
+      quality: الجودة
+      composition: التكوين المخطط
+      photo: صورة
+      generate_other: إنشاء لمنصات أخرى
+      generate_other_hint: استخدم نفس الصور لإنشاء محتوى محسّن لمنصات أخرى.
+      generate_for: إنشاء لـ %{platform}
+      post_share: النشر والمشاركة
+      copy_caption: نسخ التعليق
+      copy_title: نسخ العنوان
+      copy_post_body: نسخ نص المنشور
+      copied: تم النسخ!
+      select_account: 'النشر إلى حساب:'
+      post_directly: نشر مباشر
+      publishing_btn: جاري النشر...
+      publish_failed: 'فشل النشر:'
+      post_hint: قم بتحميل المحتوى ولصق التعليق للنشر على منصتك.
+      revise_with_feedback: مراجعة بالملاحظات
+      feedback_placeholder: 'مثال: اجعله أقصر، بدّل الصور 2 و3، استخدم مؤثرات تكبير
+        أكثر...'
+      revise: مراجعة
+    item_card:
+      untitled: منشور بدون عنوان
+      photos: صور
+      slides: شرائح
+      analyzing: جاري تحليل الصور...
+      planning: جاري تخطيط التكوين...
+      rendering: جاري عرض المحتوى...
+  onboarding:
+    notification_setup:
+      title: كيف يتواصل داشي معك؟
+      subtitle: عندما يرسل عميل رسالة لنشاطك التجاري، يقوم داشي بصياغة رد ويرسله لك
+        للموافقة. اختر طريقة تلقي الإشعارات.
+      channel_label: القناة المفضلة
+      phone_label: رقم الهاتف
+      phone_placeholder: "+966 50 000 0000"
+      phone_hint: "يرجى تضمين رمز الدولة. سيرسل داشي مسودات الردود عبر هذا الرقم للموافقة عليها. يدعم Dashi أرقام الولايات المتحدة فقط (+1) للرسائل النصية؛ استخدم واتساب للأرقام الدولية."
+      phone_required: يرجى إدخال رقم هاتفك.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: متابعة
+      telegram_link: اربط حسابك على Telegram
+      telegram_hint: اضغط على الزر أدناه لفتح Telegram وربط حسابك.
+      telegram_linking: في انتظار إرسالك رسالة إلى البوت...
+      telegram_linked: تم ربط Telegram!
+      skip: تخطي الآن
+  business_assistant:
+    show:
+      title: مساعد الأعمال
+      subtitle: قم بتحديث قاعدة المعرفة الخاصة بك، أو أضف ملاحظات مؤقتة، أو اسأل Dashi أي شيء عن نشاطك التجاري.
+      done: انتهيت
+      back_to_dashboard: لوحة التحكم
+      dashi: Dashi
+      drop_file_here: أفلت ملفك هنا
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: يتم البناء أثناء المحادثة...
+      kb_empty: ستظهر قاعدة المعرفة الخاصة بك هنا عند الإجابة على الأسئلة.
+      tn_empty: لا توجد ملاحظات مؤقتة حتى الآن.
+      reply_placeholder: اكتب ردك...
+  message_actions:
+    ai_draft_reply: مسودة رد الذكاء الاصطناعي
+    sent: تم الإرسال
+    direct_owner_reply: تم الرد
+    approve_send: موافقة وإرسال
+    edit_with_ai: تعديل بالذكاء الاصطناعي
+    reject: رفض
+    edit_draft: تعديل المسودة
+    edit_reply: تعديل الرد
+    ai_feedback_prompt: أخبر الذكاء الاصطناعي كيف يحسّن الرد
+    ai_feedback_placeholder: 'مثال: اجعله أقصر، أضف ساعات عملنا في عطلة نهاية الأسبوع...'
+    redraft_with_ai: إعادة صياغة بالذكاء الاصطناعي
+    generating_draft: جاري إنشاء المسودة...
+    draft_ai_response: إنشاء رد بالذكاء الاصطناعي
+    delete_reply: حذف الرد
+    delete_reply_confirm: حذف هذا الرد من Google؟
+    save_update_google: حفظ وتحديث على Google
+    retry_send: إعادة الإرسال
+    bad_response: "هل الرد سيء؟ أخبرني."
+    bad_response_detail: "ما الخطأ؟ (اختياري)"
+    bad_response_placeholder: "مثلاً: رسمي جداً، معلومات خاطئة، لم يجب على السؤال..."
+    send_feedback: إرسال الملاحظات
+    feedback_sent: تم إرسال الملاحظات
+  google_location:
+    title: اختيار موقع
+    subtitle: حسابك على Google يحتوي على مواقع متعددة. اختر الموقع لربطه بـ %{name}.
+  admin:
+    dashboard:
+      title: لوحة الإدارة
+      businesses: الأنشطة التجارية
+      name: الاسم
+      owner: المالك
+      daily_limit: الحد اليومي
+      view: عرض
+    businesses:
+      daily_limit: الحد اليومي للذكاء الاصطناعي
+      daily_limit_hint: اضبط على 0 للسماح بلا حدود. يحدد عدد مكالمات الذكاء الاصطناعي
+        اليومية لهذا النشاط التجاري.
+      daily_remaining: المتبقي اليوم
+      recent_usage: سجل الاستخدام الأخير
+      time: الوقت
+      caller: المُستدعي
+      provider: المزود
+      tokens: الرموز
+      cost: التكلفة
+      latency: زمن الاستجابة
+      no_usage: لم يتم تسجيل أي استخدام بعد.
+      limit_updated: تم تحديث الحد اليومي.
+      limit_update_failed: فشل تحديث الحد.
+    common:
+      calls_today: المكالمات اليوم
+      cost_today: التكلفة اليوم
+      calls_this_month: المكالمات هذا الشهر
+      cost_this_month: التكلفة هذا الشهر
+  platform_connections:
+    invalid_platform: منصة غير صالحة.
+    blank_identifier: يرجى إدخال معرف الصفحة أو اسم المستخدم أو الرابط.
+    invalid_identifier: تعذر تحليل معرف %{platform}. حاول لصق الرابط الكامل.
+    connected: تم ربط %{platform}!
+    already_connected: صفحة %{platform} هذه مرتبطة بالفعل.
+    disconnected: تم فصل %{platform}.
+    updated: تم تحديث اتصال %{platform}.
+    manual_badge: يدوي
+    oauth_badge: OAuth
+    default_badge: افتراضي
+    add_manually: إضافة يدوياً
+    add: إضافة
+    remove: إزالة
+    remove_confirm: إزالة هذا الاتصال؟
+    remove_oauth_hint: لإزالة هذا الاتصال، قم بفصل OAuth من صفحة النشاط التجاري.
+    change: تغيير
+    select_page: اختر صفحة %{platform}
+    select_page_hint: اختر الصفحة التي تريد النشر عليها لهذا التكييف.
+    add_facebook_title: إضافة صفحة فيسبوك
+    add_facebook_hint: الصق رابط صفحة فيسبوك أو معرف الصفحة الرقمي.
+    edit_facebook_title: تعديل صفحة فيسبوك
+    facebook_placeholder: https://facebook.com/81531376566572 أو 81531376566572
+    add_instagram_title: إضافة حساب انستغرام
+    add_instagram_hint: الصق رابط ملفك الشخصي على انستغرام أو اسم المستخدم.
+    edit_instagram_title: تعديل حساب انستغرام
+    instagram_placeholder: https://instagram.com/yourhandle أو @yourhandle
+  flash:
+    delivery_unknown: "تحقق من المنصة قبل إعادة المحاولة: وصول الرد غير مؤكد. أوقفت المحاولات التلقائية."
+    delivery_unresolved: "الرد الحالي قيد الإرسال أو وصوله غير مؤكد. انتظر أو تحقق من النتيجة قبل تعديله."
+    bulk_reviews_queued: "أُضيفت %{replied} ردود إلى قائمة الإرسال وتُخطيت %{skipped}."
+    not_found: الصفحة غير موجودة.
+    sign_in_required: يرجى تسجيل الدخول للمتابعة.
+    not_authorized: غير مصرح.
+    access_denied: تم رفض الوصول.
+    signed_in: تم تسجيل الدخول كـ %{email}
+    signed_out: تم تسجيل الخروج
+    oauth_provider_hint: هذا الحساب يستخدم تسجيل الدخول عبر %{provider}. استخدم زر
+      "تسجيل الدخول عبر %{provider}" أدناه، أو قم بتعيين كلمة مرور في إعدادات الحساب.
+    invalid_credentials: البريد الإلكتروني أو كلمة المرور غير صحيحة.
+    confirm_email_first: يرجى تأكيد بريدك الإلكتروني أولاً. تم إرسال رسالة تأكيد جديدة.
+    auth_failed: 'فشل المصادقة: %{message}'
+    qr_login_invalid: 'رابط تسجيل الدخول غير صالح أو منتهي الصلاحية.'
+    invalid_confirmation_link: رابط التأكيد غير صالح أو منتهي الصلاحية.
+    email_confirmed: تم تأكيد البريد الإلكتروني! مرحباً بك في Dashi.
+    check_email_confirm: تحقق من بريدك الإلكتروني لتأكيد حسابك.
+    business_updated: تم تحديث معلومات النشاط التجاري.
+    bulk_reviews_started: "جارٍ الرد على المراجعات غير المُجابة في الخلفية..."
+    bulk_reviews_done: "تم! تم الرد على %{replied} مراجعات (تم تخطي %{skipped})."
+    default_page_set: تم تعيين صفحة النشر الافتراضية إلى %{name}.
+    now_monitoring: 'جارٍ المراقبة: %{name}.'
+    similar_post_exists: تم إنشاء منشور مشابه مؤخرًا، لذلك فتحناه بدلاً من إنشاء نسخة أخرى.
+    marked_as_posted: تم وضع علامة كمنشور.
+    message_not_pending: الرسالة ليست في انتظار الموافقة.
+    message_not_failed: الرسالة لم تفشل.
+    retry_queued: جارٍ إعادة الإرسال...
+    response_approved: تمت الموافقة على الرد وإرساله!
+    response_rejected: تم رفض الرد.
+    draft_requested: تم طلب مسودة AI. يرجى التحديث بعد لحظات.
+    reply_not_editable: يمكن تعديل الرد فقط بعد الإرسال.
+    reply_updated: تم تحديث الرد!
+    reply_deleted: تم حذف الرد من Google.
+    draft_updated: تم تحديث المسودة.
+    draft_feedback_received: شكرًا على ملاحظاتك!
+    ai_redrafting: AI يعيد الصياغة...
+    adapting_for: جارٍ التكييف لـ %{platform}...
+    content_deleted: تم حذف المحتوى.
+    adaptation_updated: تم تحديث تكييف %{platform}.
+    business_ready: ملف نشاطك التجاري جاهز!
+    ai_temporarily_unavailable: الذكاء الاصطناعي غير متاح مؤقتاً بسبب الطلب المرتفع. يرجى المحاولة مرة أخرى بعد لحظات.
+    facebook_connect_failed: فشل الاتصال بـ Facebook. يرجى المحاولة مرة أخرى.
+    facebook_token_failed: فشل الاتصال بـ Facebook. فشل ترقية الرمز.
+    facebook_no_pages: فشل الاتصال بـ Facebook. لم يتم العثور على صفحات.
+    facebook_connected: تم الاتصال بـ Facebook! تم ربط %{count} صفحة(صفحات).
+    facebook_disconnected: تم قطع %{count} اتصال(اتصالات) Facebook.
+    instagram_connect_failed: فشل الاتصال بـ Instagram. يرجى المحاولة مرة أخرى.
+    instagram_profile_failed: فشل الاتصال بـ Instagram. تعذر جلب الملف الشخصي.
+    instagram_connected: تم الاتصال بـ Instagram! @%{username}
+    instagram_no_connection: لم يتم العثور على اتصال OAuth Instagram.
+    instagram_disconnected: تم قطع اتصال Instagram.
+    google_connect_failed: فشل الاتصال بـ Google. يرجى المحاولة مرة أخرى.
+    google_no_locations: فشل الاتصال بـ Google. لم يتم العثور على مواقع.
+    google_connected: تم الاتصال بملف Google التجاري!
+    google_session_expired: انتهت الجلسة. يرجى إعادة الاتصال بـ Google.
+    google_location_not_found: لم يتم العثور على الموقع. يرجى المحاولة مرة أخرى.
+    google_disconnected: تم قطع %{count} اتصال(اتصالات) Google.
+    post_generating: جاري إنشاء المنشور! سترى تحديثات التقدم هنا.
+    post_deleted: تم حذف المنشور.
+    post_regenerating: جاري إعادة إنشاء المنشور...
+    post_not_ready: المنشور غير جاهز لإعادة الإنشاء.
+    post_generating_for: جاري إنشاء منشور لـ %{platform}...
+    caption_updated: تم تحديث التعليق.
+    invalid_platform: منصة غير صالحة.
+    publish_in_progress: النشر قيد التنفيذ بالفعل. يرجى الانتظار.
+    publish_unsupported: النشر المباشر متاح فقط لـ Facebook و Instagram.
+    publish_no_oauth: يلزم اتصال OAuth للنشر المباشر.
+    post_publishing: جاري النشر على %{platform}...
+  footer:
+    terms_of_service: شروط الخدمة
+    privacy_policy: سياسة الخصوصية
+    contact: اتصل بنا
+  kb_suggestions:
+    title: تحديثات مقترحة لقاعدة المعرفة
+    hint: اكتشف الذكاء الاصطناعي تصحيحات في ردودك المعدّلة. راجعها وطبّقها للحفاظ
+      على دقة قاعدة المعرفة.
+    accept: تطبيق
+    reject: تجاهل
+    accepted: تم تطبيق تحديث قاعدة المعرفة.
+    rejected: تم تجاهل الاقتراح.
+    accept_confirm: تطبيق هذا التحديث على قاعدة المعرفة؟
+    expired_title: اقتراحات منتهية الصلاحية (%{count})
+    expired_hint: انتهت صلاحية هذه الاقتراحات لأنها لم تتم الموافقة عليها في الوقت
+      المحدد. لا يزال بإمكانك تطبيقها.
+  api:
+    mobile:
+      errors:
+        unauthorized: يلزم رمز Bearer صالح لتطبيق الجوال.
+        not_found: لم يتم العثور على مورد واجهة API للجوال المطلوب.
+        parameter_missing: "حقل مطلوب مفقود: %{param}."
+        invalid_credentials: البريد الإلكتروني أو كلمة المرور غير صحيحة.
+        oauth_provider_required: استخدم تسجيل الدخول عبر %{provider} لهذا الحساب.
+        email_unconfirmed: أكد بريدك الإلكتروني قبل تسجيل الدخول. أرسلنا رسالة تأكيد جديدة.
+        oauth_account_exists: استخدم طريقة تسجيل الدخول الخاصة بالمزوّد لهذا البريد الإلكتروني.
+        email_taken: يوجد حساب بهذا البريد الإلكتروني بالفعل.
+        unsupported_oauth_provider: مزوّد OAuth غير مدعوم.
+        invalid_redirect_uri: عنوان URI لإعادة التوجيه غير مسموح.
+        oauth_code_invalid: رمز OAuth غير صالح أو منتهي الصلاحية.
+        apple_login_failed: فشل تسجيل الدخول عبر Apple. حاول مرة أخرى.
+        apple_email_missing: لم توفر Apple بريدًا إلكترونيًا لهذا الحساب. حاول تسجيل الدخول عبر Apple مرة أخرى وشارك بريدك الإلكتروني.
+
+  voice_onboarding:
+    idle: "جاهز"
+    permission: "اسمح بالوصول إلى الميكروفون…"
+    connecting: "جارٍ الاتصال…"
+    listening: "جارٍ الاستماع…"
+    speaking: "داشي يتحدث…"
+    microphone: "اسمح بالوصول إلى الميكروفون وتحقق من توفره."
+    unsupported: "متصفحك لا يدعم هذه الميزة الصوتية. جرّب متصفح سطح مكتب حديثًا."
+    unavailable: "تعذر بدء المحادثة الصوتية. حاول مرة أخرى."
+    disconnected: "انقطع الصوت. يمكنك معاينة النص غير المحفوظ أو تجاهله."
+    start: "رسالة صوتية"
+    stop: "إيقاف الميكروفون"
+    ending: "جارٍ الإنهاء…"
+    sending: "جارٍ إرسال الرسالة الصوتية…"
+    send_failed: "تعذر حفظ المحادثة الصوتية. راجع المحادثة قبل المحاولة مجددًا."
+    extraction_failed: "تم حفظ رسالتك الصوتية، لكن تعذر تحديث قاعدة المعرفة."

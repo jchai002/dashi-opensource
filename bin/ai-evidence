@@ -1,0 +1,10 @@
+#!/usr/bin/env ruby
+# Prints a local AI run's filtered JSONL evidence without booting Rails or contacting services.
+require "json"
+require "pathname"
+trace_id = ARGV.fetch(0, "")
+abort "Usage: bin/ai-evidence <32-character trace ID>" unless trace_id.match?(/\A[0-9a-f]{32}\z/)
+directory = Pathname.new(ENV.fetch("AI_EVIDENCE_DIR", File.expand_path("../log/ai_evidence", __dir__)))
+path = directory.join("#{trace_id}.jsonl")
+abort "No local evidence for #{trace_id}" unless path.file?
+path.each_line { |line| puts JSON.pretty_generate(JSON.parse(line)) }

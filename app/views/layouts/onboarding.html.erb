@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html data-theme="corporate" dir="<%= html_dir %>" lang="<%= I18n.locale %>">
+  <head>
+    <title>Set Up Your Business — Dashi</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= action_cable_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-base-200 h-screen overflow-hidden">
+    <%= render "shared/timezone_detect" %>
+    <div id="async_flash" class="toast toast-bottom toast-end z-50">
+      <%= render "shared/flash" %>
+    </div>
+    <%= yield %>
+  </body>
+</html>

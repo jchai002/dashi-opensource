@@ -1,0 +1,866 @@
+---
+zh-CN:
+  shared:
+    notification_banner: "通知尚未设置 — 客户发消息时您将无法收到提醒。"
+    notification_banner_link: "立即设置"
+
+  common:
+    app_name: Dashi
+    you: 你
+    websites_crawled:
+      one: 1 个网站已抓取
+      other: "%{count} 个网站已抓取"
+    documents_uploaded:
+      one: 1 个文档已上传
+      other: "%{count} 个文档已上传"
+    back: 返回
+    cancel: 取消
+    save: 保存
+    edit: 编辑
+    delete: 删除
+    details: 详情
+    connect: 连接
+    disconnect: 断开
+    regenerate: 重新生成
+    retry: 重试
+    not_connected: 未连接
+    selected: 已选
+    ai_draft: AI 草稿
+    posting_to: 发布到：
+    no_page_added: 未添加 %{platform} 主页。
+    no_oauth_hint: 通过 OAuth 连接%{platform}以启用直接发布。请使用「通过浏览器发布」。
+    publishing_to: 正在发布到 %{platform}...
+    view_post: 查看帖子
+    posted_at: 已发布：
+    post_via_browser: 通过浏览器发布
+    mark_as_posted: 标记为已发布
+    mark_as_posted_confirm: 请只在平台上成功发布后再标记为已发布。
+    confirm: 确认
+    error: 出了点问题，请重试。
+    facebook_page: Facebook 主页
+    facebook_messenger: Facebook Messenger
+    sending: 发送中...
+    sent_to_extension: 已发送到扩展！
+    crawling_website: 正在抓取网站...
+    processing_files: "正在处理文件..."
+    send_failed_retry: 发送失败，点击重试。
+    files_skipped: "%{count} 个文件被跳过 — 不支持的文件类型。支持：PDF、Word、Excel、CSV、TXT、Markdown。"
+    more_files: "+%{count} 个文件"
+    extension_not_configured: 扩展 ID 未配置。
+    chrome_not_available: Chrome 扩展不可用。
+    extension_not_responding: 扩展未响应。
+    knowledge_base: 商家知识库
+    unlimited: 无限制
+    upload: 上传
+    tos_agreement_html: "使用 Dashi 即表示您同意我们的%{tos_link}。"
+  activerecord:
+    attributes:
+      business:
+        name: 商家名称
+        owner_name: 店主姓名
+        timezone: 时区
+        preferred_language: 通知语言
+        notification_channel: 通知方式
+        notification_address: 通知号码
+        knowledge_base: 商家知识库
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: 必须是 JPEG、PNG、WebP、GIF、HEIC 或 HEIF 图片
+              file_size: 太大（最大 %{max}）
+  statuses:
+    pending: 待处理
+    pending_draft: 待起草
+    pending_approval: 待审批
+    approved: 已批准
+    rejected: 已拒绝
+    expired: 已过期
+    sent: 已发送
+    revising: 修改中
+    parsing: 解析中
+    parsed: 已解析
+    failed: 失败
+    adapting: 适配中
+    ready: 就绪
+    posted: 已发布
+    publishing: 发布中
+    active: 活跃
+    archived: 已归档
+    analyzing: 分析中
+    planning: 策划中
+    rendering: 渲染中
+    unprocessed: 排队中
+    draft_failed: "草稿失败"
+    send_failed: "发送失败"
+    no_response: "无需回复"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: 小红书
+    douyin: 抖音
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: 英语
+    zh_CN: 中文（简体）
+    zh_TW: 中文（繁体）
+    vi: 越南语
+    ko: 韩语
+    es: 西班牙语
+    ja: 日语
+    ar: 阿拉伯语
+    hi: 印地语
+    gu: 古吉拉特语
+    pa: 旁遮普语
+    pt: 葡萄牙语
+    fr: 法语
+    ru: 俄语
+    fa: 波斯语
+    ur: 乌尔都语
+    th: 泰语
+    tl: 菲律宾语
+    sr: 塞尔维亚语
+  conversation_types:
+    dm: 私信
+    comment: 评论
+    review: 评价
+  post_types:
+    text: 文字
+    image: 图片
+    video: 视频
+  dropzone:
+    drop_photos_here: 将照片拖放到此处
+    accepted_formats: JPG、PNG、WebP、GIF
+  notifications:
+    reply_delivery_unknown: "您向 %{platform} 上的 %{customer_name} 发送的回复状态不确定。自动重试已暂停，请先检查平台，避免重复发送。"
+    reply_delivery_failed: "%{platform} 拒绝了您向 %{customer_name} 发送的回复。重试前请检查连接和回复内容。"
+    booking_commit_failed: "无法应用 %{customer_name} 的预约变更。未发送确认消息。重试前请检查预约和草稿。"
+    booking_delivery_failed: "%{customer_name} 的预约变更仍已保存，但 %{platform} 拒绝了确认消息。请检查连接并重试发送。"
+    booking_delivery_unknown: "%{customer_name} 的预约变更仍已保存。%{platform} 上的确认消息送达状态不确定。自动重试已暂停，请先检查平台，避免重复发送。"
+    send_failed: 向 %{platform} 上的 %{customer_name} 发送回复失败，已多次重试。
+    send_failed_instructions: 回复 1 重试，或回复 2 取消。
+    new_message: |-
+      您的 %{platform} 账户收到新客户消息。
+
+      来自 %{customer_name}：
+      "%{customer_message}"
+    new_comment: |-
+      您的 %{platform} 帖子收到新评论。
+
+      来自 %{customer_name}：
+      "%{customer_message}"
+    draft_reply: |-
+      建议回复：
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 条消息
+      other: "%{count} 条消息"
+    pending_reviews:
+      one: 1 条评价
+      other: "%{count} 条评价"
+    pending_comments:
+      one: 1 条评论
+      other: "%{count} 条评论"
+    pending_waiting: "+%{items}等待处理"
+    instructions: 回复1发送，2跳过，或直接输入您的修改意见。
+    auto_replied: "Dashi 自动回复了您的 %{platform} 账户上的一条消息。\n\n%{customer_name} 说：\n\"%{customer_message}\"\n\nDashi 回复了：\n\"%{reply}\""
+
+  bookings:
+    upcoming: 即将到来的预约
+    no_bookings: 没有即将到来的预约
+    time: 时间
+    resource: 资源
+    customer: 客户
+    contact: 联系方式
+    notes: 备注
+    unassigned: 未分配
+    view_all: "查看全部"
+    page_subtitle: "Dashi 管理的所有即将到来的预约"
+
+  sms:
+    rejected: 已跳过。如需回复请直接在社交媒体上操作。
+    kb_suggestion: |-
+      Dashi 发现您在上次回复中纠正了一个事实：
+      "%{suggestion}"
+
+      是否更新您的知识库？
+      1 = 是
+      2 = 否
+    kb_updated: 好的！您的知识库已更新："%{fact}"
+    kb_temp_suggestion: "Dashi 发现您上次回复中提到了一个临时情况：\n\"%{suggestion}\"\n\n要将此添加到您的临时备注中吗？\n1 = 是\n2 = 否"
+    kb_temp_updated: "已添加临时备注：\"%{fact}\""
+    booking_confirmed: "预约已确认：%{customer} 与 %{resource}，%{date} %{time}。"
+    booking_conflict: "无法确认 %{customer} 在 %{time} 的预约——时间冲突。请查看您的仪表板。"
+    resource_voided: "'%{name}' 已从您的知识库中移除，但有 %{count} 个即将到来的预约。请在仪表板上重新分配或取消。"
+  telegram:
+    btn_approve: 批准并发送
+    btn_reject: 跳过
+    btn_kb_yes: 是
+    btn_kb_no: 否
+    kb_suggestion: |-
+      Dashi 发现您在上次回复中纠正了一个事实：
+      "%{suggestion}"
+
+      是否更新您的知识库？
+    kb_accepted: 已更新您的知识库！
+    kb_temp_suggestion: "Dashi 发现您上次回复中提到了一个临时情况：\n\"%{suggestion}\"\n\n要将此添加到您的临时备注中吗？"
+    kb_temp_accepted: 已添加临时备注！
+    kb_rejected: 好的，未做更改。
+    linked_success: 已连接到 %{business_name}！您将在此处收到回复草稿通知。
+    approved: 已发送！
+    rejected: 已跳过。
+    btn_retry: 重试
+    btn_dismiss: 取消
+    retrying: 正在重试...
+    dismissed: 已取消。
+    revision_received: 收到，正在修改草稿...
+    notification_expired: "此通知已过期。"
+    suggestion_expired: "此建议已过期。"
+    instructions: 点击下方按钮，或直接输入您的修改意见。
+  navbar:
+    dashboard: 仪表盘
+    businesses: 商家管理
+    conversations: 对话
+    posts_menu: 帖子
+    cross_posts: 跨平台发帖
+    posts: AI生成帖子
+    media: 媒体库
+    bookings: 预约
+    business_settings: 商家设置
+    account_settings: 账号设置
+    sign_out: 退出登录
+    admin: 管理后台
+    settings: 设置
+    language: 语言
+  sessions:
+    new:
+      tagline: 您的社交媒体大使
+      email: 邮箱
+      password: 密码
+      sign_in: 登录
+      or: 或
+      sign_in_google: 使用 Google 登录
+      no_account: 还没有账号？
+      sign_up: 注册
+      forgot_password: 忘记密码？
+  password_resets:
+    new:
+      title: 忘记密码
+      instructions: 输入您的邮箱，我们将发送密码重置链接。
+      submit: 发送重置链接
+      back_to_login: 返回登录
+    create:
+      check_email: 如果该邮箱存在账号，我们已发送密码重置链接。
+      use_oauth: 该账号使用 %{provider} 登录。请尝试使用 %{provider} 登录。
+    edit:
+      title: 重置密码
+      invalid_token: 此重置链接无效或已过期，请重新申请。
+      submit: 重置密码
+    update:
+      success: 密码重置成功，您已登录。
+  registrations:
+    new:
+      tagline: 创建账号开始使用。
+      name: 姓名
+      email: 邮箱
+      password: 密码
+      confirm_password: 确认密码
+      sign_up: 注册
+      have_account: 已有账号？
+      sign_in: 登录
+  account:
+    edit:
+      title: 账号设置
+      change_password: 修改密码
+      set_password: 设置密码
+      set_password_hint: 添加密码，以便您也可以使用邮箱登录。
+      current_password: 当前密码
+      current_password_incorrect: 当前密码不正确。
+      new_password: 新密码
+      confirm_password: 确认密码
+      update_password: 更新密码
+      password_blank: 新密码不能为空。
+      password_too_short: 新密码至少需要8个字符。
+      password_mismatch: 密码确认不匹配。
+      password_updated: 密码已更新。
+      change_email: 修改邮箱
+      current_email: 当前邮箱
+      new_email: 新邮箱
+      update_email: 更新邮箱
+      email_blank: 邮箱不能为空。
+      email_same: 这已经是您当前的邮箱。
+      email_taken: 该邮箱已被使用。
+      email_confirmation_sent: 确认邮件已发送至 %{email}，请查收。
+      email_pending: 等待确认 %{email}，请查收邮件。
+      email_changed: 邮箱已更新。
+      delete_account: 删除账号
+      delete_warning: 这将永久删除您的账号、商家及所有相关数据，此操作不可撤销。
+      delete_confirm: 确定吗？这将永久删除您的账号及所有数据。
+      delete_password_incorrect: 密码不正确。
+      account_deleted: 您的账号已删除。
+      admin_email_locked: 管理员邮箱不可更改。
+  billing:
+    title: 用量和账单
+    subtitle: 管理您的套餐和每月 AI 用量。
+    manage_billing: 管理账单
+    account_summary: 当前套餐：%{plan}
+    current_plan: 当前套餐
+    subscription_status: 状态：%{status}
+    billing_period: 账单周期
+    monthly_usage: 每月用量
+    inbox_responses: AI 收件箱回复
+    content_actions: AI 内容操作
+    pro_title: 升级到 Pro
+    pro_description: 获得无限 AI 收件箱回复、每月 100 次 AI 内容操作以及完整发布工具。
+    upgrade_to_pro: 升级到 Pro
+    already_pro: 您已经是 Pro 用户。
+    portal_title: 管理订阅
+    portal_description: 在 Stripe 中更新付款方式、查看发票或取消订阅。
+    checkout_success: Stripe 结账已完成。您的套餐稍后会更新。
+    smoke_test:
+      badge: 仅管理员
+      title: 实时付款测试
+      description: 使用最低真实金额测试完整的 Stripe 实时结账流程。只有管理员代登录此账户时可见。
+      cta: 测试实时结账
+    errors:
+      business_required: 请先创建商家资料再管理账单。
+      stripe_not_configured: Stripe 尚未配置。请先添加 Stripe 密钥和价格 ID。
+      smoke_test_not_configured: Stripe 实时付款测试尚未配置。
+      checkout_failed: 无法启动 Stripe 结账，请重试。
+      portal_not_available: 此账户暂时无法使用 Stripe 账单管理。
+      portal_failed: 无法打开 Stripe 账单管理，请重试。
+    limit_exceeded:
+      default: 您的每月 AI 用量已达上限。
+      inbox_response: 您的每月 AI 收件箱回复额度已用完。请升级到 Pro 或联系支持调整额度。
+      content_action: 您的每月 AI 内容操作额度已用完。请升级或联系支持获取更多内容操作。
+    upsell:
+      badge: 每月额度已用完
+      title:
+        default: 本月 AI 额度已用完
+        inbox_response: 您已用完 50 条免费 AI 回复
+        content_action: 您已用完 5 次免费发帖创建
+      body:
+        default: 升级到 Pro，让 Dashi 在业务忙碌时继续工作。
+        inbox_response: Pro 可让私信、评论和评价的 AI 回复不受月度额度限制。
+        content_action: Pro 每月包含 100 次发帖创建和跨平台改写操作。
+      usage_label: 本月用量
+      benefits:
+        inbox: 无限 AI 收件箱回复
+        content: 每月 100 次 AI 发帖创建和跨平台改写
+        publishing: 已连接社交账号的完整发布工具
+      secondary_cta: 查看用量
+  businesses:
+    index:
+      title: 商家管理
+      conversations:
+        one: "%{count} 个对话"
+        other: "%{count} 个对话"
+    show:
+      owner: 店主：
+      language: 语言：
+      channel: 通知方式：
+      notification_channel: 通知渠道：
+      phone: 电话：
+      notification_number: 通知号码：
+      timezone: 时区：
+      daily_remaining: 每日 AI 用量剩余：
+      inbox_usage: AI 收件箱回复：
+      content_usage: AI 内容操作：
+      edit_with_ai: AI 编辑
+      kb_empty: 商家知识库为空。Dashi 需要商家知识库来回复客户。
+      platform_connections: 平台连接
+      platform_connections_subtitle: 连接您的社交平台，以便 Dashi 接收和回复客户消息。
+      instagram_dms: Instagram 私信
+      connected: 已连接
+      disconnect_instagram: 断开 Instagram？
+      instagram_connect_prompt: 连接您的 Instagram 专业账号（商家或创作者）。
+      connect_instagram: 连接 Instagram
+      google_business: Google 商家资料
+      disconnect_google: 断开 Google 商家资料？
+      connect_google: 连接 Google
+      messages: 消息
+      google_reviews: Google 评价
+      comments: 评论
+      no_comments: 暂无评论。
+      no_messages: 暂无消息。
+      no_reviews: 暂无评价。评价每15分钟自动拉取一次。
+      connect_google_reviews: 连接 Google 商家资料以查看评价。
+      reply_all_reviews:
+        one: 回复 1 条未回复的评价
+        other: 回复 %{count} 条未回复的评价
+      bulk_reply_confirm: 系统将自动为所有未回复的评价起草并发布回复。每条回复将直接发送，无需您逐一批准。此过程可能需要几分钟。是否继续？
+      recent_activity: 近期动态
+    edit:
+      title: 编辑 %{name}
+      business_info: 商家信息
+      notifications: 通知设置
+      contact_details: 联系方式
+      channel_needs_sms: 通知将无法发送——请在下方联系方式中添加短信号码。
+      channel_needs_whatsapp: 通知将无法发送——请在下方联系方式中添加WhatsApp号码。
+      channel_needs_telegram: 通知将无法发送——请在下方联系方式中连接Telegram。
+      notification_language: 通知语言
+      notification_channel: 通知方式
+      sms_number: 短信号码
+      whatsapp_number: WhatsApp 号码
+      telegram_status: Telegram 状态
+      telegram_linked: 已连接
+      telegram_not_linked: 未连接
+      telegram_relink: 连接 Telegram
+      telegram_unlink: 取消连接
+      telegram_unlink_confirm: 取消连接此 Telegram 账号？之后可以连接其他账号。
+      telegram_unlinked: Telegram 账号已取消连接。
+      telegram_channel_warning: Telegram 未连接，通知无法发送！
+      telegram_unlink_disabled_tip: 请先更改通知渠道再取消连接
+      telegram_unlink_blocked: Telegram 是当前通知渠道，无法取消连接。
+      sms_channel_warning: 没有短信号码，通知无法发送！
+      sms_us_only_warning: 短信通知仅适用于美国手机号码（+1）。国际号码请使用 WhatsApp 或 Telegram。
+      whatsapp_channel_warning: 没有 WhatsApp 号码，通知无法发送！
+      phone_format_hint: 请输入有效的电话号码（含国家代码，如 +1 555 123 4567）
+      notifications_enabled: 推送通知
+      notifications_enabled_hint: 当草稿需要您审批时，接收短信、WhatsApp 或 Telegram 提醒。
+      notifications_off_warning: 通知已关闭。部分活动需要您的审批——请定期查看仪表盘，或重新开启通知。
+      auto_reply: AI 自动回复
+      auto_reply_hint: 开启后，Dashi 将自动发送 AI 起草的回复，无需等待您的审批。
+      auto_reply_facebook: 自动回复 Facebook 消息
+      auto_reply_instagram: 自动回复 Instagram 消息
+      auto_reply_google: 自动回复 Google 评价
+      require_booking_approval: 预约需要审批
+      require_booking_approval_hint: 开启后，Dashi 在确认预约前会始终征求您的同意——即使自动回复已开启。
+      temporary_notes: 临时备注
+      temporary_notes_hint: 时效性信息（缺货、已满、临时关闭）。当 AI 回复客户时，这些内容会覆盖您的知识库。不再适用时请删除。
+      temporary_notes_placeholder: "- 帝王蟹缺货至3月31日\n- 3月23日已满\n- 3月25-28日装修停业"
+      clear_temporary_notes: 全部清除
+      clear_temporary_notes_confirm: 删除所有临时备注？
+      social_pages: 社交媒体主页
+      social_pages_hint: 添加您的 Facebook 主页和 Instagram 账户用于跨平台发布。通过 OAuth 添加的主页可直接发布。
+      facebook_pages: Facebook 主页
+      instagram_accounts: Instagram 账户
+      select_timezone: "-- 选择时区 --"
+      message_consent: 保存您的电话号码即表示您同意接收来自 Dashi 的短信或 WhatsApp 消息，包括 AI 起草的回复通知。可能会产生消息和数据费用。您可以随时删除号码来退出。
+      auto_reply_off: 关闭
+      auto_reply_off_hint: 始终先将草稿发送给您审批，然后再回复。
+      auto_reply_confident: 有把握时
+      auto_reply_confident_hint: 当 AI 有把握时自动回复。不确定或知识库中没有答案时先征求您的意见。
+      auto_reply_all: 始终
+      auto_reply_all_hint: 自动回复所有消息，无需询问。您仍可以在仪表盘上查看已发送的回复。
+  conversations:
+    index:
+      title: 对话
+      subtitle: 您与客户之间的完整对话记录。
+      customer: 客户
+      business: 商家
+      platform: 平台
+      status: 状态
+      messages: 消息
+      last_activity: 最近活动
+      no_conversations: 暂无对话。
+      unknown: 未知
+    show:
+      owner_edit: 店主修改
+  cross_posts:
+    index:
+      title: 跨平台发帖
+      subtitle: 导入的帖子可以转发到其他社交平台。
+      empty: 还没有导入任何内容。
+      empty_hint: 使用 Dashi Content Bridge 扩展导入您的帖子。
+      extension_required: 未检测到 Dashi Content Bridge
+      extension_hint: 安装 Chrome 扩展以启用「通过浏览器发布」功能，发布您的社交媒体帖子。
+      install_extension: 安装扩展
+    show:
+      delete_confirm: 删除此内容及所有适配？
+      status: 状态：
+      type: 类型：
+      platform: 平台：
+      source: 来源：
+      original_post: 原始帖子
+      parsed_content: 解析内容
+      author: 作者：
+      parsing: 正在解析内容...
+      parse_failed: 解析失败。可通过 API 重试。
+      media: 媒体
+      no_media: 暂无媒体。
+      adaptations: 适配
+      no_adaptations: 暂无适配。使用上方按钮生成适配。
+    item_card:
+      importing: 导入中
+      processing: 正在处理 %{platform} 内容...
+      untitled: 无标题
+      failed: 失败
+      parsed: 已解析
+      no_adaptations: 无适配
+    facebook_card:
+      active_page: 当前页面：
+      active_page_hint: Dashi 会监控并回复发送到此页面的消息
+      disconnect_confirm: 断开 Facebook？这也会断开 Instagram。
+      connect_facebook: 连接 Facebook
+      page_id: 页面 ID
+    adaptation_card:
+      tiktok_video_only: TikTok 仅支持视频帖子。
+      adapting: 正在适配 %{platform}...
+      reel_title: Reel 标题
+      your_edit: 您的修改
+      not_connected: 未连接 %{platform} 账号。
+      adapt_to_english: 适配为英文
+      post_to: 发布到 %{platform}
+      edit_text: 编辑适配文本
+    publish:
+      not_ready: 适配尚未准备好发布。
+      started: 正在发布到 %{platform}...
+  media_items:
+    index:
+      title: 媒体库
+      subtitle: 在此上传照片，用于创建AI生成帖子。
+      upload_label: 上传照片
+      upload_hint: 重复照片会自动跳过。
+      empty: 还没有照片。
+      empty_hint: 上传照片来建立您的媒体库。
+      clear_selection: 清除选择
+      confirm_bulk_delete: 确定要删除这些照片吗？此操作无法撤销。
+      previous: 上一页
+      next: 下一页
+    item_card:
+      analyzed: 已分析
+      used:
+        one: 已使用 %{count} 次
+        other: 已使用 %{count} 次
+      posted:
+        one: 已发布 %{count} 次
+        other: 已发布 %{count} 次
+      delete_confirm: 确定要从媒体库中删除这张照片吗？
+    flash:
+      uploaded:
+        one: 已上传 %{count} 张照片。
+        other: 已上传 %{count} 张照片。
+      duplicates_skipped:
+        one: 跳过 %{count} 张重复照片。
+        other: 跳过 %{count} 张重复照片。
+      deleted: 照片已删除。
+      bulk_deleted:
+        one: 已删除 %{count} 张照片。
+        other: 已删除 %{count} 张照片。
+      no_files: 请至少选择一个文件。
+      no_selection: 未选择任何照片。
+      upload_errors:
+        one: "%{count} 个文件验证失败。"
+        other: "%{count} 个文件验证失败。"
+  generated_posts:
+    index:
+      title: AI生成帖子
+      subtitle: 使用您的照片创建的AI生成帖子。
+      new_post: 新建帖子
+      create_title: 创建
+      quick_video: 快速视频
+      quick_photo: 快速图文
+      custom_post: 自定义帖子
+      your_posts: 我的帖子
+      empty: 还没有帖子。
+      empty_hint: 上传照片，AI 将为您生成精美内容。
+    new:
+      title: 新建帖子
+      title_label: 标题（可选）
+      title_placeholder: 给帖子起个名字...
+      content_type: 内容类型
+      content_types:
+        slideshow: 幻灯片视频
+        photo_post: 图文帖子
+        ai_video: AI 视频
+      platform: 目标平台
+      select_photos: 选择照片
+      photos_hint: 幻灯片视频建议选 5-20 张照片，AI 会挑选最佳的。图片帖不限数量。
+      upload_auto_save: 上传的照片会自动保存到媒体库并被选中。
+      uploaded_message: 张照片已上传。
+      upload_limit_message: "一次最多只能上传前 8 张图片。"
+      duplicates_skipped: 张重复照片已跳过。
+      load_more: 加载更多
+      no_media: 媒体库还没有照片。
+      or_pick_existing: 或从媒体库选择：
+      prompt_label: 自定义提示（可选）
+      prompt_placeholder: 例如：重点展示新菜品，用温馨舒适的风格...
+      prompt_hint: 填写后 AI 会参考您的提示来创作内容。留空则由 AI 自主决定。
+      generate: 生成帖子
+    errors:
+      photos_required: 请至少选择一张照片。
+      no_media: 媒体库中还没有照片，请先上传一些。
+      tiktok_no_photo_post: TikTok 不支持图片帖子，请选择幻灯片模式。
+    show:
+      delete_confirm: 确定删除此帖子及所有生成内容？
+      analyzing: 正在分析照片...
+      planning: 正在策划视频构图...
+      rendering: 正在渲染媒体...
+      generation_failed: 生成失败，请尝试重新生成。
+      video_preview: 视频预览
+      share_save_video: 分享/保存视频
+      mobile_save_video_hint: 使用分享面板，如果出现“保存视频”请选择它。
+      output_images: 生成的图片
+      mobile_save_image_hint: 长按图片保存到相册。
+      download: 下载 MP4
+      download_image: 下载图片
+      photos: 照片
+      platform_label: 平台：
+      content_type_label: 类型：
+      aspect_ratio: 画面比例：
+      music: 背景音乐：
+      slides_label: 幻灯片：
+      user_prompt: 您的提示：
+      caption_hashtags: 文案和标签
+      title_placeholder: 标题（最多20字）
+      hashtags_placeholder: "#标签1 #标签2 #标签3"
+      save_caption: 保存
+      photo_analysis: 照片分析
+      quality: 质量
+      composition: 策划构图
+      photo: 照片
+      generate_other: 为其他平台生成
+      generate_other_hint: 使用相同照片，为其他平台生成优化内容。
+      generate_for: 生成 %{platform} 帖子
+      post_share: 发布和分享
+      copy_caption: 复制文案
+      copy_title: 复制标题
+      copy_post_body: 复制正文
+      copied: 已复制！
+      select_account: 发布到账号：
+      post_directly: 直接发布
+      publishing_btn: 发布中...
+      publish_failed: 发布失败：
+      post_hint: 下载内容并粘贴文案到您的平台发布。
+      revise_with_feedback: 根据反馈修改
+      feedback_placeholder: 例如：缩短一些、交换照片2和3、多用缩放效果...
+      revise: 修改
+    item_card:
+      untitled: 未命名帖子
+      photos: 张照片
+      slides: 张幻灯片
+      analyzing: 正在分析照片...
+      planning: 正在策划构图...
+      rendering: 正在渲染媒体...
+  onboarding:
+    notification_setup:
+      title: Dashi 如何联系您？
+      subtitle: 当客户给您发消息时，Dashi 会起草回复并发送给您审批。请选择您希望接收通知的方式。
+      channel_label: 首选渠道
+      phone_label: 手机号码
+      phone_placeholder: "+86 138 0000 0000"
+      phone_hint: "请包含国家代码。Dashi 将通过此号码发送回复草稿供您审批。Dashi 短信仅支持美国号码（+1）；国际号码请使用 WhatsApp。"
+      phone_required: 请输入您的手机号码。
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: 继续
+      telegram_link: 连接您的 Telegram
+      telegram_hint: 点击下方按钮打开 Telegram 并连接您的帐号。
+      telegram_linking: 等待您发送消息给机器人...
+      telegram_linked: Telegram 已连接！
+      skip: 暂时跳过
+  business_assistant:
+    show:
+      title: 商业助手
+      subtitle: 更新您的知识库、添加临时备注，或向 Dashi 询问任何关于您商家的问题。
+      done: 完成了
+      back_to_dashboard: 仪表板
+      dashi: Dashi
+      drop_file_here: 将文件拖放到此处
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: 随着对话逐步构建...
+      kb_empty: 您的知识库将在回答问题后显示在这里。
+      tn_empty: 暂无临时备注。
+      reply_placeholder: 回复...
+  message_actions:
+    ai_draft_reply: AI 回复草稿
+    sent: 已发送
+    direct_owner_reply: 已回复
+    approve_send: 批准并发送
+    edit_with_ai: AI 编辑
+    reject: 拒绝
+    edit_draft: 编辑草稿
+    edit_reply: 编辑回复
+    ai_feedback_prompt: 告诉 AI 如何改进回复
+    ai_feedback_placeholder: 例如：缩短一些，加上我们的周末营业时间...
+    redraft_with_ai: AI 重新起草
+    generating_draft: 正在生成草稿...
+    draft_ai_response: AI 起草回复
+    delete_reply: 删除回复
+    delete_reply_confirm: 从 Google 删除此回复？
+    save_update_google: 保存并更新到 Google
+    retry_send: 重试发送
+    bad_response: 回复不好？告诉我。
+    bad_response_detail: 哪里不好？（可选）
+    bad_response_placeholder: 例如：太正式、信息有误、没回答到问题...
+    send_feedback: 发送反馈
+    feedback_sent: 反馈已发送
+  google_location:
+    title: 选择位置
+    subtitle: 您的 Google 账号有多个位置。请选择要连接到 %{name} 的位置。
+  admin:
+    dashboard:
+      title: 管理后台
+      businesses: 商家
+      name: 名称
+      owner: 所有者
+      daily_limit: 每日限额
+      view: 查看
+    businesses:
+      daily_limit: 每日 AI 限额
+      daily_limit_hint: 设为 0 表示无限制。此项限制该商家每日的 AI 调用次数。
+      daily_remaining: 今日剩余
+      recent_usage: 近期使用记录
+      time: 时间
+      caller: 调用方
+      provider: 提供商
+      tokens: 令牌数
+      cost: 费用
+      latency: 延迟
+      no_usage: 暂无使用记录。
+      limit_updated: 每日限额已更新。
+      limit_update_failed: 更新限额失败。
+    common:
+      calls_today: 今日调用
+      cost_today: 今日费用
+      calls_this_month: 本月调用
+      cost_this_month: 本月费用
+  platform_connections:
+    invalid_platform: 无效的平台。
+    blank_identifier: 请输入主页ID、用户名或网址。
+    invalid_identifier: 无法解析该%{platform}标识。请尝试粘贴完整网址。
+    connected: "%{platform}已连接！"
+    already_connected: 该%{platform}主页已连接。
+    disconnected: "%{platform}已断开。"
+    updated: "%{platform}连接已更新。"
+    manual_badge: 手动
+    oauth_badge: OAuth
+    default_badge: 默认
+    add_manually: 手动添加
+    add: 添加
+    remove: 移除
+    remove_confirm: 移除此连接？
+    remove_oauth_hint: 要移除此连接，请先在商家页面断开 OAuth。
+    change: 更改
+    select_page: 选择 %{platform} 主页
+    select_page_hint: 选择此适配要发布到的主页。
+    add_facebook_title: 添加 Facebook 主页
+    add_facebook_hint: 粘贴您的 Facebook 主页网址或数字主页ID。
+    edit_facebook_title: 编辑 Facebook 主页
+    facebook_placeholder: https://facebook.com/81531376566572 或 81531376566572
+    add_instagram_title: 添加 Instagram 账户
+    add_instagram_hint: 粘贴您的 Instagram 个人主页网址或用户名。
+    edit_instagram_title: 编辑 Instagram 账户
+    instagram_placeholder: https://instagram.com/yourhandle 或 @yourhandle
+  flash:
+    delivery_unknown: "回复送达状态不确定，自动重试已暂停。请先检查平台再重试。"
+    delivery_unresolved: "当前回复正在发送或状态不确定。请等待送达或核实状态后再修改。"
+    bulk_reviews_queued: "已排队 %{replied} 条评论回复，跳过 %{skipped} 条。"
+    not_found: 页面未找到。
+    sign_in_required: 请先登录。
+    not_authorized: 无权限。
+    access_denied: 访问被拒绝。
+    signed_in: 已登录为 %{email}
+    signed_out: 已退出登录
+    oauth_provider_hint: 此帐户使用 %{provider} 登录。请使用下方的「通过 %{provider} 登录」按钮，或在帐户设置中设置密码。
+    invalid_credentials: 邮箱或密码不正确。
+    confirm_email_first: 请先确认您的邮箱。一封新的确认邮件已发送。
+    auth_failed: 认证失败：%{message}
+    qr_login_invalid: 此登录链接无效或已过期。
+    invalid_confirmation_link: 确认链接无效或已过期。
+    email_confirmed: 邮箱已确认！欢迎使用 Dashi。
+    check_email_confirm: 请检查您的邮箱以确认帐户。
+    business_updated: 商家信息已更新。
+    bulk_reviews_started: "正在后台回复未回答的评论..."
+    bulk_reviews_done: "完成！已回复 %{replied} 条评论（跳过 %{skipped} 条）。"
+    default_page_set: 默认发布页面已设为 %{name}。
+    now_monitoring: 正在监控：%{name}。
+    similar_post_exists: 最近已经生成过类似帖子，所以已为你打开那一篇。
+    marked_as_posted: 已标记为已发布。
+    message_not_pending: 消息未处于待审批状态。
+    message_not_failed: 消息未失败。
+    retry_queued: 正在重试发送...
+    response_approved: 回复已审批并发送！
+    response_rejected: 回复已拒绝。
+    draft_requested: 已请求 AI 草稿。请稍后刷新。
+    reply_not_editable: 只能在发送后编辑回复。
+    reply_updated: 回复已更新！
+    reply_deleted: 回复已从 Google 删除。
+    draft_updated: 草稿已更新。
+    draft_feedback_received: 感谢您的反馈！
+    ai_redrafting: AI 正在重新起草...
+    adapting_for: 正在适配 %{platform}...
+    content_deleted: 内容已删除。
+    adaptation_updated: "%{platform} 适配已更新。"
+    business_ready: 您的商家资料已准备就绪！
+    ai_temporarily_unavailable: AI因需求量大暂时不可用，请稍后再试。
+    facebook_connect_failed: 连接 Facebook 失败。请重试。
+    facebook_token_failed: 连接 Facebook 失败。令牌升级失败。
+    facebook_no_pages: 连接 Facebook 失败。未找到主页。
+    facebook_connected: Facebook 已连接！已链接 %{count} 个主页。
+    facebook_disconnected: 已断开 %{count} 个 Facebook 连接。
+    instagram_connect_failed: 连接 Instagram 失败。请重试。
+    instagram_profile_failed: 连接 Instagram 失败。无法获取个人资料。
+    instagram_connected: Instagram 已连接！@%{username}
+    instagram_no_connection: 未找到 OAuth Instagram 连接。
+    instagram_disconnected: Instagram 已断开。
+    google_connect_failed: 连接 Google 失败。请重试。
+    google_no_locations: 连接 Google 失败。未找到营业地点。
+    google_connected: Google 商家资料已连接！
+    google_session_expired: 会话已过期。请重新连接 Google。
+    google_location_not_found: 未找到营业地点。请重试。
+    google_disconnected: 已断开 %{count} 个 Google 连接。
+    post_generating: 正在生成帖子！进度将在此页面更新。
+    post_deleted: 帖子已删除。
+    post_regenerating: 正在重新生成帖子...
+    post_not_ready: 帖子尚未准备好重新生成。
+    post_generating_for: 正在为 %{platform} 生成帖子...
+    caption_updated: 文案已更新。
+    invalid_platform: 无效的平台。
+    publish_in_progress: 正在发布中，请稍候。
+    publish_unsupported: 直接发布仅支持 Facebook 和 Instagram。
+    publish_no_oauth: 需要 OAuth 连接才能直接发布。
+    post_publishing: 正在发布到 %{platform}...
+  footer:
+    terms_of_service: 服务条款
+    privacy_policy: 隐私政策
+    contact: 联系我们
+  kb_suggestions:
+    title: 建议的知识库更新
+    hint: AI 在您编辑的回复中检测到修正。请审核并应用以保持知识库准确。
+    accept: 应用
+    reject: 忽略
+    accepted: 知识库更新已应用。
+    rejected: 建议已忽略。
+    accept_confirm: 将此更新应用到您的知识库？
+    expired_title: 已过期的建议（%{count}）
+    expired_hint: 这些建议因未及时审批而过期。您仍可以应用它们。
+  api:
+    mobile:
+      errors:
+        unauthorized: 需要有效的移动端 Bearer 令牌。
+        not_found: 未找到请求的移动 API 资源。
+        parameter_missing: 缺少必填字段：%{param}。
+        invalid_credentials: 邮箱或密码不正确。
+        oauth_provider_required: 请使用 %{provider} 登录此账号。
+        email_unconfirmed: 请先确认邮箱再登录。我们已发送新的确认邮件。
+        oauth_account_exists: 请使用此邮箱对应的第三方登录方式。
+        email_taken: 已存在使用此邮箱的账号。
+        unsupported_oauth_provider: 不支持的 OAuth 提供方。
+        invalid_redirect_uri: 不允许使用此重定向 URI。
+        oauth_code_invalid: OAuth 授权码无效或已过期。
+        apple_login_failed: Apple 登录失败。请重试。
+        apple_email_missing: Apple 未提供此账号的邮箱。请重新使用 Apple 登录并共享邮箱。
+
+  voice_onboarding:
+    idle: "准备就绪"
+    permission: "请允许使用麦克风…"
+    connecting: "正在连接…"
+    listening: "正在聆听…"
+    speaking: "Dashi 正在说话…"
+    microphone: "请允许使用麦克风，并检查麦克风是否可用。"
+    unsupported: "浏览器不支持此语音功能。请使用新版桌面浏览器。"
+    unavailable: "无法启动语音，请重试。"
+    disconnected: "语音已断开。您可以查看未保存的转录或将其丢弃。"
+    start: "语音消息"
+    stop: "停止麦克风"
+    ending: "正在结束…"
+    sending: "正在发送语音消息…"
+    send_failed: "无法保存语音内容。重试前请检查对话。"
+    extraction_failed: "语音消息已保存，但知识库更新失败。"

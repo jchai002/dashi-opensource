@@ -1,0 +1,6 @@
+<div id="header_actions" class="flex gap-2">
+  <% if !business.onboarded_at? && (business.assistant_messages.where(role: "user").count >= 2 || business.assistant_messages.exists?(role: "user", channel: "voice")) %>
+    <%= button_to t("business_assistant.show.done"), complete_business_assistant_path, method: :patch, class: "btn btn-primary btn-sm whitespace-nowrap" %>
+  <% end %>
+  <%= link_to t("business_assistant.show.back_to_dashboard"), business_path(business), class: "btn btn-outline btn-sm whitespace-nowrap" %>
+</div>

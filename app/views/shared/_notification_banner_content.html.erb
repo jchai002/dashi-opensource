@@ -1,0 +1,8 @@
+<%# Inner content of the notification banner. Accepts business: local so it can
+    be rendered from broadcasts (where current_business isn't available). %>
+<% unless business.notifications_deliverable? %>
+  <div class="bg-warning text-warning-content text-center text-sm py-2 px-4">
+    <%= t("shared.notification_banner") %>
+    <%= link_to t("shared.notification_banner_link"), edit_business_path(business), class: "font-semibold underline" %>
+  </div>
+<% end %>

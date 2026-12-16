@@ -1,0 +1,58 @@
+<div class="mb-6">
+  <h1 class="text-2xl font-bold"><%= t("conversations.index.title") %></h1>
+  <p class="text-sm opacity-60 mt-1"><%= t("conversations.index.subtitle") %></p>
+</div>
+
+<% if @conversations.any? %>
+  <%# Mobile: card layout %>
+  <div class="space-y-3 sm:hidden">
+    <% @conversations.each do |conversation| %>
+      <%= link_to conversation_path(conversation), class: "card bg-base-100 shadow-sm block" do %>
+        <div class="card-body py-3 px-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold truncate"><%= conversation.customer_name || t("conversations.index.unknown") %></div>
+              <div class="text-xs opacity-50"><%= conversation.business.name %> &middot; <%= l(conversation.updated_at, format: :short) %></div>
+            </div>
+            <div class="flex flex-wrap gap-1 shrink-0">
+              <%= render "shared/components/platform_badge", platform: conversation.platform %>
+              <%= render "shared/components/status_badge", status: conversation.status %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%# Desktop: table layout %>
+  <div class="overflow-x-auto hidden sm:block">
+    <table class="table">
+      <thead>
+        <tr>
+          <th><%= t("conversations.index.customer") %></th>
+          <th><%= t("conversations.index.business") %></th>
+          <th><%= t("conversations.index.platform") %></th>
+          <th><%= t("conversations.index.status") %></th>
+          <th><%= t("conversations.index.messages") %></th>
+          <th><%= t("conversations.index.last_activity") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @conversations.each do |conversation| %>
+          <tr class="hover">
+            <td>
+              <%= link_to conversation.customer_name || t("conversations.index.unknown"), conversation_path(conversation), class: "link link-primary" %>
+            </td>
+            <td><%= conversation.business.name %></td>
+            <td><%= render "shared/components/platform_badge", platform: conversation.platform %></td>
+            <td><%= render "shared/components/status_badge", status: conversation.status %></td>
+            <td><%= conversation.messages.count %></td>
+            <td class="text-sm"><%= l(conversation.updated_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="text-sm opacity-50"><%= t("conversations.index.no_conversations") %></p>
+<% end %>

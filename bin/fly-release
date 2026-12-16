@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -o errexit
+
+echo "Running db:prepare..."
+./bin/rails db:prepare
+
+echo "Loading Solid Cache/Queue/Cable schemas..."
+./bin/rails runner "
+  %w[cache queue cable].each do |name|
+    config = ActiveRecord::Base.configurations.configs_for(env_name: Rails.env, name: name)
+    schema = Rails.root.join('db', \"#{name}_schema.rb\")
+    next unless config && schema.exist?
+    ActiveRecord::Tasks::DatabaseTasks.load_schema(config, :ruby, schema.to_s)
+    puts \"  Loaded #{name}_schema.rb\"
+  rescue => e
+    puts \"  #{name}: #{e.message} (may already exist)\"
+  end
+"
+
+echo "Release complete."

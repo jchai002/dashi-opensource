@@ -1,0 +1,64 @@
+<%= turbo_stream_from current_business, :generated_posts %>
+
+<%= render "shared/components/extension_banner" %>
+
+<div class="mb-6">
+  <h1 class="text-2xl font-bold"><%= t("generated_posts.index.title") %></h1>
+  <p class="text-sm opacity-60 mt-1"><%= t("generated_posts.index.subtitle") %></p>
+</div>
+
+<%# Create section %>
+<div class="card bg-base-100 shadow-sm border border-base-300 mb-8">
+  <div class="card-body p-4">
+    <h2 class="card-title text-sm mb-2"><%= t("generated_posts.index.create_title") %></h2>
+    <div class="flex flex-wrap gap-2">
+      <% if @has_media %>
+        <%# Quick Video Post dropdown %>
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-primary btn-sm"><%= t("generated_posts.index.quick_video") %></div>
+          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-10 w-48 p-2 shadow-sm border border-base-300">
+            <% GeneratedPost::PLATFORMS.each do |p| %>
+              <li>
+                <%= button_to t("platforms.#{p}"),
+                      quick_create_generated_posts_path(platform: p, content_type: "slideshow"),
+                      method: :post, class: "text-start" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+
+        <%# Quick Photo Post dropdown %>
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-secondary btn-sm"><%= t("generated_posts.index.quick_photo") %></div>
+          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-10 w-48 p-2 shadow-sm border border-base-300">
+            <% (GeneratedPost::PLATFORMS - %w[tiktok]).each do |p| %>
+              <li>
+                <%= button_to t("platforms.#{p}"),
+                      quick_create_generated_posts_path(platform: p, content_type: "photo_post"),
+                      method: :post, class: "text-start" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= link_to t("generated_posts.index.custom_post"), new_generated_post_path, class: "btn btn-outline btn-sm" %>
+    </div>
+  </div>
+</div>
+
+<%# Post list %>
+<h2 class="text-lg font-semibold mb-4"><%= t("generated_posts.index.your_posts") %></h2>
+
+<div id="generated_posts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+  <% @items.each do |item| %>
+    <%= render "generated_posts/item_card", item: item %>
+  <% end %>
+</div>
+
+<% if @items.empty? %>
+  <div id="generated_posts_empty" class="text-center py-12">
+    <p class="text-sm opacity-50"><%= t("generated_posts.index.empty") %></p>
+    <p class="text-xs opacity-40 mt-1"><%= t("generated_posts.index.empty_hint") %></p>
+  </div>
+<% end %>

@@ -1,0 +1,79 @@
+# Custom time-only format for displays where the date is already shown separately
+# (e.g. bookings table grouped by date). 12-hour for en/tl, 24-hour for all others.
+
+en:
+  time:
+    formats:
+      time_only: "%-I:%M %p"
+tl:
+  time:
+    formats:
+      time_only: "%-I:%M %p"
+zh-CN:
+  time:
+    formats:
+      time_only: "%H:%M"
+zh-TW:
+  time:
+    formats:
+      time_only: "%H:%M"
+ar:
+  time:
+    formats:
+      time_only: "%H:%M"
+vi:
+  time:
+    formats:
+      time_only: "%H:%M"
+ko:
+  time:
+    formats:
+      time_only: "%H:%M"
+es:
+  time:
+    formats:
+      time_only: "%H:%M"
+ja:
+  time:
+    formats:
+      time_only: "%H:%M"
+hi:
+  time:
+    formats:
+      time_only: "%H:%M"
+gu:
+  time:
+    formats:
+      time_only: "%H:%M"
+pa:
+  time:
+    formats:
+      time_only: "%H:%M"
+pt:
+  time:
+    formats:
+      time_only: "%H:%M"
+fr:
+  time:
+    formats:
+      time_only: "%H:%M"
+ru:
+  time:
+    formats:
+      time_only: "%H:%M"
+fa:
+  time:
+    formats:
+      time_only: "%H:%M"
+ur:
+  time:
+    formats:
+      time_only: "%H:%M"
+th:
+  time:
+    formats:
+      time_only: "%H:%M"
+sr:
+  time:
+    formats:
+      time_only: "%H:%M"

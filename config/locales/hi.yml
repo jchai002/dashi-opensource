@@ -1,0 +1,848 @@
+---
+hi:
+  shared:
+    notification_banner: "सूचनाएँ सेट अप नहीं हैं — जब ग्राहक आपको संदेश भेजेंगे तो आपको अलर्ट नहीं मिलेंगे।"
+    notification_banner_link: "अभी सेट करें"
+
+  common:
+    app_name: Dashi
+    you: आप
+    websites_crawled:
+      one: 1 वेबसाइट क्रॉल की गई
+      other: "%{count} वेबसाइट क्रॉल की गईं"
+    documents_uploaded:
+      one: 1 दस्तावेज़ अपलोड किया गया
+      other: "%{count} दस्तावेज़ अपलोड किए गए"
+    back: वापस
+    cancel: रद्द करें
+    save: सहेजें
+    edit: संपादित करें
+    delete: हटाएँ
+    details: विवरण
+    connect: कनेक्ट करें
+    disconnect: डिस्कनेक्ट करें
+    regenerate: पुनः बनाएँ
+    retry: पुनः प्रयास
+    not_connected: जुड़ा नहीं है
+    selected: चयनित
+    ai_draft: AI ड्राफ़्ट
+    posting_to: 'पोस्ट हो रहा है:'
+    no_page_added: कोई %{platform} पेज नहीं जोड़ा गया।
+    no_oauth_hint: सीधे पोस्ट करने के लिए %{platform} को OAuth से कनेक्ट करें। इसके
+      बजाय "ब्राउज़र से पोस्ट करें" का उपयोग करें।
+    publishing_to: "%{platform} पर प्रकाशित हो रहा है..."
+    view_post: पोस्ट देखें
+    posted_at: 'प्रकाशित:'
+    post_via_browser: ब्राउज़र से पोस्ट करें
+    mark_as_posted: पोस्ट किया गया के रूप में चिह्नित करें
+    mark_as_posted_confirm: प्लेटफ़ॉर्म पर सफलतापूर्वक प्रकाशित करने के बाद ही इसे पोस्ट किया गया के रूप में चिह्नित करें।
+    confirm: पुष्टि करें
+    error: कुछ गलत हो गया। कृपया पुनः प्रयास करें।
+    facebook_page: Facebook पेज
+    facebook_messenger: Facebook Messenger
+    sending: भेजा जा रहा है...
+    sent_to_extension: एक्सटेंशन को भेजा गया!
+    crawling_website: वेबसाइट क्रॉल हो रही है...
+    processing_files: "फ़ाइलें प्रोसेस हो रही हैं..."
+    send_failed_retry: भेजने में विफल। पुनः प्रयास के लिए क्लिक करें।
+    files_skipped: "%{count} फ़ाइल(ें) छोड़ दी गईं — असमर्थित प्रकार। स्वीकृत: PDF,
+      Word, Excel, CSV, TXT, Markdown।"
+    more_files: "+%{count} और फ़ाइल(ें)"
+    extension_not_configured: एक्सटेंशन ID कॉन्फ़िगर नहीं है।
+    chrome_not_available: Chrome एक्सटेंशन उपलब्ध नहीं है।
+    extension_not_responding: एक्सटेंशन प्रतिक्रिया नहीं दे रहा।
+    knowledge_base: व्यवसाय ज्ञान आधार
+    unlimited: असीमित
+    upload: अपलोड
+    tos_agreement_html: "Dashi का उपयोग करके, आप हमारी %{tos_link} से सहमत होते हैं।"
+  activerecord:
+    attributes:
+      business:
+        name: व्यवसाय का नाम
+        owner_name: मालिक का नाम
+        timezone: समय क्षेत्र
+        preferred_language: सूचना भाषा
+        notification_channel: सूचना चैनल
+        notification_address: सूचना नंबर
+        knowledge_base: व्यवसाय ज्ञान आधार
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: JPEG, PNG, WebP, या GIF इमेज होना चाहिए
+              file_size: बहुत बड़ा है (अधिकतम %{max})
+  statuses:
+    pending: लंबित
+    pending_draft: ड्राफ़्ट लंबित
+    pending_approval: स्वीकृति लंबित
+    approved: स्वीकृत
+    rejected: अस्वीकृत
+    expired: समाप्त
+    sent: भेजा गया
+    revising: संशोधन हो रहा है
+    parsing: पार्स हो रहा है
+    parsed: पार्स हो गया
+    failed: विफल
+    adapting: अनुकूलन हो रहा है
+    ready: तैयार
+    posted: पोस्ट किया गया
+    publishing: प्रकाशित हो रहा है
+    active: सक्रिय
+    archived: संग्रहित
+    analyzing: विश्लेषण हो रहा है
+    planning: योजना बन रही है
+    rendering: रेंडर हो रहा है
+    unprocessed: कतार में
+    draft_failed: "ड्राफ्ट विफल"
+    send_failed: "भेजना विफल"
+    no_response: "उत्तर की आवश्यकता नहीं"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: अंग्रेज़ी
+    zh_CN: चीनी (सरलीकृत)
+    zh_TW: चीनी (पारंपरिक)
+    vi: वियतनामी
+    ko: कोरियाई
+    es: स्पेनिश
+    ja: जापानी
+    ar: अरबी
+    hi: हिन्दी
+    gu: गुजराती
+    pa: पंजाबी
+    pt: पुर्तगाली
+    fr: फ़्रेंच
+    ru: रूसी
+    fa: फ़ारसी
+    ur: उर्दू
+    th: थाई
+    tl: फ़िलिपिनो
+    sr: सर्बियाई
+  conversation_types:
+    dm: DM
+    comment: टिप्पणी
+    review: समीक्षा
+  post_types:
+    text: टेक्स्ट
+    image: छवि
+    video: वीडियो
+  dropzone:
+    drop_photos_here: फ़ोटो यहाँ डालें
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: "%{platform} पर %{customer_name} को उत्तर भेजने में विफल।"
+    send_failed_instructions: पुनः प्रयास के लिए 1, या रद्द करने के लिए 2 दबाएँ।
+    new_message: |-
+      आपके %{platform} खाते के लिए नया ग्राहक संदेश प्राप्त हुआ।
+
+      %{customer_name} की ओर से:
+      "%{customer_message}"
+    new_comment: |-
+      आपकी %{platform} पोस्ट पर नई टिप्पणी।
+
+      %{customer_name} की ओर से:
+      "%{customer_message}"
+    draft_reply: |-
+      सुझाया गया जवाब:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 संदेश
+      other: "%{count} संदेश"
+    pending_reviews:
+      one: 1 समीक्षा
+      other: "%{count} समीक्षाएँ"
+    pending_comments:
+      one: 1 टिप्पणी
+      other: "%{count} टिप्पणियाँ"
+    pending_waiting: "+%{items} प्रतीक्षा में"
+    instructions: भेजने के लिए 1, छोड़ने के लिए 2 दबाएँ, या संशोधन के लिए फ़ीडबैक
+      टाइप करें।
+    auto_replied: "Dashi ने आपके %{platform} खाते पर एक संदेश का स्वचालित रूप से जवाब दिया।\n\n%{customer_name} ने कहा:\n\"%{customer_message}\"\n\nDashi ने जवाब दिया:\n\"%{reply}\""
+
+  bookings:
+    upcoming: आगामी बुकिंग
+    no_bookings: कोई आगामी बुकिंग नहीं
+    time: समय
+    resource: संसाधन
+    customer: ग्राहक
+    contact: संपर्क
+    notes: नोट्स
+    unassigned: असाइन नहीं किया गया
+    view_all: "सभी देखें"
+    page_subtitle: "Dashi द्वारा प्रबंधित सभी आगामी बुकिंग"
+
+  sms:
+    rejected: छोड़ दिया गया। मैन्युअल रूप से जवाब देने के लिए अपना सोशल मीडिया देखें।
+    kb_suggestion: |-
+      Dashi ने देखा कि आपने अपने पिछले जवाब में एक तथ्य सुधारा:
+      "%{suggestion}"
+
+      क्या मैं आपका व्यवसाय ज्ञान आधार अपडेट करूँ?
+      1 = हाँ
+      2 = नहीं
+    kb_updated: 'हो गया! आपका ज्ञान आधार इसके साथ अपडेट कर दिया गया: "%{fact}"'
+    kb_temp_suggestion: "Dashi ने आपके पिछले जवाब में एक अस्थायी स्थिति देखी:\n\"%{suggestion}\"\n\nक्या इसे आपकी अस्थायी टिप्पणियों में जोड़ूँ?\n1 = हाँ\n2 = नहीं"
+    kb_temp_updated: "हो गया! अस्थायी टिप्पणी जोड़ दी गई: \"%{fact}\""
+    booking_confirmed: "बुकिंग पुष्टि: %{customer} %{resource} के साथ %{date} को %{time} बजे।"
+    booking_conflict: "%{customer} की %{time} पर बुकिंग की पुष्टि नहीं हो सकी — समय का टकराव। कृपया अपना डैशबोर्ड जांचें।"
+    resource_voided: "'%{name}' को आपके ज्ञान आधार से हटा दिया गया लेकिन %{count} आगामी बुकिंग है। कृपया डैशबोर्ड पर पुनः असाइन या रद्द करें।"
+  telegram:
+    btn_approve: स्वीकृत करें और भेजें
+    btn_reject: छोड़ें
+    btn_kb_yes: हाँ
+    btn_kb_no: नहीं
+    kb_suggestion: |-
+      Dashi ने देखा कि आपने अपने पिछले जवाब में एक तथ्य सुधारा:
+      "%{suggestion}"
+
+      क्या मैं आपका व्यवसाय ज्ञान आधार अपडेट करूँ?
+    kb_accepted: हो गया! आपका ज्ञान आधार अपडेट हो गया।
+    kb_temp_suggestion: "Dashi ने आपके पिछले जवाब में एक अस्थायी स्थिति देखी:\n\"%{suggestion}\"\n\nक्या इसे आपकी अस्थायी टिप्पणियों में जोड़ूँ?"
+    kb_temp_accepted: हो गया! अस्थायी टिप्पणी जोड़ दी गई।
+    kb_rejected: ठीक है, कोई बदलाव नहीं किया गया।
+    linked_success: "%{business_name} से जुड़ गया! आपको यहाँ ड्राफ़्ट सूचनाएँ मिलेंगी।"
+    approved: भेज दिया गया!
+    rejected: छोड़ दिया गया।
+    btn_retry: पुनः प्रयास
+    btn_dismiss: रद्द करें
+    retrying: पुनः प्रयास हो रहा है...
+    dismissed: रद्द कर दिया गया।
+    revision_received: मिल गया, ड्राफ़्ट संशोधित हो रहा है...
+    instructions: नीचे बटन दबाएँ, या संशोधन के लिए फ़ीडबैक टाइप करें।
+    notification_expired: "यह सूचना समाप्त हो गई है।"
+    suggestion_expired: "यह सुझाव समाप्त हो गया है।"
+  navbar:
+    dashboard: डैशबोर्ड
+    businesses: व्यवसाय
+    conversations: वार्तालाप
+    posts_menu: पोस्ट
+    cross_posts: क्रॉस पोस्ट
+    posts: जेनरेट की गई पोस्ट
+    media: मीडिया
+    bookings: बुकिंग
+    business_settings: व्यवसाय सेटिंग्स
+    account_settings: खाता सेटिंग्स
+    sign_out: साइन आउट
+    admin: एडमिन
+    settings: सेटिंग्स
+    language: भाषा
+  sessions:
+    new:
+      tagline: आपका सोशल मीडिया प्रतिनिधि
+      email: ईमेल
+      password: पासवर्ड
+      sign_in: साइन इन
+      or: या
+      sign_in_google: Google से साइन इन करें
+      no_account: खाता नहीं है?
+      sign_up: साइन अप
+      forgot_password: पासवर्ड भूल गए?
+  password_resets:
+    new:
+      title: पासवर्ड भूल गए
+      instructions: अपना ईमेल दर्ज करें और हम आपको पासवर्ड रीसेट लिंक भेजेंगे।
+      submit: रीसेट लिंक भेजें
+      back_to_login: लॉगिन पर वापस जाएँ
+    create:
+      check_email: अगर उस ईमेल से कोई खाता है, तो हमने पासवर्ड रीसेट लिंक भेज दिया
+        है।
+      use_oauth: यह खाता %{provider} साइन-इन का उपयोग करता है। %{provider} से लॉगिन
+        करें।
+    edit:
+      title: पासवर्ड रीसेट करें
+      invalid_token: यह रीसेट लिंक अमान्य है या समाप्त हो गया है। कृपया नया अनुरोध
+        करें।
+      submit: पासवर्ड रीसेट करें
+    update:
+      success: पासवर्ड सफलतापूर्वक रीसेट हो गया। आप अब साइन इन हैं।
+  registrations:
+    new:
+      tagline: शुरू करने के लिए अपना खाता बनाएँ।
+      name: नाम
+      email: ईमेल
+      password: पासवर्ड
+      confirm_password: पासवर्ड की पुष्टि करें
+      sign_up: साइन अप
+      have_account: पहले से खाता है?
+      sign_in: साइन इन
+  account:
+    edit:
+      title: खाता सेटिंग्स
+      change_password: पासवर्ड बदलें
+      set_password: पासवर्ड सेट करें
+      set_password_hint: पासवर्ड जोड़ें ताकि आप ईमेल से भी साइन इन कर सकें।
+      current_password: वर्तमान पासवर्ड
+      current_password_incorrect: वर्तमान पासवर्ड गलत है।
+      new_password: नया पासवर्ड
+      confirm_password: पासवर्ड की पुष्टि करें
+      update_password: पासवर्ड अपडेट करें
+      password_blank: नया पासवर्ड खाली नहीं हो सकता।
+      password_too_short: नया पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।
+      password_mismatch: पासवर्ड की पुष्टि मेल नहीं खाती।
+      password_updated: पासवर्ड अपडेट हो गया।
+      change_email: ईमेल बदलें
+      current_email: वर्तमान ईमेल
+      new_email: नया ईमेल
+      update_email: ईमेल अपडेट करें
+      email_blank: ईमेल खाली नहीं हो सकता।
+      email_same: यह पहले से आपका वर्तमान ईमेल है।
+      email_taken: यह ईमेल पहले से उपयोग में है।
+      email_confirmation_sent: "%{email} पर पुष्टि ईमेल भेजा गया। अपना इनबॉक्स देखें।"
+      email_pending: "%{email} के लिए पुष्टि लंबित है। अपना इनबॉक्स देखें।"
+      email_changed: ईमेल सफलतापूर्वक अपडेट हो गया।
+      delete_account: खाता हटाएँ
+      delete_warning: यह आपका खाता, व्यवसाय और सभी संबंधित डेटा स्थायी रूप से हटा
+        देगा। यह क्रिया पूर्ववत नहीं की जा सकती।
+      delete_confirm: क्या आप सुनिश्चित हैं? यह आपका खाता और सभी डेटा स्थायी रूप से
+        हटा देगा।
+      delete_password_incorrect: पासवर्ड गलत है।
+      account_deleted: आपका खाता हटा दिया गया है।
+      admin_email_locked: एडमिन ईमेल बदला नहीं जा सकता।
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: व्यवसाय
+      conversations:
+        one: "%{count} वार्तालाप"
+        other: "%{count} वार्तालाप"
+    show:
+      owner: 'मालिक:'
+      language: 'भाषा:'
+      channel: 'चैनल:'
+      notification_channel: 'सूचना चैनल:'
+      phone: 'फ़ोन:'
+      notification_number: 'सूचना नंबर:'
+      timezone: 'समय क्षेत्र:'
+      daily_remaining: 'दैनिक AI उपयोग शेष:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: AI से संपादित करें
+      kb_empty: आपका व्यवसाय ज्ञान आधार खाली है। ग्राहकों को जवाब देने के लिए Dashi
+        को इसकी आवश्यकता है।
+      platform_connections: प्लेटफ़ॉर्म कनेक्शन
+      platform_connections_subtitle: अपने सोशल प्लेटफ़ॉर्म कनेक्ट करें ताकि Dashi
+        ग्राहक संदेश प्राप्त कर सके और उनका जवाब दे सके।
+      comments: टिप्पणियाँ
+      no_comments: अभी तक कोई टिप्पणी नहीं।
+      instagram_dms: Instagram संदेश
+      connected: जुड़ा हुआ
+      disconnect_instagram: Instagram डिस्कनेक्ट करें?
+      instagram_connect_prompt: अपना Instagram प्रोफ़ेशनल अकाउंट (Business या Creator)
+        जोड़ें।
+      connect_instagram: Instagram जोड़ें
+      google_business: Google बिज़नेस प्रोफ़ाइल
+      disconnect_google: Google Business Profile डिस्कनेक्ट करें?
+      connect_google: Google जोड़ें
+      messages: संदेश
+      google_reviews: Google समीक्षाएँ
+      no_messages: अभी तक कोई संदेश नहीं।
+      no_reviews: अभी तक कोई समीक्षा आयात नहीं हुई। समीक्षाएँ हर 15 मिनट में स्वचालित
+        रूप से ली जाती हैं।
+      connect_google_reviews: समीक्षाएँ देखने के लिए Google Business Profile जोड़ें।
+      reply_all_reviews:
+        one: 1 अनुत्तरित समीक्षा का जवाब दें
+        other: "%{count} अनुत्तरित समीक्षाओं का जवाब दें"
+      bulk_reply_confirm: यह सभी अनुत्तरित समीक्षाओं के लिए स्वचालित रूप से जवाब तैयार करेगा और पोस्ट करेगा। प्रत्येक जवाब आपकी स्वीकृति माँगे बिना भेजा जाएगा। इसमें कुछ मिनट लग सकते हैं। जारी रखें?
+      recent_activity: हाल की गतिविधि
+    edit:
+      title: "%{name} संपादित करें"
+      business_info: व्यवसाय जानकारी
+      notifications: सूचनाएँ
+      contact_details: संपर्क विवरण
+      channel_needs_sms: सूचनाएँ नहीं भेजी जाएँगी — नीचे संपर्क विवरण में SMS नंबर जोड़ें।
+      channel_needs_whatsapp: सूचनाएँ नहीं भेजी जाएँगी — नीचे संपर्क विवरण में WhatsApp नंबर जोड़ें।
+      channel_needs_telegram: सूचनाएँ नहीं भेजी जाएँगी — नीचे संपर्क विवरण में Telegram लिंक करें।
+      notification_language: सूचना भाषा
+      notification_channel: सूचना चैनल
+      sms_number: SMS नंबर
+      whatsapp_number: WhatsApp नंबर
+      telegram_status: Telegram स्थिति
+      telegram_linked: लिंक है
+      telegram_not_linked: लिंक नहीं है
+      telegram_relink: Telegram लिंक करें
+      telegram_unlink: अनलिंक करें
+      telegram_unlink_confirm: इस Telegram खाते को अनलिंक करें? आप बाद में एक अलग
+        खाता लिंक कर सकते हैं।
+      telegram_unlinked: Telegram खाता अनलिंक हो गया।
+      telegram_channel_warning: Telegram लिंक होने तक सूचनाएँ नहीं भेजी जाएँगी!
+      telegram_unlink_disabled_tip: अनलिंक करने से पहले सूचना चैनल बदलें
+      telegram_unlink_blocked: Telegram को अनलिंक नहीं किया जा सकता जब तक यह आपका
+        सक्रिय सूचना चैनल है।
+      sms_channel_warning: SMS नंबर के बिना सूचनाएँ नहीं भेजी जाएँगी!
+      sms_us_only_warning: SMS सूचनाएँ केवल अमेरिकी फ़ोन नंबरों (+1) के लिए उपलब्ध हैं। अंतर्राष्ट्रीय नंबरों के लिए कृपया WhatsApp या Telegram का उपयोग करें।
+      whatsapp_channel_warning: WhatsApp नंबर के बिना सूचनाएँ नहीं भेजी जाएँगी!
+      phone_format_hint: देश कोड के साथ एक वैध फ़ोन नंबर दर्ज करें (जैसे +91 98765
+        43210)
+      notifications_enabled: पुश सूचनाएँ
+      notifications_enabled_hint: जब किसी ड्राफ्ट को आपकी स्वीकृति की आवश्यकता हो तो SMS, WhatsApp या Telegram अलर्ट प्राप्त करें।
+      notifications_off_warning: सूचनाएँ बंद हैं। कुछ गतिविधियों के लिए आपकी स्वीकृति आवश्यक है — नियमित रूप से डैशबोर्ड जाँचें या सूचनाएँ पुनः चालू करें।
+      auto_reply: AI ऑटो-रिप्लाई
+      auto_reply_hint: सक्षम होने पर, Dashi आपकी स्वीकृति की प्रतीक्षा किए बिना AI-निर्मित
+        जवाब स्वचालित रूप से भेजेगा।
+      auto_reply_facebook: Facebook संदेशों का स्वचालित जवाब दें
+      auto_reply_instagram: Instagram संदेशों का स्वचालित जवाब दें
+      auto_reply_google: Google समीक्षाओं का स्वचालित जवाब दें
+      require_booking_approval: बुकिंग के लिए स्वीकृति आवश्यक करें
+      require_booking_approval_hint: सक्षम होने पर, Dashi बुकिंग की पुष्टि करने से पहले हमेशा आपकी स्वीकृति माँगेगा — भले ही ऑटो-रिप्लाई चालू हो।
+      temporary_notes: अस्थायी टिप्पणियाँ
+      temporary_notes_hint: समय-संवेदनशील स्थितियाँ (स्टॉक में नहीं, पूरी तरह बुक, अस्थायी बंद)। जब AI ग्राहकों को जवाब देता है तो ये आपके ज्ञान आधार को ओवरराइड करती हैं। लागू न होने पर हटा दें।
+      temporary_notes_placeholder: "- किंग क्रैब 31 मार्च तक उपलब्ध नहीं\n- 23 मार्च पूरी तरह बुक\n- 25-28 मार्च नवीनीकरण के लिए बंद"
+      clear_temporary_notes: सब साफ़ करें
+      clear_temporary_notes_confirm: सभी अस्थायी टिप्पणियाँ हटाएँ?
+      social_pages: सोशल मीडिया पेज
+      social_pages_hint: क्रॉस-पोस्टिंग के लिए अपने Facebook पेज और Instagram अकाउंट
+        जोड़ें। OAuth से जोड़े गए पेज सीधे पोस्ट कर सकते हैं।
+      facebook_pages: Facebook पेज
+      instagram_accounts: Instagram अकाउंट
+      select_timezone: "-- समय क्षेत्र चुनें --"
+      message_consent: अपना फ़ोन नंबर सहेजकर, आप Dashi से SMS या WhatsApp संदेश प्राप्त
+        करने के लिए सहमत हैं, जिसमें AI-ड्राफ्ट उत्तर सूचनाएं शामिल हैं। संदेश और
+        डेटा शुल्क लागू हो सकते हैं। आप किसी भी समय अपना नंबर हटाकर ऑप्ट आउट कर सकते
+        हैं।
+      auto_reply_off: बंद
+      auto_reply_off_hint: उत्तर देने से पहले हमेशा ड्राफ्ट आपकी स्वीकृति के लिए भेजें।
+      auto_reply_confident: जब आत्मविश्वास हो
+      auto_reply_confident_hint: जब AI को आत्मविश्वास हो तो स्वतः उत्तर दें। अनिश्चित
+        होने पर या उत्तर ज्ञान आधार में न होने पर पहले आपसे पूछें।
+      auto_reply_all: हमेशा
+      auto_reply_all_hint: बिना पूछे हर संदेश का स्वतः उत्तर दें। आप अभी भी डैशबोर्ड
+        पर भेजे गए उत्तर देख सकते हैं।
+  conversations:
+    index:
+      title: वार्तालाप
+      subtitle: आपके और आपके ग्राहकों के बीच बातचीत का पूरा इतिहास।
+      customer: ग्राहक
+      business: व्यवसाय
+      platform: प्लेटफ़ॉर्म
+      status: स्थिति
+      messages: संदेश
+      last_activity: अंतिम गतिविधि
+      no_conversations: अभी तक कोई वार्तालाप नहीं।
+      unknown: अज्ञात
+    show:
+      owner_edit: मालिक का संपादन
+  cross_posts:
+    index:
+      title: क्रॉस पोस्ट
+      subtitle: आयातित पोस्ट जिन्हें अन्य सोशल प्लेटफ़ॉर्म पर पुनः पोस्ट किया जा सकता
+        है।
+      empty: अभी तक कोई सामग्री आयात नहीं हुई।
+      empty_hint: अपनी पोस्ट आयात करने के लिए Dashi Content Bridge एक्सटेंशन का उपयोग
+        करें।
+      extension_required: Dashi Content Bridge नहीं मिला
+      extension_hint: अपने सोशल मीडिया पोस्ट के लिए "ब्राउज़र से पोस्ट करें" सुविधा
+        सक्षम करने के लिए Chrome एक्सटेंशन इंस्टॉल करें।
+      install_extension: एक्सटेंशन इंस्टॉल करें
+    show:
+      delete_confirm: इस सामग्री और इसके सभी अनुकूलन हटाएँ?
+      status: 'स्थिति:'
+      type: 'प्रकार:'
+      platform: 'प्लेटफ़ॉर्म:'
+      source: 'स्रोत:'
+      original_post: मूल पोस्ट
+      parsed_content: पार्स की गई सामग्री
+      author: 'लेखक:'
+      parsing: सामग्री पार्स हो रही है...
+      parse_failed: पार्सिंग विफल रही। आप API से पुनः प्रयास कर सकते हैं।
+      media: मीडिया
+      no_media: कोई मीडिया संलग्न नहीं।
+      adaptations: अनुकूलन
+      no_adaptations: अभी तक कोई अनुकूलन नहीं। अनुकूलन बनाने के लिए ऊपर दिए बटन का
+        उपयोग करें।
+    item_card:
+      importing: आयात हो रहा है
+      processing: "%{platform} सामग्री प्रोसेस हो रही है..."
+      untitled: शीर्षकहीन
+      failed: विफल
+      parsed: पार्स हो गया
+      no_adaptations: कोई अनुकूलन नहीं
+    facebook_card:
+      active_page: 'सक्रिय पेज:'
+      active_page_hint: Dashi इस पेज पर भेजे गए संदेशों की निगरानी करता है और उनका
+        जवाब देता है
+      disconnect_confirm: Facebook डिस्कनेक्ट करें? इससे Instagram भी डिस्कनेक्ट हो
+        जाएगा।
+      connect_facebook: Facebook जोड़ें
+      page_id: पेज ID
+    adaptation_card:
+      tiktok_video_only: TikTok केवल वीडियो पोस्ट का समर्थन करता है।
+      adapting: "%{platform} के लिए अनुकूलन हो रहा है..."
+      reel_title: रील शीर्षक
+      your_edit: आपका संपादन
+      not_connected: कोई %{platform} खाता जुड़ा नहीं है।
+      adapt_to_english: अंग्रेज़ी में अनुकूलित करें
+      post_to: "%{platform} पर पोस्ट करें"
+      edit_text: अनुकूलित टेक्स्ट संपादित करें
+    publish:
+      not_ready: अनुकूलन प्रकाशन के लिए तैयार नहीं है।
+      started: "%{platform} पर प्रकाशित हो रहा है..."
+  media_items:
+    index:
+      title: मीडिया लाइब्रेरी
+      subtitle: जेनरेट की गई पोस्ट बनाते समय उपयोग करने के लिए यहाँ फ़ोटो अपलोड करें।
+      upload_label: फ़ोटो अपलोड करें
+      upload_hint: डुप्लिकेट फ़ोटो स्वचालित रूप से छोड़ दी जाती हैं।
+      empty: अभी तक कोई फ़ोटो नहीं।
+      empty_hint: अपनी मीडिया लाइब्रेरी बनाने के लिए फ़ोटो अपलोड करें।
+      clear_selection: साफ़ करें
+      confirm_bulk_delete: ये फ़ोटो हटाएँ? यह पूर्ववत नहीं किया जा सकता।
+      previous: पिछला
+      next: अगला
+    item_card:
+      analyzed: विश्लेषित
+      used:
+        one: "%{count} बार उपयोग किया"
+        other: "%{count} बार उपयोग किया"
+      posted:
+        one: "%{count} बार पोस्ट किया"
+        other: "%{count} बार पोस्ट किया"
+      delete_confirm: इस फ़ोटो को अपनी लाइब्रेरी से हटाएँ?
+    flash:
+      uploaded:
+        one: "%{count} फ़ोटो अपलोड हुई।"
+        other: "%{count} फ़ोटो अपलोड हुईं।"
+      duplicates_skipped:
+        one: "%{count} डुप्लिकेट छोड़ी गई।"
+        other: "%{count} डुप्लिकेट छोड़ी गईं।"
+      deleted: फ़ोटो हटा दी गई।
+      bulk_deleted:
+        one: "%{count} फ़ोटो हटाई गई।"
+        other: "%{count} फ़ोटो हटाई गईं।"
+      no_files: कृपया कम से कम एक फ़ाइल चुनें।
+      no_selection: कोई फ़ोटो चयनित नहीं।
+      upload_errors:
+        one: "%{count} फ़ाइल सत्यापन में विफल रही।"
+        other: "%{count} फ़ाइलें सत्यापन में विफल रहीं।"
+  generated_posts:
+    index:
+      title: जनरेटेड पोस्ट
+      subtitle: आपकी फ़ोटो से बनाई गई AI-जनरेटेड पोस्ट।
+      new_post: नई पोस्ट
+      create_title: बनाएँ
+      quick_video: त्वरित वीडियो
+      quick_photo: त्वरित फ़ोटो
+      custom_post: कस्टम पोस्ट
+      your_posts: आपकी पोस्ट
+      empty: अभी तक कोई पोस्ट नहीं।
+      empty_hint: AI-संचालित सामग्री बनाने के लिए फ़ोटो अपलोड करें।
+    new:
+      title: नई पोस्ट
+      title_label: शीर्षक (वैकल्पिक)
+      title_placeholder: अपनी पोस्ट को नाम दें...
+      content_type: सामग्री प्रकार
+      content_types:
+        slideshow: स्लाइडशो वीडियो
+        photo_post: फ़ोटो पोस्ट
+        ai_video: AI वीडियो
+      platform: लक्ष्य प्लेटफ़ॉर्म
+      select_photos: फ़ोटो
+      upload_auto_save: अपलोड आपकी मीडिया लाइब्रेरी में सहेजे जाते हैं और स्वतः चयनित
+        होते हैं।
+      uploaded_message: फ़ोटो अपलोड हुई।
+      upload_limit_message: "एक बार में केवल पहली 8 तस्वीरें अपलोड की जा सकती हैं."
+      duplicates_skipped: डुप्लिकेट पहले से आपकी लाइब्रेरी में हैं — छोड़ दी गईं।
+      or_pick_existing: 'या अपनी लाइब्रेरी से चुनें:'
+      photos_hint: स्लाइडशो वीडियो के लिए 5-20 फ़ोटो सबसे अच्छी रहती हैं — AI सर्वश्रेष्ठ
+        चुनेगा। फ़ोटो पोस्ट में कितनी भी हो सकती हैं।
+      load_more: और लोड करें
+      no_media: आपकी लाइब्रेरी में अभी कोई फ़ोटो नहीं। ऊपर कुछ अपलोड करें।
+      prompt_label: कस्टम प्रॉम्प्ट (वैकल्पिक)
+      prompt_placeholder: 'जैसे: हमारे नए मेनू आइटम पर ध्यान दें, गर्म आरामदायक माहौल
+        रखें...'
+      prompt_hint: अगर दिया गया, तो AI इसका उपयोग सामग्री को मार्गदर्शित करने के लिए
+        करेगा। खाली छोड़ने पर AI सब कुछ खुद तय करेगा।
+      generate: पोस्ट जेनरेट करें
+    errors:
+      photos_required: कृपया कम से कम एक फ़ोटो चुनें।
+      tiktok_no_photo_post: TikTok फ़ोटो पोस्ट का समर्थन नहीं करता। कृपया इसके बजाय
+        स्लाइडशो चुनें।
+      no_media: आपकी मीडिया लाइब्रेरी में अभी कोई फ़ोटो नहीं। पहले कुछ अपलोड करें।
+    show:
+      delete_confirm: इस पोस्ट और सभी जेनरेट की गई सामग्री हटाएँ?
+      analyzing: आपकी फ़ोटो का विश्लेषण हो रहा है...
+      planning: रचना की योजना बन रही है...
+      rendering: वीडियो रेंडर हो रहा है...
+      generation_failed: जेनरेशन विफल रहा। पुनः जेनरेट करने का प्रयास करें।
+      video_preview: वीडियो पूर्वावलोकन
+      share_save_video: वीडियो शेयर / सेव करें
+      mobile_save_video_hint: शेयर शीट का उपयोग करें और Save Video दिखे तो उसे चुनें।
+      output_images: जेनरेट की गई छवियाँ
+      mobile_save_image_hint: इमेज को कैमरा रोल में सेव करने के लिए उसे दबाकर रखें।
+      download: MP4 डाउनलोड करें
+      download_image: छवि डाउनलोड करें
+      photos: फ़ोटो
+      platform_label: 'प्लेटफ़ॉर्म:'
+      content_type_label: 'प्रकार:'
+      aspect_ratio: 'पक्षानुपात:'
+      music: 'संगीत:'
+      slides_label: 'स्लाइड:'
+      user_prompt: 'आपका प्रॉम्प्ट:'
+      caption_hashtags: कैप्शन और हैशटैग
+      title_placeholder: शीर्षक (अधिकतम 20 अक्षर)
+      hashtags_placeholder: "#हैशटैग1 #हैशटैग2 #हैशटैग3"
+      save_caption: सहेजें
+      photo_analysis: फ़ोटो विश्लेषण
+      quality: गुणवत्ता
+      composition: नियोजित रचना
+      photo: फ़ोटो
+      generate_other: अन्य प्लेटफ़ॉर्म के लिए जेनरेट करें
+      generate_other_hint: समान फ़ोटो का उपयोग करके अन्य प्लेटफ़ॉर्म के लिए अनुकूलित
+        सामग्री बनाएँ।
+      generate_for: "%{platform} के लिए जेनरेट करें"
+      post_share: पोस्ट और शेयर
+      copy_caption: कैप्शन कॉपी करें
+      copy_title: शीर्षक कॉपी करें
+      copy_post_body: पोस्ट टेक्स्ट कॉपी करें
+      copied: कॉपी हो गया!
+      select_account: 'अकाउंट पर पोस्ट करें:'
+      post_directly: सीधे पोस्ट करें
+      publishing_btn: प्रकाशित हो रहा है...
+      publish_failed: 'प्रकाशन विफल:'
+      post_hint: सामग्री डाउनलोड करें और अपने प्लेटफ़ॉर्म पर पोस्ट करने के लिए कैप्शन
+        पेस्ट करें।
+      revise_with_feedback: फ़ीडबैक के साथ संशोधित करें
+      feedback_placeholder: 'जैसे: छोटा करें, फ़ोटो 2 और 3 बदलें, अधिक ज़ूम इफ़ेक्ट्स...'
+      revise: संशोधित करें
+    item_card:
+      untitled: शीर्षकहीन पोस्ट
+      photos: फ़ोटो
+      slides: स्लाइड
+      analyzing: फ़ोटो का विश्लेषण हो रहा है...
+      planning: रचना की योजना बन रही है...
+      rendering: वीडियो रेंडर हो रहा है...
+  onboarding:
+    notification_setup:
+      title: Dashi आपसे कैसे संपर्क करे?
+      subtitle: जब कोई ग्राहक आपके व्यवसाय को संदेश भेजता है, तो Dashi एक जवाब का
+        ड्राफ़्ट बनाकर आपकी स्वीकृति के लिए भेजता है। चुनें कि आप ये सूचनाएँ कैसे
+        प्राप्त करना चाहते हैं।
+      channel_label: पसंदीदा चैनल
+      phone_label: फ़ोन नंबर
+      phone_placeholder: "+91 98765 43210"
+      phone_hint: "देश कोड शामिल करें। Dashi यहाँ ड्राफ़्ट जवाब आपकी स्वीकृति के लिए भेजेगा। SMS के लिए Dashi केवल अमेरिकी नंबरों (+1) का समर्थन करता है; अंतरराष्ट्रीय नंबरों के लिए WhatsApp का उपयोग करें।"
+      phone_required: कृपया अपना फ़ोन नंबर दर्ज करें।
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: जारी रखें
+      telegram_link: अपना Telegram लिंक करें
+      telegram_hint: Telegram खोलने और अपना खाता लिंक करने के लिए नीचे बटन दबाएँ।
+      telegram_linking: बॉट को संदेश भेजने की प्रतीक्षा...
+      telegram_linked: Telegram लिंक हो गया!
+      skip: अभी छोड़ें
+  business_assistant:
+    show:
+      title: व्यवसाय सहायक
+      subtitle: अपना ज्ञान आधार अपडेट करें, अस्थायी नोट्स जोड़ें, या अपने व्यवसाय के बारे में Dashi से कुछ भी पूछें।
+      done: मैं पूरा कर चुका
+      back_to_dashboard: डैशबोर्ड
+      dashi: Dashi
+      drop_file_here: अपनी फ़ाइल यहाँ छोड़ें
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: बातचीत के साथ बन रहा है...
+      kb_empty: जैसे-जैसे आप सवालों के जवाब देंगे, आपका ज्ञान आधार यहाँ दिखेगा।
+      tn_empty: अभी कोई अस्थायी नोट्स नहीं हैं।
+      reply_placeholder: जवाब दें...
+  message_actions:
+    ai_draft_reply: AI ड्राफ़्ट जवाब
+    sent: भेजा गया
+    direct_owner_reply: जवाब दिया गया
+    approve_send: स्वीकृत करें और भेजें
+    edit_with_ai: AI से संपादित करें
+    reject: अस्वीकृत करें
+    edit_draft: ड्राफ़्ट संपादित करें
+    edit_reply: जवाब संपादित करें
+    ai_feedback_prompt: AI को बताएँ कि जवाब कैसे सुधारना है
+    ai_feedback_placeholder: 'जैसे: छोटा करें, वीकेंड के समय जोड़ें...'
+    redraft_with_ai: AI से फिर से ड्राफ़्ट करें
+    generating_draft: ड्राफ़्ट बन रहा है...
+    draft_ai_response: AI जवाब का ड्राफ़्ट बनाएँ
+    delete_reply: जवाब हटाएँ
+    delete_reply_confirm: Google से यह जवाब हटाएँ?
+    save_update_google: सहेजें और Google पर अपडेट करें
+    retry_send: पुनः भेजें
+    bad_response: "खराब जवाब? मुझे बताएँ।"
+    bad_response_detail: "क्या गलत था? (वैकल्पिक)"
+    bad_response_placeholder: "जैसे: बहुत औपचारिक, गलत जानकारी, सवाल का जवाब नहीं दिया..."
+    send_feedback: प्रतिक्रिया भेजें
+    feedback_sent: प्रतिक्रिया भेजी गई
+  google_location:
+    title: स्थान चुनें
+    subtitle: आपके Google खाते में कई स्थान हैं। %{name} से जोड़ने के लिए एक चुनें।
+  admin:
+    dashboard:
+      title: एडमिन डैशबोर्ड
+      businesses: व्यवसाय
+      name: नाम
+      owner: मालिक
+      daily_limit: दैनिक सीमा
+      view: देखें
+    businesses:
+      daily_limit: दैनिक AI सीमा
+      daily_limit_hint: असीमित के लिए 0 सेट करें। यह इस व्यवसाय के लिए प्रतिदिन AI
+        कॉल की सीमा तय करता है।
+      daily_remaining: आज शेष
+      recent_usage: हाल का उपयोग
+      time: समय
+      caller: कॉलर
+      provider: प्रदाता
+      tokens: टोकन
+      cost: लागत
+      latency: विलंब
+      no_usage: अभी तक कोई उपयोग दर्ज नहीं।
+      limit_updated: दैनिक सीमा अपडेट हो गई।
+      limit_update_failed: सीमा अपडेट करने में विफल।
+    common:
+      calls_today: आज के कॉल
+      cost_today: आज की लागत
+      calls_this_month: इस महीने के कॉल
+      cost_this_month: इस महीने की लागत
+  platform_connections:
+    invalid_platform: अमान्य प्लेटफ़ॉर्म।
+    blank_identifier: कृपया पेज ID, हैंडल या URL दर्ज करें।
+    invalid_identifier: उस %{platform} पहचानकर्ता को पार्स नहीं किया जा सका। पूरा
+      URL पेस्ट करके देखें।
+    connected: "%{platform} कनेक्ट हो गया!"
+    already_connected: वह %{platform} पेज पहले से जुड़ा हुआ है।
+    disconnected: "%{platform} डिस्कनेक्ट हो गया।"
+    updated: "%{platform} कनेक्शन अपडेट हो गया।"
+    manual_badge: मैन्युअल
+    oauth_badge: OAuth
+    default_badge: डिफ़ॉल्ट
+    add_manually: मैन्युअल रूप से जोड़ें
+    add: जोड़ें
+    remove: हटाएँ
+    remove_confirm: यह कनेक्शन हटाएँ?
+    remove_oauth_hint: इस कनेक्शन को हटाने के लिए, व्यवसाय पेज से अपना OAuth डिस्कनेक्ट
+      करें।
+    change: बदलें
+    select_page: "%{platform} पेज चुनें"
+    select_page_hint: इस अनुकूलन के लिए किस पेज पर पोस्ट करना है, चुनें।
+    add_facebook_title: Facebook पेज जोड़ें
+    add_facebook_hint: अपने Facebook पेज का URL या संख्यात्मक पेज ID पेस्ट करें।
+    edit_facebook_title: Facebook पेज संपादित करें
+    facebook_placeholder: https://facebook.com/81531376566572 या 81531376566572
+    add_instagram_title: Instagram अकाउंट जोड़ें
+    add_instagram_hint: अपने Instagram प्रोफ़ाइल का URL या हैंडल पेस्ट करें।
+    edit_instagram_title: Instagram अकाउंट संपादित करें
+    instagram_placeholder: https://instagram.com/yourhandle या @yourhandle
+  flash:
+    not_found: पेज नहीं मिला।
+    sign_in_required: जारी रखने के लिए कृपया साइन इन करें।
+    not_authorized: अधिकृत नहीं।
+    access_denied: पहुँच अस्वीकृत।
+    signed_in: "%{email} के रूप में साइन इन"
+    signed_out: साइन आउट हो गया
+    oauth_provider_hint: यह खाता %{provider} साइन-इन का उपयोग करता है। नीचे "%{provider}
+      से साइन इन करें" बटन का उपयोग करें, या खाता सेटिंग्स में पासवर्ड सेट करें।
+    invalid_credentials: अमान्य ईमेल या पासवर्ड।
+    confirm_email_first: कृपया पहले अपना ईमेल पुष्टि करें। एक नया पुष्टि ईमेल भेजा
+      गया है।
+    auth_failed: 'प्रमाणीकरण विफल: %{message}'
+    qr_login_invalid: 'यह लॉगिन लिंक अमान्य या समय-सीमा समाप्त है।'
+    invalid_confirmation_link: अमान्य या समाप्त पुष्टि लिंक।
+    email_confirmed: ईमेल पुष्टि हो गया! Dashi में आपका स्वागत है।
+    check_email_confirm: अपना खाता पुष्टि करने के लिए अपना ईमेल देखें।
+    business_updated: व्यवसाय अपडेट हो गया।
+    bulk_reviews_started: "बिना जवाब वाली समीक्षाओं का उत्तर पृष्ठभूमि में दिया जा रहा है..."
+    bulk_reviews_done: "पूरा हुआ! %{replied} समीक्षाओं का उत्तर दिया गया (%{skipped} छोड़ दिए गए)।"
+    default_page_set: डिफ़ॉल्ट पोस्टिंग पेज %{name} पर सेट किया गया।
+    now_monitoring: 'अब निगरानी में: %{name}।'
+    similar_post_exists: हाल ही में एक मिलती-जुलती पोस्ट बनाई गई थी, इसलिए हमने वही खोल दी।
+    marked_as_posted: पोस्ट किया गया के रूप में चिह्नित किया गया।
+    message_not_pending: संदेश स्वीकृति के लिए लंबित नहीं है।
+    message_not_failed: संदेश विफल नहीं हुआ।
+    retry_queued: पुनः भेजा जा रहा है...
+    response_approved: जवाब स्वीकृत और भेज दिया गया!
+    response_rejected: जवाब अस्वीकृत।
+    draft_requested: AI ड्राफ़्ट का अनुरोध किया गया। कुछ सेकंड में रिफ़्रेश करें।
+    reply_not_editable: जवाब केवल भेजने के बाद संपादित किया जा सकता है।
+    reply_updated: जवाब अपडेट हो गया!
+    reply_deleted: जवाब Google से हटा दिया गया।
+    draft_updated: ड्राफ़्ट अपडेट हो गया।
+    draft_feedback_received: प्रतिक्रिया के लिए धन्यवाद!
+    ai_redrafting: AI फिर से ड्राफ़्ट कर रहा है...
+    adapting_for: "%{platform} के लिए अनुकूलन हो रहा है..."
+    content_deleted: सामग्री हटा दी गई।
+    adaptation_updated: "%{platform} अनुकूलन अपडेट हो गया।"
+    business_ready: आपकी व्यवसाय प्रोफ़ाइल तैयार है!
+    ai_temporarily_unavailable: उच्च मांग के कारण AI अस्थायी रूप से अनुपलब्ध है। कृपया कुछ क्षणों में पुनः प्रयास करें।
+    facebook_connect_failed: Facebook कनेक्ट करने में विफल। कृपया पुनः प्रयास करें।
+    facebook_token_failed: Facebook कनेक्ट करने में विफल। टोकन अपग्रेड विफल रहा।
+    facebook_no_pages: Facebook कनेक्ट करने में विफल। कोई पेज नहीं मिला।
+    facebook_connected: Facebook कनेक्ट हो गया! %{count} पेज लिंक हुए।
+    facebook_disconnected: "%{count} Facebook कनेक्शन डिस्कनेक्ट हुए।"
+    instagram_connect_failed: Instagram कनेक्ट करने में विफल। कृपया पुनः प्रयास करें।
+    instagram_profile_failed: Instagram कनेक्ट करने में विफल। प्रोफ़ाइल प्राप्त नहीं
+      हो सकी।
+    instagram_connected: Instagram कनेक्ट हो गया! @%{username}
+    instagram_no_connection: कोई OAuth Instagram कनेक्शन नहीं मिला।
+    instagram_disconnected: Instagram डिस्कनेक्ट हो गया।
+    google_connect_failed: Google कनेक्ट करने में विफल। कृपया पुनः प्रयास करें।
+    google_no_locations: Google कनेक्ट करने में विफल। कोई स्थान नहीं मिला।
+    google_connected: Google Business Profile कनेक्ट हो गया!
+    google_session_expired: सत्र समाप्त हो गया। कृपया Google पुनः कनेक्ट करें।
+    google_location_not_found: स्थान नहीं मिला। कृपया पुनः प्रयास करें।
+    google_disconnected: "%{count} Google कनेक्शन डिस्कनेक्ट हुए।"
+    post_generating: आपकी पोस्ट जेनरेट हो रही है! आपको यहाँ प्रगति अपडेट दिखेंगे।
+    post_deleted: पोस्ट हटा दी गई।
+    post_regenerating: पोस्ट पुनः जेनरेट हो रही है...
+    post_not_ready: पोस्ट पुनः जेनरेशन के लिए तैयार नहीं है।
+    post_generating_for: "%{platform} के लिए पोस्ट जेनरेट हो रही है..."
+    caption_updated: कैप्शन अपडेट हो गया।
+    invalid_platform: अमान्य प्लेटफ़ॉर्म।
+    publish_in_progress: प्रकाशन पहले से जारी है। कृपया प्रतीक्षा करें।
+    publish_unsupported: सीधा प्रकाशन केवल Facebook और Instagram के लिए उपलब्ध है।
+    publish_no_oauth: सीधे प्रकाशन के लिए OAuth कनेक्शन आवश्यक है।
+    post_publishing: "%{platform} पर प्रकाशित हो रहा है..."
+  footer:
+    terms_of_service: सेवा की शर्तें
+    privacy_policy: गोपनीयता नीति
+    contact: संपर्क
+  kb_suggestions:
+    title: सुझाए गए ज्ञान आधार अपडेट
+    hint: AI ने आपके संपादित जवाबों में सुधार पाए हैं। अपने ज्ञान आधार को सटीक बनाए
+      रखने के लिए उनकी समीक्षा करें और लागू करें।
+    accept: लागू करें
+    reject: खारिज करें
+    accepted: ज्ञान आधार अपडेट लागू किया गया।
+    rejected: सुझाव खारिज किया गया।
+    accept_confirm: यह अपडेट अपने ज्ञान आधार में लागू करें?
+    expired_title: समय-सीमा पार सुझाव (%{count})
+    expired_hint: ये सुझाव समय पर स्वीकृत न होने के कारण समाप्त हो गए। आप अभी भी इन्हें
+      लागू कर सकते हैं।

@@ -1,0 +1,98 @@
+<div class="max-w-3xl mx-auto py-6 px-4 space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t("billing.title") %></h1>
+    <p class="text-sm opacity-60 mt-1"><%= t("billing.subtitle") %></p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title text-base"><%= t("billing.current_plan") %></h2>
+        <p class="text-3xl font-bold"><%= @business.plan_tier.titleize %></p>
+        <p class="text-sm opacity-60"><%= t("billing.subscription_status", status: @business.subscription_status.humanize) %></p>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title text-base"><%= t("billing.billing_period") %></h2>
+        <% range = @business.billing_period_range %>
+        <p class="text-sm"><%= l(range.begin.to_date, format: :long) %> - <%= l((range.end - 1.second).to_date, format: :long) %></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= t("billing.monthly_usage") %></h2>
+      <div class="space-y-4">
+        <% inbox_limit = @business.billing_display_limit(:inbox_response) %>
+        <% inbox_used = @business.billing_usage_count(:inbox_response) %>
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span><%= t("billing.inbox_responses") %></span>
+            <span><%= inbox_used %> / <%= billing_limit_label(inbox_limit) %></span>
+          </div>
+          <% if inbox_limit %>
+            <progress class="progress progress-primary w-full" value="<%= inbox_used %>" max="<%= inbox_limit %>"></progress>
+          <% end %>
+        </div>
+
+        <% content_limit = @business.billing_display_limit(:content_action) %>
+        <% content_used = @business.billing_usage_count(:content_action) %>
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span><%= t("billing.content_actions") %></span>
+            <span><%= content_used %> / <%= billing_limit_label(content_limit) %></span>
+          </div>
+          <% if content_limit %>
+            <progress class="progress progress-primary w-full" value="<%= content_used %>" max="<%= content_limit %>"></progress>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% unless @business.pro? %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title text-lg"><%= t("billing.pro_title") %></h2>
+        <p class="text-sm opacity-70"><%= t("billing.pro_description") %></p>
+        <%= button_to t("billing.upgrade_to_pro"),
+              checkout_billing_path,
+              method: :post,
+              class: "btn btn-primary w-fit",
+              form: { data: { turbo: false } } %>
+      </div>
+    </div>
+
+    <% if admin_impersonating? %>
+      <div class="card bg-warning/10 border border-warning/30 shadow-sm">
+        <div class="card-body">
+          <div class="badge badge-warning w-fit"><%= billing_text("smoke_test.badge") %></div>
+          <h2 class="card-title text-lg"><%= billing_text("smoke_test.title") %></h2>
+          <p class="text-sm opacity-70"><%= billing_text("smoke_test.description") %></p>
+          <%= button_to billing_text("smoke_test.cta"),
+                smoke_test_checkout_billing_path,
+                method: :post,
+                class: "btn btn-warning w-fit",
+                form: { data: { turbo: false } } %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if @business.stripe_customer_id.present? %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title text-lg"><%= t("billing.portal_title") %></h2>
+        <p class="text-sm opacity-70"><%= t("billing.portal_description") %></p>
+        <%= button_to t("billing.manage_billing"),
+              portal_billing_path,
+              method: :post,
+              class: "btn btn-outline w-fit",
+              form: { data: { turbo: false } } %>
+      </div>
+    </div>
+  <% end %>
+</div>

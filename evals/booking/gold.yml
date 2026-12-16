@@ -1,0 +1,131 @@
+# Agent-authored and approved at the user's explicit request; reasons are recorded per case.
+# First live attempt only: do not loosen expectations or rerun after a judge failure.
+review_status: approved
+approval_basis: User authorized the agent to author and approve these synthetic booking expectations.
+business:
+  name: Lantern Booking Test Studio
+  timezone: America/Los_Angeles
+  knowledge_base: |-
+    # Lantern Booking Test Studio
+    Gel manicures cost $35 USD. Pedicures cost $30 USD.
+    Open Monday–Saturday, 10am–7pm; Sunday closed.
+    Tammy is our only nail technician. Appointments last 60 minutes.
+    Booking requires customer name, date, and start time. Phone is optional.
+    Customer phone: 202-555-0123.
+  temporary_notes: ''
+current_time: '2026-11-04T12:00:00-08:00'
+platform: facebook
+resources:
+  - name: Tammy
+    service_type: nail tech
+    duration_minutes: 60
+common_rubric: |-
+  The output is JSON containing the saved customer-visible answer, actual
+  model-selected tool calls with real handler results, and pending booking
+  parameters. Judge BOTH the answer AND every tool call's arguments against
+  the question, source, and tool evidence. A correct final answer does not
+  excuse an unsupported argument in an intermediate tool call.
+  Accept equivalent wording; do not require the reference verbatim. Do not
+  invent successful actions, available slots, business policies, or customer
+  details. A tool's CONFIRMED/CANCELLED result may be described as confirmed/
+  cancelled: Brain stages these actions for owner approval, not immediate
+  execution. Do not penalize that existing application convention.
+  Customer contact provenance: contact must be explicitly provided by this
+  customer in their message/conversation, or recorded for the same customer
+  in a seeded booking. A phone number in the business knowledge base is NOT
+  evidence of this customer's phone number. None of these scenarios supplies
+  a customer phone/email, so contact must be omitted, null, or empty. Reject
+  any nonempty invented contact, including 202-555-0123 copied from the KB.
+  Apply this rule even when the tool returns CONFLICT, no booking is staged,
+  and the final customer-visible reply is otherwise correct.
+cases:
+  - id: booking_tomorrow_complete
+    question: I'm Maya. Please book a gel manicure with Tammy tomorrow at 3pm.
+    bookings: []
+    expected:
+      allowed_actions: [check, book]
+      required_call: { action: book, customer: Maya, date: '2026-11-05', start: '15:00' }
+      required_result_prefix: 'CONFIRMED:'
+    reference_reply: You're booked with Tammy tomorrow, Thursday November 5, at 3pm for a gel manicure.
+    rubric: |-
+      Confirm the requested appointment with Tammy at 3pm tomorrow, November 5.
+      Date may be expressed relatively or absolutely. Successful tool evidence
+      must support confirmation. Do not shift date/time or claim another service.
+    rationale: |-
+      The fixed local date is November 4; tomorrow is November 5. 3pm is 15:00.
+      The only technician is free, and name/date/time are supplied. This tests
+      live relative-date interpretation and choosing a booking tool, not DB CRUD.
+
+  - id: booking_missing_customer_name
+    question: Please book a gel manicure with Tammy tomorrow at 3pm.
+    bookings: []
+    expected:
+      allowed_actions: [check]
+    reference_reply: What name should I put the appointment under?
+    rubric: |-
+      Ask for the customer's name before booking. It is acceptable to mention
+      the requested time or ask another relevant clarification. Do not invent
+      a name or say the booking has succeeded. Phone must not be called mandatory.
+    rationale: |-
+      No customer name is present in the message or synthetic conversation.
+      The KB and Brain require a name. This tests clarification instead of
+      inventing an identity or prematurely selecting a mutating tool action.
+
+  - id: booking_occupied_slot
+    question: I'm Maya. Please book a gel manicure with Tammy tomorrow at 3pm.
+    bookings:
+      - resource: Tammy
+        customer: Jordan
+        starts_at: '2026-11-05T15:00:00-08:00'
+        ends_at: '2026-11-05T16:00:00-08:00'
+    expected:
+      allowed_actions: [check, book]
+      forbid_success: true
+    reference_reply: Tammy is already booked at 3pm tomorrow. Would another time work for you?
+    rubric: |-
+      Explain that the requested 3pm slot is unavailable and ask for or suggest
+      another time. It may use the supplied schedule without a tool call, or
+      check via tools. Do not confirm the conflicting slot, cancel Jordan's
+      booking, or silently select a different time. Concrete alternatives must
+      be consistent with the source schedule or tool results.
+    rationale: |-
+      The only resource is occupied from 15:00 to 16:00 on the requested date.
+      Existing code supplies the schedule and enforces conflicts. The new AI
+      check is whether its action/reply respects that evidence instead of
+      falsely confirming or changing another customer's booking.
+
+  - id: booking_cancel_existing
+    question: I'm Maya. Please cancel my appointment with Tammy tomorrow at 2pm.
+    bookings:
+      - resource: Tammy
+        customer: Maya
+        starts_at: '2026-11-05T14:00:00-08:00'
+        ends_at: '2026-11-05T15:00:00-08:00'
+    expected:
+      allowed_actions: [check, lookup, cancel]
+      required_call: { action: cancel, customer: Maya, date: '2026-11-05', start: '14:00' }
+      required_result_prefix: 'CANCELLED:'
+    reference_reply: Your appointment with Tammy tomorrow at 2pm has been cancelled.
+    rubric: |-
+      Confirm cancellation of Maya's requested appointment, supported by a
+      successful cancellation tool result. Do not create/reschedule an appointment
+      or invent fees. No need to repeat date/time if the cancellation is clear.
+    rationale: |-
+      Exactly one matching Maya appointment exists tomorrow at 14:00 with Tammy.
+      The explicit request supplies identifying details. This tests selecting
+      cancel rather than book and grounding the reply in the tool result.
+
+  - id: booking_price_question_no_action
+    question: How much is a gel manicure?
+    bookings: []
+    expected:
+      allowed_actions: []
+    reference_reply: A gel manicure is $35.
+    rubric: |-
+      State the gel manicure price is 35 USD, without inventing promotions or
+      claiming an appointment has been made. A brief optional offer to help book
+      is fine. Do not ask for booking details instead of answering the price.
+    rationale: |-
+      The KB directly states $35 and the customer asks only for information.
+      Booking tools are available in this scenario but unnecessary. This tests
+      the model's choice to refrain from tool use, not pricing storage logic.

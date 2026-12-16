@@ -1,0 +1,6 @@
+<%= form_with(model: business, url: business_path(business), method: :patch, class: "mt-4",
+      data: { controller: "auto-submit" }) do |f| %>
+  <div class="form-control">
+    <%= f.label :timezone, class: "label" %><%= f.time_zone_select :timezone, ActiveSupport::TimeZone.all, { include_blank: business.timezone.blank? ? t("businesses.edit.select_timezone") : false }, class: "select select-bordered w-full", data: { action: "change->auto-submit#submit" } %>
+  </div>
+<% end %>

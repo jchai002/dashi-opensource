@@ -1,0 +1,7 @@
+<% if business.knowledge_base.present? %>
+  <div class="prose prose-sm max-w-none">
+    <%= render_markdown(business.knowledge_base) %>
+  </div>
+<% else %>
+  <p class="text-sm opacity-40 italic"><%= t("business_assistant.show.kb_empty") %></p>
+<% end %>

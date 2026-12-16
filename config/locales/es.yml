@@ -1,0 +1,902 @@
+---
+es:
+  shared:
+    notification_banner: "Las notificaciones no están configuradas — no recibirás alertas cuando los clientes te escriban."
+    notification_banner_link: "Configurar ahora"
+
+  common:
+    app_name: Dashi
+    you: Tú
+    websites_crawled:
+      one: 1 sitio web rastreado
+      other: "%{count} sitios web rastreados"
+    documents_uploaded:
+      one: 1 documento subido
+      other: "%{count} documentos subidos"
+    back: Volver
+    cancel: Cancelar
+    save: Guardar
+    edit: Editar
+    delete: Eliminar
+    details: Detalles
+    connect: Conectar
+    disconnect: Desconectar
+    regenerate: Regenerar
+    retry: Reintentar
+    not_connected: No conectado
+    selected: seleccionados
+    ai_draft: Borrador IA
+    posting_to: 'Publicando en:'
+    no_page_added: No se ha agregado página de %{platform}.
+    no_oauth_hint: Conecta %{platform} vía OAuth para habilitar la publicación directa.
+      Usa "Publicar vía navegador" en su lugar.
+    publishing_to: Publicando en %{platform}...
+    view_post: Ver publicación
+    posted_at: 'Publicado:'
+    post_via_browser: Publicar vía navegador
+    mark_as_posted: Marcar como publicado
+    mark_as_posted_confirm: Márcalo como publicado solo después de publicarlo correctamente en la plataforma.
+    confirm: Confirmar
+    error: Algo salió mal. Por favor, inténtalo de nuevo.
+    facebook_page: Página de Facebook
+    facebook_messenger: Facebook Messenger
+    sending: Enviando...
+    sent_to_extension: "¡Enviado a la extensión!"
+    crawling_website: Rastreando sitio web...
+    processing_files: "Procesando archivos..."
+    send_failed_retry: Error al enviar. Haz clic para reintentar.
+    files_skipped: "%{count} archivo(s) omitido(s) — tipo no compatible. Aceptados:
+      PDF, Word, Excel, CSV, TXT, Markdown."
+    more_files: "+%{count} archivo(s) más"
+    extension_not_configured: ID de extensión no configurado.
+    chrome_not_available: Extensión de Chrome no disponible.
+    extension_not_responding: La extensión no responde.
+    knowledge_base: Base de Conocimiento del Negocio
+    unlimited: Ilimitado
+    upload: Subir
+    tos_agreement_html: "Al usar Dashi, aceptas nuestros %{tos_link}."
+  activerecord:
+    attributes:
+      business:
+        name: Nombre del Negocio
+        owner_name: Nombre del Propietario
+        timezone: Zona Horaria
+        preferred_language: Idioma de Notificaciones
+        notification_channel: Canal de Notificaciones
+        notification_address: Número de Notificaciones
+        knowledge_base: Base de Conocimiento del Negocio
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: debe ser una imagen JPEG, PNG, WebP o GIF
+              file_size: es demasiado grande (máximo %{max})
+  statuses:
+    pending: Pendiente
+    pending_draft: Borrador Pendiente
+    pending_approval: Aprobación Pendiente
+    approved: Aprobado
+    rejected: Rechazado
+    expired: Expirado
+    sent: Enviado
+    revising: Revisando
+    parsing: Analizando
+    parsed: Analizado
+    failed: Fallido
+    adapting: Adaptando
+    ready: Listo
+    posted: Publicado
+    publishing: Publicando
+    active: Activo
+    archived: Archivado
+    analyzing: Analizando
+    planning: Planificando
+    draft_failed: "Borrador fallido"
+    send_failed: "Envío fallido"
+    no_response: "No requiere respuesta"
+    rendering: Renderizando
+    unprocessed: En cola
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: Inglés
+    zh_CN: Chino Simplificado
+    zh_TW: Chino Tradicional
+    vi: Vietnamita
+    ko: Coreano
+    es: Español
+    ja: Japonés
+    ar: Árabe
+    hi: Hindi
+    gu: Gujarati
+    pa: Punyabí
+    pt: Portugués
+    fr: Francés
+    ru: Ruso
+    fa: Persa
+    ur: Urdu
+    th: Tailandés
+    tl: Tagalo
+    sr: Serbio
+  conversation_types:
+    dm: MD
+    comment: Comentario
+    review: Reseña
+  post_types:
+    text: Texto
+    image: Imagen
+    video: Vídeo
+  dropzone:
+    drop_photos_here: Arrastra fotos aquí
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    reply_delivery_unknown: "La entrega de tu respuesta a %{customer_name} en %{platform} es incierta. Comprueba la plataforma para evitar duplicados. Los reintentos automáticos están pausados."
+    reply_delivery_failed: "%{platform} rechazó tu respuesta a %{customer_name}. Revisa la conexión y el texto antes de reintentar."
+    booking_commit_failed: "No se pudieron aplicar los cambios de reserva de %{customer_name}. No se envió confirmación. Revisa la cita y el borrador antes de reintentar."
+    booking_delivery_failed: "Los cambios de reserva de %{customer_name} siguen guardados, pero %{platform} rechazó la confirmación. Revisa la conexión y reintenta el envío."
+    booking_delivery_unknown: "Los cambios de reserva de %{customer_name} siguen guardados. La entrega de la confirmación en %{platform} es incierta. Comprueba la plataforma para evitar duplicados. Los reintentos automáticos están pausados."
+    send_failed: No se pudo enviar tu respuesta a %{customer_name} en %{platform}
+      después de varios intentos.
+    send_failed_instructions: Responde 1 para reintentar, o 2 para cancelar.
+    new_message: |-
+      Nuevo mensaje de cliente recibido para tu cuenta de %{platform}.
+
+      De %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      Nuevo comentario en tu publicación de %{platform}.
+
+      De %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      Respuesta sugerida:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 mensaje
+      other: "%{count} mensajes"
+    pending_reviews:
+      one: 1 reseña
+      other: "%{count} reseñas"
+    pending_comments:
+      one: 1 comentario
+      other: "%{count} comentarios"
+    pending_waiting: "+%{items} en espera"
+    instructions: Responde 1 para enviar, 2 para omitir, o escribe una respuesta para
+      editar el borrador.
+    auto_replied: "Dashi respondió automáticamente a un mensaje en tu cuenta de %{platform}.\n\n%{customer_name} dijo:\n\"%{customer_message}\"\n\nDashi respondió con:\n\"%{reply}\""
+
+  bookings:
+    upcoming: Próximas reservas
+    no_bookings: No hay reservas próximas
+    time: Hora
+    resource: Recurso
+    customer: Cliente
+    contact: Contacto
+    notes: Notas
+    unassigned: Sin asignar
+    view_all: "Ver todo"
+    page_subtitle: "Todas las reservas próximas gestionadas por Dashi"
+
+  sms:
+    rejected: Omitido. Revisa tus redes sociales si deseas responder manualmente.
+    kb_suggestion: |-
+      Dashi notó que corregiste un dato en tu última respuesta:
+      "%{suggestion}"
+
+      ¿Debo actualizar tu base de conocimiento?
+      1 = Sí
+      2 = No
+    kb_updated: '¡Listo! Tu base de conocimiento ha sido actualizada con: "%{fact}"'
+    kb_temp_suggestion: "Dashi detectó una situación temporal en tu última respuesta:\n\"%{suggestion}\"\n\n¿Debo agregarla a tus notas temporales?\n1 = Sí\n2 = No"
+    kb_temp_updated: "¡Listo! Nota temporal agregada: \"%{fact}\""
+    booking_confirmed: "Reserva confirmada: %{customer} con %{resource} el %{date} a las %{time}."
+    booking_conflict: "No se pudo confirmar la reserva de %{customer} a las %{time} — conflicto de horario. Revisa tu panel."
+    resource_voided: "'%{name}' fue eliminado de tu base de conocimiento pero tiene %{count} reserva(s) próxima(s). Reasigna o cancela desde tu panel."
+  telegram:
+    btn_approve: Aprobar y Enviar
+    btn_reject: Omitir
+    btn_kb_yes: Sí
+    btn_kb_no: 'No'
+    kb_suggestion: |-
+      Dashi notó que corregiste un dato en tu última respuesta:
+      "%{suggestion}"
+
+      ¿Debo actualizar tu base de conocimiento?
+    kb_accepted: "¡Listo! Tu base de conocimiento ha sido actualizada."
+    kb_temp_suggestion: "Dashi detectó una situación temporal en tu última respuesta:\n\"%{suggestion}\"\n\n¿Debo agregarla a tus notas temporales?"
+    kb_temp_accepted: "¡Listo! Nota temporal agregada."
+    kb_rejected: Entendido, no se hicieron cambios.
+    linked_success: "¡Conectado a %{business_name}! Recibirás notificaciones de borradores
+      aquí."
+    approved: "¡Enviado!"
+    rejected: Omitido.
+    btn_retry: Reintentar
+    btn_dismiss: Cancelar
+    retrying: Reintentando...
+    dismissed: Cancelado.
+    revision_received: Recibido, revisando el borrador...
+    instructions: Toca un botón abajo, o escribe una respuesta para editar el borrador.
+    notification_expired: "Esta notificación ha expirado."
+    suggestion_expired: "Esta sugerencia ha expirado."
+  navbar:
+    dashboard: Panel
+    businesses: Negocios
+    conversations: Conversaciones
+    posts_menu: Publicaciones
+    cross_posts: Publicaciones Cruzadas
+    posts: Publicaciones Generadas
+    media: Medios
+    bookings: Reservas
+    business_settings: Configuración del Negocio
+    account_settings: Configuración de Cuenta
+    sign_out: Cerrar sesión
+    admin: Administrador
+    settings: Configuración
+    language: Idioma
+  sessions:
+    new:
+      tagline: Tu embajador en redes sociales
+      email: Correo electrónico
+      password: Contraseña
+      sign_in: Iniciar sesión
+      or: O
+      sign_in_google: Iniciar sesión con Google
+      no_account: "¿No tienes una cuenta?"
+      sign_up: Registrarse
+      forgot_password: "¿Olvidaste tu contraseña?"
+  password_resets:
+    new:
+      title: Olvidé mi Contraseña
+      instructions: Ingresa tu correo electrónico y te enviaremos un enlace para restablecer
+        tu contraseña.
+      submit: Enviar Enlace de Restablecimiento
+      back_to_login: Volver al inicio de sesión
+    create:
+      check_email: Si existe una cuenta con ese correo, te hemos enviado un enlace
+        para restablecer tu contraseña.
+      use_oauth: Esa cuenta usa inicio de sesión con %{provider}. Intenta iniciar
+        sesión con %{provider}.
+    edit:
+      title: Restablecer Contraseña
+      invalid_token: Este enlace de restablecimiento es inválido o ha expirado. Por
+        favor solicita uno nuevo.
+      submit: Restablecer Contraseña
+    update:
+      success: Contraseña restablecida correctamente. Ya has iniciado sesión.
+  registrations:
+    new:
+      tagline: Crea tu cuenta para comenzar.
+      name: Nombre
+      email: Correo electrónico
+      password: Contraseña
+      confirm_password: Confirmar Contraseña
+      sign_up: Registrarse
+      have_account: "¿Ya tienes una cuenta?"
+      sign_in: Iniciar sesión
+  account:
+    edit:
+      title: Configuración de Cuenta
+      change_password: Cambiar Contraseña
+      set_password: Establecer Contraseña
+      set_password_hint: Agrega una contraseña para que también puedas iniciar sesión
+        con tu correo electrónico.
+      current_password: Contraseña Actual
+      current_password_incorrect: La contraseña actual es incorrecta.
+      new_password: Nueva Contraseña
+      confirm_password: Confirmar Contraseña
+      update_password: Actualizar Contraseña
+      password_blank: La nueva contraseña no puede estar en blanco.
+      password_too_short: La nueva contraseña debe tener al menos 8 caracteres.
+      password_mismatch: La confirmación de contraseña no coincide.
+      password_updated: Contraseña actualizada.
+      change_email: Cambiar Correo Electrónico
+      current_email: Correo electrónico actual
+      new_email: Nuevo Correo Electrónico
+      update_email: Actualizar Correo Electrónico
+      email_blank: El correo electrónico no puede estar en blanco.
+      email_same: Ese ya es tu correo electrónico actual.
+      email_taken: Ese correo electrónico ya está en uso.
+      email_confirmation_sent: Correo de confirmación enviado a %{email}. Revisa tu
+        bandeja de entrada.
+      email_pending: Confirmación pendiente para %{email}. Revisa tu bandeja de entrada.
+      email_changed: Correo electrónico actualizado correctamente.
+      delete_account: Eliminar Cuenta
+      delete_warning: Esto eliminará permanentemente tu cuenta, negocio y todos los
+        datos asociados. Esta acción no se puede deshacer.
+      delete_confirm: "¿Estás seguro? Esto eliminará permanentemente tu cuenta y todos
+        los datos."
+      delete_password_incorrect: La contraseña es incorrecta.
+      account_deleted: Tu cuenta ha sido eliminada.
+      admin_email_locked: El correo del administrador no se puede cambiar.
+  billing:
+    title: Uso y facturación
+    subtitle: Administra tu plan y uso mensual de IA.
+    manage_billing: Administrar facturación
+    account_summary: "Plan actual: %{plan}"
+    current_plan: Plan actual
+    subscription_status: "Estado: %{status}"
+    billing_period: Período de facturación
+    monthly_usage: Uso mensual
+    inbox_responses: Respuestas de IA en bandeja
+    content_actions: Acciones de contenido de IA
+    pro_title: Actualizar a Pro
+    pro_description: Obtén respuestas de IA ilimitadas, 100 acciones de contenido de IA al mes y herramientas completas de publicación.
+    upgrade_to_pro: Actualizar a Pro
+    already_pro: Ya estás en Pro.
+    portal_title: Administrar suscripción
+    portal_description: Actualiza tu método de pago, consulta facturas o cancela tu suscripción en Stripe.
+    checkout_success: El pago de Stripe se completó. Tu plan se actualizará pronto.
+    errors:
+      business_required: Crea un perfil de negocio antes de administrar la facturación.
+      stripe_not_configured: Stripe aún no está configurado. Agrega primero tus claves de Stripe y el ID de precio.
+      checkout_failed: No se pudo iniciar el pago de Stripe. Inténtalo de nuevo.
+      portal_not_available: La facturación de Stripe aún no está disponible para esta cuenta.
+      portal_failed: No se pudo abrir la administración de facturación de Stripe. Inténtalo de nuevo.
+    limit_exceeded:
+      default: Has alcanzado tu límite mensual de uso de IA.
+      inbox_response: Has alcanzado tu límite mensual de respuestas de IA. Actualiza a Pro o pide a soporte que ajuste tu límite.
+      content_action: Has alcanzado tu límite mensual de acciones de contenido de IA. Actualiza o pide a soporte más acciones de contenido.
+    upsell:
+      badge: Límite mensual alcanzado
+      title:
+        default: Has usado el límite de IA de este mes
+        inbox_response: Has usado las 50 respuestas de IA gratis
+        content_action: Has usado las 5 creaciones de publicaciones gratis
+      body:
+        default: Actualiza a Pro para que Dashi siga trabajando cuando tu negocio esté ocupado.
+        inbox_response: Pro mantiene las respuestas de IA para mensajes, comentarios y reseñas sin límite mensual.
+        content_action: Pro incluye 100 creaciones de publicaciones y acciones de republicación al mes.
+      usage_label: Uso de este mes
+      benefits:
+        inbox: Respuestas de IA ilimitadas
+        content: 100 creaciones de publicaciones y republicaciones de IA al mes
+        publishing: Herramientas completas de publicación para cuentas sociales conectadas
+      secondary_cta: Ver uso
+  businesses:
+    index:
+      title: Negocios
+      conversations:
+        one: "%{count} conversación"
+        other: "%{count} conversaciones"
+    show:
+      owner: 'Propietario:'
+      language: 'Idioma:'
+      channel: 'Canal:'
+      notification_channel: 'Canal de notificación:'
+      phone: 'Teléfono:'
+      notification_number: 'Número de notificación:'
+      timezone: 'Zona horaria:'
+      daily_remaining: 'Uso Diario de IA Restante:'
+      inbox_usage: 'Respuestas de IA:'
+      content_usage: 'Acciones de contenido de IA:'
+      edit_with_ai: Editar con IA
+      kb_empty: Tu base de conocimiento del negocio está vacía. Dashi la necesita
+        para responder a los clientes.
+      platform_connections: Conexiones de Plataformas
+      instagram_dms: Mensajes Directos de Instagram
+      connected: Conectado
+      disconnect_instagram: "¿Desconectar Instagram?"
+      instagram_connect_prompt: Conecta tu cuenta profesional de Instagram (Negocio
+        o Creador).
+      connect_instagram: Conectar Instagram
+      google_business: Perfil de Google Business
+      disconnect_google: "¿Desconectar Google Business Profile?"
+      connect_google: Conectar Google
+      messages: Mensajes
+      google_reviews: Reseñas de Google
+      no_messages: Aún no hay mensajes.
+      platform_connections_subtitle: Conecta tus plataformas sociales para que Dashi
+        pueda recibir y responder los mensajes de tus clientes.
+      comments: Comentarios
+      no_comments: Aún no hay comentarios.
+      no_reviews: Aún no se han importado reseñas. Las reseñas se obtienen automáticamente
+        cada 15 minutos.
+      connect_google_reviews: Conecta Google Business Profile para ver las reseñas.
+      reply_all_reviews:
+        one: Responder a 1 reseña sin contestar
+        other: Responder a %{count} reseñas sin contestar
+      bulk_reply_confirm: Esto redactará y publicará respuestas a todas las reseñas sin contestar automáticamente. Cada respuesta se envía sin pedir tu aprobación. Esto puede tardar unos minutos. ¿Continuar?
+      recent_activity: Actividad Reciente
+    edit:
+      title: Editar %{name}
+      business_info: Información del Negocio
+      notifications: Notificaciones
+      contact_details: Datos de Contacto
+      channel_needs_sms: Las notificaciones no se enviarán — agrega un número de SMS en Datos de Contacto a continuación.
+      channel_needs_whatsapp: Las notificaciones no se enviarán — agrega un número de WhatsApp en Datos de Contacto a continuación.
+      channel_needs_telegram: Las notificaciones no se enviarán — vincula Telegram en Datos de Contacto a continuación.
+      notification_language: Idioma de Notificaciones
+      notification_channel: Canal de Notificaciones
+      sms_number: Número de SMS
+      whatsapp_number: Número de WhatsApp
+      telegram_status: Estado de Telegram
+      telegram_linked: Vinculado
+      telegram_not_linked: No vinculado
+      telegram_relink: Vincular Telegram
+      telegram_unlink: Desvincular
+      telegram_unlink_confirm: "¿Desvincular esta cuenta de Telegram? Puedes vincular
+        otra después."
+      telegram_unlinked: Cuenta de Telegram desvinculada.
+      telegram_channel_warning: "¡Las notificaciones no se enviarán hasta que Telegram
+        esté vinculado!"
+      telegram_unlink_disabled_tip: Cambia el canal de notificaciones antes de desvincular
+      telegram_unlink_blocked: No se puede desvincular Telegram mientras sea tu canal
+        de notificaciones activo.
+      sms_channel_warning: "¡Las notificaciones no se enviarán sin un número de SMS!"
+      sms_us_only_warning: Las notificaciones por SMS solo están disponibles para números de teléfono de EE. UU. (+1). Use WhatsApp o Telegram para números internacionales.
+      whatsapp_channel_warning: "¡Las notificaciones no se enviarán sin un número
+        de WhatsApp!"
+      phone_format_hint: Ingresa un número de teléfono válido con código de país (ej.
+        +1 555 123 4567)
+      notifications_enabled: Notificaciones push
+      notifications_enabled_hint: Recibe alertas por SMS, WhatsApp o Telegram cuando un borrador necesite tu aprobación.
+      notifications_off_warning: Las notificaciones están desactivadas. Algunas actividades necesitan tu aprobación — revisa el panel regularmente o vuelve a activar las notificaciones.
+      auto_reply: Respuesta Automática IA
+      auto_reply_hint: Cuando está activado, Dashi enviará automáticamente las respuestas
+        redactadas por IA sin esperar tu aprobación.
+      auto_reply_facebook: Responder automáticamente a mensajes de Facebook
+      auto_reply_instagram: Responder automáticamente a mensajes de Instagram
+      auto_reply_google: Responder automáticamente a reseñas de Google
+      require_booking_approval: Requerir aprobación para reservas
+      require_booking_approval_hint: Cuando está activado, Dashi siempre pedirá tu aprobación antes de confirmar una reserva — incluso si la respuesta automática está activada.
+      temporary_notes: Notas Temporales
+      temporary_notes_hint: Situaciones temporales (agotado, reservas completas, cierres temporales). Estas notas tienen prioridad sobre tu Base de Conocimiento cuando la IA responde a los clientes. Elimínalas cuando ya no apliquen.
+      temporary_notes_placeholder: "- Cangrejo rey agotado hasta el 31 de marzo\n- Reservas completas el 23 de marzo\n- Cerrado por renovación del 25 al 28 de marzo"
+      clear_temporary_notes: Borrar todo
+      clear_temporary_notes_confirm: "¿Eliminar todas las notas temporales?"
+      social_pages: Páginas de Redes Sociales
+      social_pages_hint: Agrega tus páginas de Facebook y cuentas de Instagram para
+        publicaciones cruzadas. Las páginas agregadas vía OAuth pueden publicar directamente.
+      facebook_pages: Páginas de Facebook
+      instagram_accounts: Cuentas de Instagram
+      select_timezone: "-- Seleccionar zona horaria --"
+      message_consent: Al guardar tu número de teléfono, aceptas recibir mensajes
+        SMS o WhatsApp de Dashi, incluidas notificaciones de respuestas redactadas
+        por IA. Pueden aplicarse tarifas de mensajes y datos. Puedes cancelar en cualquier
+        momento eliminando tu número.
+      auto_reply_off: Desactivado
+      auto_reply_off_hint: Siempre enviar borradores para tu aprobación antes de responder.
+      auto_reply_confident: Cuando esté seguro
+      auto_reply_confident_hint: Responder automáticamente cuando la IA esté segura.
+        Preguntarte primero cuando no esté segura o la respuesta no esté en tu base
+        de conocimiento.
+      auto_reply_all: Siempre
+      auto_reply_all_hint: Responder automáticamente a todos los mensajes sin preguntar.
+        Aún puedes revisar las respuestas enviadas en el panel.
+  conversations:
+    index:
+      title: Conversaciones
+      subtitle: Historial completo de conversaciones entre tú y tus clientes.
+      customer: Cliente
+      business: Negocio
+      platform: Plataforma
+      status: Estado
+      messages: Mensajes
+      last_activity: Última Actividad
+      no_conversations: Aún no hay conversaciones.
+      unknown: Desconocido
+    show:
+      owner_edit: Edición del Propietario
+  cross_posts:
+    index:
+      title: Publicaciones Cruzadas
+      subtitle: Publicaciones importadas que se pueden republicar en otras plataformas
+        sociales.
+      empty: Aún no se ha importado contenido.
+      empty_hint: Usa la extensión Dashi Content Bridge para importar tus publicaciones.
+      extension_required: Dashi Content Bridge no detectado
+      extension_hint: Instala la extensión de Chrome para habilitar la función "Publicar
+        vía navegador" para tus publicaciones en redes sociales.
+      install_extension: Instalar Extensión
+    show:
+      delete_confirm: "¿Eliminar este contenido y todas sus adaptaciones?"
+      status: 'Estado:'
+      type: 'Tipo:'
+      platform: 'Plataforma:'
+      source: 'Fuente:'
+      original_post: Publicación original
+      parsed_content: Contenido Analizado
+      author: 'Autor:'
+      parsing: Analizando contenido...
+      parse_failed: El análisis falló. Puedes reintentar desde la API.
+      media: Medios
+      no_media: Sin medios adjuntos.
+      adaptations: Adaptaciones
+      no_adaptations: Aún no hay adaptaciones. Usa los botones de arriba para generar
+        adaptaciones.
+    item_card:
+      importing: Importando
+      processing: Procesando contenido de %{platform}...
+      untitled: Sin título
+      failed: Fallido
+      parsed: Analizado
+      no_adaptations: Sin adaptaciones
+    facebook_card:
+      active_page: 'Página activa:'
+      active_page_hint: Dashi monitorea y responde a los mensajes enviados a esta
+        página
+      disconnect_confirm: "¿Desconectar Facebook? Esto también desconectará Instagram."
+      connect_facebook: Conectar Facebook
+      page_id: ID de Página
+    adaptation_card:
+      tiktok_video_only: TikTok solo admite publicaciones de video.
+      adapting: Adaptando para %{platform}...
+      reel_title: Título del Reel
+      your_edit: Tu Edición
+      not_connected: No hay cuenta de %{platform} conectada.
+      adapt_to_english: Adaptar al inglés
+      post_to: Publicar en %{platform}
+      edit_text: Editar texto adaptado
+    publish:
+      not_ready: La adaptación no está lista para publicar.
+      started: Publicando en %{platform}...
+  media_items:
+    index:
+      title: Biblioteca de Medios
+      subtitle: Sube fotos aquí para usarlas al crear publicaciones generadas.
+      upload_label: Subir Fotos
+      upload_hint: Las fotos duplicadas se omiten automáticamente.
+      empty: Aún no hay fotos.
+      empty_hint: Sube fotos para crear tu biblioteca de medios.
+      clear_selection: Limpiar
+      confirm_bulk_delete: "¿Eliminar estas fotos? Esto no se puede deshacer."
+      previous: Anterior
+      next: Siguiente
+    item_card:
+      analyzed: Analizado
+      used:
+        one: Usado %{count} vez
+        other: Usado %{count} veces
+      posted:
+        one: Publicado %{count} vez
+        other: Publicado %{count} veces
+      delete_confirm: "¿Eliminar esta foto de tu biblioteca?"
+    flash:
+      uploaded:
+        one: "%{count} foto subida."
+        other: "%{count} fotos subidas."
+      duplicates_skipped:
+        one: "%{count} duplicado omitido."
+        other: "%{count} duplicados omitidos."
+      deleted: Foto eliminada.
+      bulk_deleted:
+        one: "%{count} foto eliminada."
+        other: "%{count} fotos eliminadas."
+      no_files: Por favor selecciona al menos un archivo.
+      no_selection: No hay fotos seleccionadas.
+      upload_errors:
+        one: "%{count} archivo no pasó la validación."
+        other: "%{count} archivos no pasaron la validación."
+  generated_posts:
+    index:
+      title: Posts Generados
+      subtitle: Publicaciones generadas por IA creadas a partir de tus fotos.
+      new_post: Nueva Publicación
+      create_title: Crear
+      quick_video: Video Rápido
+      quick_photo: Foto Rápida
+      custom_post: Publicación Personalizada
+      your_posts: Tus Posts
+      empty: Aún no hay publicaciones.
+      empty_hint: Sube fotos para generar contenido con IA.
+    new:
+      title: Nueva Publicación
+      title_label: Título (opcional)
+      title_placeholder: Dale un nombre a tu publicación...
+      content_type: Tipo de Contenido
+      content_types:
+        slideshow: Video de Presentación
+        photo_post: Publicación de Fotos
+        ai_video: Video con IA
+      platform: Plataforma Destino
+      select_photos: Fotos
+      upload_auto_save: Las fotos subidas se guardan en tu biblioteca de medios y
+        se seleccionan automáticamente.
+      uploaded_message: foto(s) subida(s).
+      upload_limit_message: "Solo se pueden subir las primeras 8 imágenes a la vez."
+      duplicates_skipped: duplicado(s) ya en tu biblioteca — omitido(s).
+      or_pick_existing: 'O elige de tu biblioteca:'
+      photos_hint: Para videos de presentación, 5-20 fotos funciona mejor — la IA
+        elegirá las mejores. Las publicaciones de fotos pueden ser de cualquier cantidad.
+      load_more: Cargar más
+      no_media: Aún no hay fotos en tu biblioteca. Sube algunas arriba.
+      prompt_label: Instrucciones Personalizadas (opcional)
+      prompt_placeholder: ej. Enfócate en nuestros nuevos platillos, usa un ambiente
+        cálido y acogedor...
+      prompt_hint: Si se proporcionan, la IA las usará para guiar el contenido. Si
+        se deja en blanco, la IA decide todo por su cuenta.
+      generate: Generar Publicación
+    errors:
+      photos_required: Por favor selecciona al menos una foto.
+      no_media: Aún no hay fotos en tu biblioteca de medios. Sube algunas primero.
+      tiktok_no_photo_post: TikTok no admite publicaciones de fotos. Por favor elige
+        presentación en su lugar.
+    show:
+      delete_confirm: "¿Eliminar esta publicación y todo el contenido generado?"
+      analyzing: Analizando tus fotos...
+      planning: Planificando composición...
+      rendering: Renderizando video...
+      generation_failed: La generación falló. Intenta regenerar.
+      video_preview: Vista Previa del Video
+      share_save_video: Compartir / guardar video
+      mobile_save_video_hint: Usa la hoja de compartir y elige Guardar video si aparece.
+      output_images: Imágenes Generadas
+      mobile_save_image_hint: Mantén presionada una imagen para guardarla en tu galería.
+      download: Descargar MP4
+      download_image: Descargar Imagen
+      photos: Fotos
+      platform_label: 'Plataforma:'
+      content_type_label: 'Tipo:'
+      aspect_ratio: 'Relación de Aspecto:'
+      music: 'Música:'
+      slides_label: 'Diapositivas:'
+      user_prompt: 'Tu Instrucción:'
+      caption_hashtags: Descripción y Hashtags
+      title_placeholder: Título (máx. 20 caracteres)
+      hashtags_placeholder: "#hashtag1 #hashtag2 #hashtag3"
+      save_caption: Guardar
+      photo_analysis: Análisis de Fotos
+      quality: Calidad
+      composition: Composición Planificada
+      photo: Foto
+      generate_other: Generar para Otras Plataformas
+      generate_other_hint: Usa las mismas fotos para crear contenido optimizado para
+        otras plataformas.
+      generate_for: Generar para %{platform}
+      post_share: Publicar y Compartir
+      copy_caption: Copiar Descripción
+      copy_title: Copiar título
+      copy_post_body: Copiar texto
+      copied: "¡Copiado!"
+      select_account: 'Publicar en cuenta:'
+      post_directly: Publicar Directamente
+      publishing_btn: Publicando...
+      publish_failed: 'La publicación falló:'
+      post_hint: Descarga el contenido y pega la descripción para publicar en tu plataforma.
+      revise_with_feedback: Revisar con Comentarios
+      feedback_placeholder: ej. Hazlo más corto, intercambia las fotos 2 y 3, usa
+        más efectos de zoom...
+      revise: Revisar
+    item_card:
+      untitled: Publicación Sin Título
+      photos: fotos
+      slides: diapositivas
+      analyzing: Analizando fotos...
+      planning: Planificando composición...
+      rendering: Renderizando video...
+  onboarding:
+    notification_setup:
+      title: "¿Cómo debería contactarte Dashi?"
+      subtitle: Cuando un cliente envía un mensaje a tu negocio, Dashi redacta una
+        respuesta y te la envía para su aprobación. Elige cómo te gustaría recibir
+        estas notificaciones.
+      channel_label: Canal preferido
+      phone_label: Número de teléfono
+      phone_placeholder: "+1 (555) 123-4567"
+      phone_hint: "Incluye el código de país. Aquí es donde Dashi envía los borradores de respuesta para tu aprobación. Dashi solo admite números de EE. UU. (+1) para SMS; usa WhatsApp para números internacionales."
+      phone_required: Por favor ingresa tu número de teléfono.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: Continuar
+      telegram_link: Vincular tu Telegram
+      telegram_hint: Toca el botón abajo para abrir Telegram y vincular tu cuenta.
+      telegram_linking: Esperando que envíes un mensaje al bot...
+      telegram_linked: "¡Telegram vinculado!"
+      skip: Omitir por ahora
+  business_assistant:
+    show:
+      title: Asistente de Negocio
+      subtitle: Actualiza tu base de conocimiento, agrega notas temporales o pregúntale a Dashi cualquier cosa sobre tu negocio.
+      done: He terminado
+      back_to_dashboard: Panel de control
+      dashi: Dashi
+      drop_file_here: Suelta tu archivo aquí
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: Construyendo mientras chateas...
+      kb_empty: Tu base de conocimiento aparecerá aquí a medida que respondas preguntas.
+      tn_empty: No hay notas temporales aún.
+      reply_placeholder: Responder...
+  message_actions:
+    ai_draft_reply: Borrador de Respuesta IA
+    sent: Enviado
+    direct_owner_reply: Respondido
+    approve_send: Aprobar y Enviar
+    edit_with_ai: Editar con IA
+    reject: Rechazar
+    edit_draft: Editar Borrador
+    edit_reply: Editar Respuesta
+    ai_feedback_prompt: Dile a la IA cómo mejorar la respuesta
+    ai_feedback_placeholder: ej. Hazla más corta, agrega nuestro horario de fin de
+      semana...
+    redraft_with_ai: Rehacer con IA
+    generating_draft: Generando borrador...
+    draft_ai_response: Borrador de Respuesta IA
+    delete_reply: Eliminar Respuesta
+    delete_reply_confirm: "¿Eliminar esta respuesta de Google?"
+    save_update_google: Guardar y Actualizar en Google
+    retry_send: Reintentar envío
+    bad_response: "¿Mala respuesta? Avísame."
+    bad_response_detail: "¿Qué estuvo mal? (opcional)"
+    bad_response_placeholder: "ej. Demasiado formal, información incorrecta, no respondió la pregunta..."
+    send_feedback: Enviar comentario
+    feedback_sent: Comentario enviado
+  google_location:
+    title: Seleccionar una Ubicación
+    subtitle: Tu cuenta de Google tiene múltiples ubicaciones. Elige la que deseas
+      conectar a %{name}.
+  admin:
+    dashboard:
+      title: Panel de Administración
+      businesses: Negocios
+      name: Nombre
+      owner: Propietario
+      daily_limit: Límite Diario
+      view: Ver
+    businesses:
+      daily_limit: Límite Diario de IA
+      daily_limit_hint: Establece 0 para ilimitado. Esto limita las llamadas de IA
+        por día para este negocio.
+      daily_remaining: Restantes Hoy
+      recent_usage: Uso Reciente
+      time: Hora
+      caller: Llamador
+      provider: Proveedor
+      tokens: Tokens
+      cost: Costo
+      latency: Latencia
+      no_usage: Aún no se ha registrado uso.
+      limit_updated: Límite diario actualizado.
+      limit_update_failed: No se pudo actualizar el límite.
+    common:
+      calls_today: Llamadas Hoy
+      cost_today: Costo Hoy
+      calls_this_month: Llamadas Este Mes
+      cost_this_month: Costo Este Mes
+  platform_connections:
+    invalid_platform: Plataforma inválida.
+    blank_identifier: Por favor ingresa un ID de página, nombre de usuario o URL.
+    invalid_identifier: No se pudo analizar ese identificador de %{platform}. Intenta
+      pegar la URL completa.
+    connected: "¡%{platform} conectado!"
+    already_connected: Esa página de %{platform} ya está conectada.
+    disconnected: "%{platform} desconectado."
+    updated: Conexión de %{platform} actualizada.
+    manual_badge: Manual
+    oauth_badge: OAuth
+    default_badge: Predeterminado
+    add_manually: Agregar manualmente
+    add: Agregar
+    remove: Eliminar
+    remove_confirm: "¿Eliminar esta conexión?"
+    remove_oauth_hint: Para eliminar esta conexión, desconecta tu OAuth desde la página
+      del negocio.
+    change: Cambiar
+    select_page: Seleccionar Página de %{platform}
+    select_page_hint: Elige a qué página publicar para esta adaptación.
+    add_facebook_title: Agregar Página de Facebook
+    add_facebook_hint: Pega la URL de tu Página de Facebook o el ID numérico de la
+      Página.
+    edit_facebook_title: Editar Página de Facebook
+    facebook_placeholder: https://facebook.com/81531376566572 o 81531376566572
+    add_instagram_title: Agregar Cuenta de Instagram
+    add_instagram_hint: Pega la URL de tu perfil de Instagram o tu nombre de usuario.
+    edit_instagram_title: Editar Cuenta de Instagram
+    instagram_placeholder: https://instagram.com/tuusuario o @tuusuario
+  flash:
+    delivery_unknown: "Comprueba la plataforma antes de reintentar: la entrega es incierta. Los reintentos automáticos están pausados."
+    delivery_unresolved: "La respuesta está pendiente o su entrega es incierta. Espera o verifica el resultado antes de modificarla."
+    bulk_reviews_queued: "Se pusieron en cola %{replied} respuestas a reseñas. Se omitieron %{skipped}."
+    not_found: Página no encontrada.
+    sign_in_required: Por favor inicia sesión para continuar.
+    not_authorized: No autorizado.
+    access_denied: Acceso denegado.
+    signed_in: Sesión iniciada como %{email}
+    signed_out: Sesión cerrada
+    oauth_provider_hint: Esta cuenta usa inicio de sesión con %{provider}. Usa el
+      botón "Iniciar sesión con %{provider}" abajo, o establece una contraseña en
+      Configuración de Cuenta.
+    invalid_credentials: Correo electrónico o contraseña inválidos.
+    confirm_email_first: Por favor confirma tu correo electrónico primero. Se ha enviado
+      un nuevo correo de confirmación.
+    auth_failed: 'Autenticación fallida: %{message}'
+    qr_login_invalid: 'Este enlace de inicio de sesión no es válido o ha expirado.'
+    invalid_confirmation_link: Enlace de confirmación inválido o expirado.
+    email_confirmed: "¡Correo electrónico confirmado! Bienvenido a Dashi."
+    check_email_confirm: Revisa tu correo electrónico para confirmar tu cuenta.
+    business_updated: Negocio actualizado.
+    bulk_reviews_started: "Respondiendo a reseñas sin responder en segundo plano..."
+    bulk_reviews_done: "¡Listo! Se respondieron %{replied} reseñas (%{skipped} omitidas)."
+    default_page_set: Página de publicación predeterminada establecida en %{name}.
+    now_monitoring: 'Ahora monitoreando: %{name}.'
+    similar_post_exists: Ya se generó una publicación similar recientemente, así que la abrimos en su lugar.
+    marked_as_posted: Marcado como publicado.
+    message_not_pending: El mensaje no está pendiente de aprobación.
+    message_not_failed: El mensaje no ha fallado.
+    retry_queued: Reintentando envío...
+    response_approved: "¡Respuesta aprobada y enviada!"
+    response_rejected: Respuesta rechazada.
+    draft_requested: Borrador de IA solicitado. Actualiza en unos segundos.
+    reply_not_editable: La respuesta solo se puede editar después de enviarla.
+    reply_updated: "¡Respuesta actualizada!"
+    reply_deleted: Respuesta eliminada de Google.
+    draft_updated: Borrador actualizado.
+    draft_feedback_received: "¡Gracias por tu comentario!"
+    ai_redrafting: La IA está rehaciendo el borrador...
+    adapting_for: Adaptando para %{platform}...
+    content_deleted: Contenido eliminado.
+    adaptation_updated: Adaptación de %{platform} actualizada.
+    business_ready: "¡Tu perfil de negocio está listo!"
+    ai_temporarily_unavailable: La IA no está disponible temporalmente debido a la alta demanda. Por favor, inténtalo de nuevo en un momento.
+    facebook_connect_failed: No se pudo conectar Facebook. Por favor intenta de nuevo.
+    facebook_token_failed: No se pudo conectar Facebook. La actualización del token
+      falló.
+    facebook_no_pages: No se pudo conectar Facebook. No se encontraron Páginas.
+    facebook_connected: "¡Facebook conectado! %{count} página(s) vinculada(s)."
+    facebook_disconnected: "%{count} conexión(es) de Facebook desconectada(s)."
+    instagram_connect_failed: No se pudo conectar Instagram. Por favor intenta de
+      nuevo.
+    instagram_profile_failed: No se pudo conectar Instagram. No se pudo obtener el
+      perfil.
+    instagram_connected: "¡Instagram conectado! @%{username}"
+    instagram_no_connection: No se encontró conexión OAuth de Instagram.
+    instagram_disconnected: Instagram desconectado.
+    google_connect_failed: No se pudo conectar Google. Por favor intenta de nuevo.
+    google_no_locations: No se pudo conectar Google. No se encontraron ubicaciones.
+    google_connected: "¡Google Business Profile conectado!"
+    google_session_expired: Sesión expirada. Por favor reconecta Google.
+    google_location_not_found: Ubicación no encontrada. Por favor intenta de nuevo.
+    google_disconnected: "%{count} conexión(es) de Google desconectada(s)."
+    post_generating: "¡Generando tu publicación! Verás las actualizaciones de progreso
+      aquí."
+    post_deleted: Publicación eliminada.
+    post_regenerating: Regenerando publicación...
+    post_not_ready: La publicación no está lista para regenerar.
+    post_generating_for: Generando publicación para %{platform}...
+    caption_updated: Descripción actualizada.
+    invalid_platform: Plataforma inválida.
+    publish_in_progress: La publicación ya está en progreso. Por favor espera.
+    publish_unsupported: La publicación directa solo está disponible para Facebook
+      e Instagram.
+    publish_no_oauth: Se requiere conexión OAuth para la publicación directa.
+    post_publishing: Publicando en %{platform}...
+  footer:
+    terms_of_service: Términos de Servicio
+    privacy_policy: Política de Privacidad
+    contact: Contacto
+  kb_suggestions:
+    title: Actualizaciones sugeridas de la base de conocimiento
+    hint: La IA detectó correcciones en tus respuestas editadas. Revísalas y aplícalas
+      para mantener tu base de conocimiento precisa.
+    accept: Aplicar
+    reject: Descartar
+    accepted: Actualización de la base de conocimiento aplicada.
+    rejected: Sugerencia descartada.
+    accept_confirm: "¿Aplicar esta actualización a tu base de conocimiento?"
+    expired_title: Sugerencias expiradas (%{count})
+    expired_hint: Estas sugerencias expiraron porque no fueron aprobadas a tiempo.
+      Aún puedes aplicarlas.
+  api:
+    mobile:
+      errors:
+        unauthorized: Se requiere un token bearer móvil válido.
+        not_found: No se encontró el recurso solicitado de la API móvil.
+        parameter_missing: "Falta un campo obligatorio: %{param}."
+        invalid_credentials: Correo electrónico o contraseña inválidos.
+        oauth_provider_required: Usa el inicio de sesión con %{provider} para esta cuenta.
+        email_unconfirmed: Confirma tu correo antes de iniciar sesión. Enviamos un nuevo correo de confirmación.
+        oauth_account_exists: Usa el método de inicio de sesión del proveedor para este correo.
+        email_taken: Ya existe una cuenta con este correo.
+        unsupported_oauth_provider: Proveedor OAuth no compatible.
+        invalid_redirect_uri: La URI de redirección no está permitida.
+        oauth_code_invalid: El código OAuth no es válido o expiró.
+        apple_login_failed: No se pudo iniciar sesión con Apple. Inténtalo de nuevo.
+        apple_email_missing: Apple no proporcionó un correo para esta cuenta. Intenta iniciar sesión con Apple de nuevo y comparte tu correo.

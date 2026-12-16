@@ -1,0 +1,203 @@
+<%# Unified card for DMs, comments, and Google reviews.
+    Locals: message, conversation, card_type (:dm, :comment, :review) %>
+<% frame_id = case card_type
+              when :review  then dom_id(message, :review)
+              when :comment then dom_id(message, :comment_card)
+              else               dom_id(message, :message_card)
+              end %>
+<%= turbo_frame_tag frame_id do %>
+  <div class="card bg-base-100 shadow-sm mb-4">
+    <div class="card-body py-4">
+      <%# -- Header: name, date, badges -- %>
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+        <div>
+          <div class="font-semibold"><%= conversation.customer_name %></div>
+          <div class="text-xs opacity-50">
+            <%= card_type == :review ? l(message.created_at.to_date, format: :long) : l(message.created_at, format: :long) %>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1">
+          <%= render "shared/components/platform_badge", platform: card_type == :review ? "google" : conversation.platform %>
+          <%= render "shared/components/conversation_type_badge", type: card_type.to_s == "dm" ? "dm" : card_type.to_s %>
+          <%= render "shared/components/status_badge", status: message.status %>
+        </div>
+      </div>
+
+      <%# -- Content section (type-specific) -- %>
+      <% if card_type == :dm %>
+        <% message.batched_customer_contents.each do |content| %>
+          <p class="mt-2 text-sm"><%= content %></p>
+        <% end %>
+        <p class="mt-2 text-sm"><%= message.content %></p>
+      <% elsif card_type == :comment %>
+        <% if conversation.post_content.present? %>
+          <div class="mt-2 text-xs opacity-50 italic truncate"><%= truncate(conversation.post_content, length: 120) %></div>
+        <% end %>
+        <p class="mt-2 text-sm"><%= message.content %></p>
+      <% elsif card_type == :review %>
+        <div class="mt-2 text-sm">
+          <% lines = message.content.to_s.split("\n\n", 2) %>
+          <% if lines.first&.match?(/\A[\u2605\u2606]+\z/) %>
+            <div class="text-warning text-base mb-1"><%= lines.first %></div>
+            <p><%= lines.last %></p>
+          <% elsif lines.first&.start_with?("Google Review") %>
+            <div class="text-warning font-medium text-xs mb-1"><%= lines.first %></div>
+            <p><%= lines.last %></p>
+          <% else %>
+            <p><%= message.content %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%# -- Draft / response display -- %>
+      <% direct_google_reply = card_type == :review && message.sent? && message.ai_draft.blank? && message.owner_response.present? %>
+      <% if message.ai_draft.present? || direct_google_reply %>
+        <% if card_type == :dm && message.sent? && message.owner_response.present? && message.owner_response != message.ai_draft %>
+          <%# DM: Owner edited before sending — show both %>
+          <div class="mt-3 bg-base-200 p-3 rounded-lg opacity-60">
+            <div class="text-xs font-semibold opacity-60 mb-1"><%= t("common.ai_draft") %></div>
+            <p class="text-sm"><%= message.ai_draft %></p>
+          </div>
+          <div class="mt-2 bg-base-200 p-3 rounded-lg">
+            <div class="text-xs font-semibold opacity-60 mb-1"><%= t("message_actions.sent") %></div>
+            <p class="text-sm"><%= message.owner_response %></p>
+          </div>
+        <% elsif direct_google_reply %>
+          <div class="mt-3 bg-base-200 p-3 rounded-lg">
+            <div class="mb-2">
+              <span class="badge badge-sm badge-success badge-outline"><%= t("message_actions.direct_owner_reply") %></span>
+            </div>
+            <p class="text-sm"><%= message.owner_response %></p>
+          </div>
+        <% elsif message.sent? %>
+          <div class="mt-3 bg-base-200 p-3 rounded-lg">
+            <div class="text-xs font-semibold opacity-60 mb-1"><%= t("message_actions.sent") %></div>
+            <p class="text-sm"><%= message.owner_response.presence || message.ai_draft %></p>
+          </div>
+        <% else %>
+          <div class="mt-3 bg-base-200 p-3 rounded-lg">
+            <div class="text-xs font-semibold opacity-60 mb-1">
+              <%= card_type == :review ? t("message_actions.ai_draft_reply") : t("common.ai_draft") %>
+            </div>
+            <p class="text-sm"><%= message.ai_draft %></p>
+          </div>
+        <% end %>
+      <% end %>
+
+      <%# -- Action buttons -- %>
+      <div class="mt-3">
+        <% if message.pending_approval? %>
+          <div data-controller="exclusive-details">
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+              <%= button_to t("message_actions.approve_send"), approve_message_path(message),
+                  method: :post, class: "btn btn-sm btn-success w-full sm:w-auto" %>
+              <% if card_type != :comment %>
+                <button type="button" class="btn btn-sm btn-outline w-full sm:w-auto" data-action="exclusive-details#showEdit"><%= t("common.edit") %></button>
+              <% end %>
+              <button type="button" class="btn btn-sm btn-outline w-full sm:w-auto" data-action="exclusive-details#showAi"><%= t("message_actions.edit_with_ai") %></button>
+              <%= button_to t("message_actions.reject"), reject_message_path(message),
+                  method: :post, class: "btn btn-sm btn-error btn-outline w-full sm:w-auto" %>
+              <%= render "businesses/draft_feedback", message: message %>
+            </div>
+            <% if card_type != :comment %>
+              <div class="hidden mt-3" data-exclusive-details-target="editForm">
+                <div class="bg-base-200 p-4 rounded-lg">
+                  <%= form_tag update_draft_message_path(message), method: :post do %>
+                    <label class="text-xs font-semibold opacity-60 mb-1 block"><%= t("message_actions.edit_draft") %></label>
+                    <%= text_area_tag :reply_text, message.ai_draft,
+                        class: "textarea textarea-bordered w-full", rows: 3 %>
+                    <div class="flex gap-2 mt-2">
+                      <%= submit_tag t("common.save"), class: "btn btn-sm btn-primary" %>
+                      <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+            <div class="hidden mt-3" data-exclusive-details-target="aiForm">
+              <div class="bg-base-200 p-4 rounded-lg">
+                <%= form_tag redraft_message_path(message), method: :post do %>
+                  <label class="text-xs font-semibold opacity-60 mb-1 block"><%= t("message_actions.ai_feedback_prompt") %></label>
+                  <%= text_area_tag :feedback, nil,
+                      class: "textarea textarea-bordered w-full",
+                      rows: 2, placeholder: t("message_actions.ai_feedback_placeholder") %>
+                  <div class="flex gap-2 mt-2">
+                    <%= submit_tag t("message_actions.redraft_with_ai"), class: "btn btn-sm btn-primary" %>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <%= render "businesses/draft_feedback_form", message: message %>
+          </div>
+        <% elsif message.pending_draft? || message.revising? %>
+          <%= render "shared/loading_spinner", text: t("message_actions.generating_draft") %>
+        <% elsif card_type == :review && (message.sent? || message.approved?) %>
+          <%# Google reviews: allow editing/deleting after send %>
+          <div data-controller="exclusive-details">
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline w-full sm:w-auto" data-action="exclusive-details#showEdit"><%= t("common.edit") %></button>
+              <button type="button" class="btn btn-sm btn-outline w-full sm:w-auto" data-action="exclusive-details#showAi"><%= t("message_actions.edit_with_ai") %></button>
+              <%= button_to t("message_actions.delete_reply"), delete_reply_message_path(message),
+                  method: :post, class: "btn btn-sm btn-error btn-outline w-full sm:w-auto",
+                  data: { turbo_confirm: t("message_actions.delete_reply_confirm") } %>
+              <%= render "businesses/draft_feedback", message: message %>
+            </div>
+            <div class="hidden mt-3" data-exclusive-details-target="editForm">
+              <div class="bg-base-200 p-4 rounded-lg">
+                <%= form_tag update_reply_message_path(message), method: :post do %>
+                  <label class="text-xs font-semibold opacity-60 mb-1 block"><%= t("message_actions.edit_reply") %></label>
+                  <%= text_area_tag :reply_text, message.owner_response.presence || message.ai_draft,
+                      class: "textarea textarea-bordered w-full", rows: 3 %>
+                  <div class="flex gap-2 mt-2">
+                    <%= submit_tag t("message_actions.save_update_google"), class: "btn btn-sm btn-success" %>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <div class="hidden mt-3" data-exclusive-details-target="aiForm">
+              <div class="bg-base-200 p-4 rounded-lg">
+                <%= form_tag redraft_message_path(message), method: :post do %>
+                  <label class="text-xs font-semibold opacity-60 mb-1 block"><%= t("message_actions.ai_feedback_prompt") %></label>
+                  <%= text_area_tag :feedback, nil,
+                      class: "textarea textarea-bordered w-full",
+                      rows: 2, placeholder: t("message_actions.ai_feedback_placeholder") %>
+                  <div class="flex gap-2 mt-2">
+                    <%= submit_tag t("message_actions.redraft_with_ai"), class: "btn btn-sm btn-primary" %>
+                    <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <%= render "businesses/draft_feedback_form", message: message %>
+          </div>
+        <% elsif message.send_failed? %>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+            <%= button_to t("message_actions.retry_send"), retry_send_message_path(message),
+                method: :post, class: "btn btn-sm btn-warning w-full sm:w-auto" %>
+            <%= button_to t("message_actions.reject"), reject_message_path(message),
+                method: :post, class: "btn btn-sm btn-error btn-outline w-full sm:w-auto" %>
+          </div>
+        <% elsif message.draft_failed? %>
+          <%= button_to t("message_actions.draft_ai_response"), draft_message_path(message),
+              method: :post, class: "btn btn-sm btn-primary btn-outline w-full sm:w-auto" %>
+        <% elsif message.rejected? || message.expired? %>
+          <%= button_to t("message_actions.draft_ai_response"), draft_message_path(message),
+              method: :post, class: "btn btn-sm btn-primary btn-outline w-full sm:w-auto" %>
+        <% elsif card_type == :review %>
+          <%= button_to t("message_actions.draft_ai_response"), draft_message_path(message),
+              method: :post, class: "btn btn-sm btn-primary btn-outline w-full sm:w-auto" %>
+        <% end %>
+
+        <%# Standalone thumbs down for sent DMs/comments (no other action buttons shown) %>
+        <% if message.sent? && message.ai_draft.present? && card_type != :review %>
+          <div data-controller="exclusive-details" class="mt-2">
+            <%= render "businesses/draft_feedback", message: message %>
+            <%= render "businesses/draft_feedback_form", message: message %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

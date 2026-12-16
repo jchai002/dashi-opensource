@@ -1,0 +1,42 @@
+<% content_for(:title, t("google_location.title")) %>
+
+<div class="flex items-center justify-center h-screen">
+  <div class="card bg-base-100 shadow-lg w-full max-w-md mx-4">
+    <div class="card-body">
+      <div class="text-center mb-4">
+        <img src="/dashi_logo.png" alt="<%= t("common.app_name") %>" class="h-16 mx-auto mb-3">
+        <h1 class="text-xl font-bold"><%= t("google_location.title") %></h1>
+        <p class="text-sm opacity-60 mt-1">
+          <%= t("google_location.subtitle", name: @business.name) %>
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <% @locations.each do |location| %>
+          <%= form_tag oauth_google_select_location_path, method: :post do %>
+            <%= hidden_field_tag :location_id, location["name"] %>
+            <button type="submit" class="border-2 border-base-300 hover:border-primary hover:bg-primary/5 rounded-lg p-3 w-full text-start transition-colors cursor-pointer">
+              <div class="font-semibold"><%= location["title"] %></div>
+              <% address = location.dig("storefrontAddress", "addressLines")&.join(", ") %>
+              <% city = location.dig("storefrontAddress", "locality") %>
+              <% state = location.dig("storefrontAddress", "administrativeArea") %>
+              <% if address.present? || city.present? %>
+                <div class="text-sm opacity-60">
+                  <%= [address, city, state].compact_blank.join(", ") %>
+                </div>
+              <% end %>
+              <% phone = location.dig("phoneNumbers", "primaryPhone") %>
+              <% if phone.present? %>
+                <div class="text-sm opacity-60"><%= phone %></div>
+              <% end %>
+            </button>
+          <% end %>
+        <% end %>
+      </div>
+
+      <div class="mt-2 text-center">
+        <%= link_to t("common.cancel"), business_path(@business), class: "btn btn-outline btn-sm" %>
+      </div>
+    </div>
+  </div>
+</div>

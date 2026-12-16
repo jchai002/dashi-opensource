@@ -1,0 +1,179 @@
+#!/usr/bin/env sh
+
+set -eu
+
+APP_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+TUNNEL_NAME="${TUNNEL_NAME:-dashi-local}"
+TUNNEL_HOSTNAME="${TUNNEL_HOSTNAME:?Set TUNNEL_HOSTNAME to a domain you control}"
+PORT="${PORT:-3000}"
+TUNNEL_URL="${TUNNEL_URL:-http://127.0.0.1:${PORT}}"
+CONFIG_DIR="${CLOUDFLARED_CONFIG_DIR:-${HOME}/.cloudflared}"
+CONFIG_FILE="${TUNNEL_CONFIG:-${CONFIG_DIR}/${TUNNEL_NAME}.yml}"
+METRICS_ADDR="${TUNNEL_METRICS:-127.0.0.1:0}"
+
+say() {
+  printf "%s\n" "$*"
+}
+
+die() {
+  say "bin/tunnel: $*" >&2
+  exit 1
+}
+
+find_cloudflared() {
+  if [ -n "${CLOUDFLARED:-}" ] && [ -x "${CLOUDFLARED}" ]; then
+    say "${CLOUDFLARED}"
+    return
+  fi
+
+  if command -v cloudflared >/dev/null 2>&1; then
+    command -v cloudflared
+    return
+  fi
+
+  for path in \
+    "${HOME}/.local/bin/cloudflared" \
+    "/opt/homebrew/bin/cloudflared" \
+    "/usr/local/bin/cloudflared" \
+    "/usr/bin/cloudflared"
+  do
+    if [ -x "$path" ]; then
+      say "$path"
+      return
+    fi
+  done
+
+  die "cloudflared was not found. Install it, or set CLOUDFLARED=/path/to/cloudflared."
+}
+
+CLOUDFLARED_BIN=$(find_cloudflared)
+
+usage() {
+  cat <<EOF
+Usage:
+  bin/tunnel [run|setup|stop|restart]
+
+Defaults:
+  TUNNEL_NAME=${TUNNEL_NAME}
+  TUNNEL_HOSTNAME=${TUNNEL_HOSTNAME}
+  TUNNEL_URL=${TUNNEL_URL}
+
+Environment overrides:
+  TUNNEL_NAME=dashi-local
+  TUNNEL_HOSTNAME=dev.example.com
+  TUNNEL_URL=http://127.0.0.1:3000
+  TUNNEL_CONFIG=${CONFIG_FILE}
+  CLOUDFLARED=/path/to/cloudflared
+EOF
+}
+
+tunnel_id_from_json() {
+  sed -n 's/.*"id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1
+}
+
+load_tunnel_id() {
+  tunnel_json=$("${CLOUDFLARED_BIN}" tunnel list --name "${TUNNEL_NAME}" --output json 2>/dev/null || true)
+  printf "%s\n" "$tunnel_json" | tunnel_id_from_json
+}
+
+ensure_cloudflare_auth() {
+  if ! "${CLOUDFLARED_BIN}" tunnel list --name "${TUNNEL_NAME}" --output json >/dev/null 2>&1; then
+    cat >&2 <<EOF
+bin/tunnel: Cloudflare login is not set up.
+
+Run this once, then retry bin/tunnel:
+  ${CLOUDFLARED_BIN} tunnel login
+EOF
+    exit 1
+  fi
+}
+
+ensure_tunnel() {
+  ensure_cloudflare_auth
+
+  TUNNEL_ID=$(load_tunnel_id)
+  if [ -z "${TUNNEL_ID}" ]; then
+    say "Creating Cloudflare tunnel '${TUNNEL_NAME}'..."
+    "${CLOUDFLARED_BIN}" tunnel create "${TUNNEL_NAME}"
+    TUNNEL_ID=$(load_tunnel_id)
+  fi
+
+  [ -n "${TUNNEL_ID}" ] || die "could not find or create tunnel '${TUNNEL_NAME}'."
+
+  CREDENTIALS_FILE="${CONFIG_DIR}/${TUNNEL_ID}.json"
+  [ -f "${CREDENTIALS_FILE}" ] || die "missing tunnel credentials: ${CREDENTIALS_FILE}"
+}
+
+write_config() {
+  mkdir -p "${CONFIG_DIR}"
+
+  cat > "${CONFIG_FILE}" <<EOF
+tunnel: ${TUNNEL_ID}
+credentials-file: ${CREDENTIALS_FILE}
+
+ingress:
+  - hostname: ${TUNNEL_HOSTNAME}
+    service: ${TUNNEL_URL}
+    originRequest:
+      httpHostHeader: ${TUNNEL_HOSTNAME}
+  - service: http_status:404
+EOF
+}
+
+route_dns() {
+  say "Routing ${TUNNEL_HOSTNAME} to tunnel '${TUNNEL_NAME}'..."
+  "${CLOUDFLARED_BIN}" tunnel route dns --overwrite-dns "${TUNNEL_NAME}" "${TUNNEL_HOSTNAME}"
+}
+
+setup_tunnel() {
+  ensure_tunnel
+  write_config
+  route_dns
+
+  say "Wrote ${CONFIG_FILE}"
+}
+
+stop_existing_tunnel() {
+  if command -v pkill >/dev/null 2>&1; then
+    pkill -f "cloudflared.*${TUNNEL_NAME}" 2>/dev/null || true
+    pkill -f "cloudflared.*${TUNNEL_HOSTNAME}" 2>/dev/null || true
+    sleep 1
+  else
+    say "pkill is not available; stop any existing cloudflared tunnel process manually."
+  fi
+}
+
+run_tunnel() {
+  setup_tunnel
+  stop_existing_tunnel
+
+  say "Starting tunnel: https://${TUNNEL_HOSTNAME} -> ${TUNNEL_URL}"
+  cd "${APP_ROOT}"
+  exec "${CLOUDFLARED_BIN}" tunnel --config "${CONFIG_FILE}" --metrics "${METRICS_ADDR}" run "${TUNNEL_NAME}"
+}
+
+COMMAND="${1:-run}"
+
+case "${COMMAND}" in
+  run)
+    run_tunnel
+    ;;
+  setup)
+    setup_tunnel
+    ;;
+  stop)
+    stop_existing_tunnel
+    ;;
+  restart)
+    stop_existing_tunnel
+    run_tunnel
+    ;;
+  -h|--help|help)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac

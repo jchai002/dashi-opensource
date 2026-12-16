@@ -1,0 +1,9 @@
+<%= turbo_stream.append "messages" do %>
+  <div id="voice-turn-<%= @user_message.id %>">
+    <%= render "business_assistant/message", message: @user_message %>
+    <%= render "business_assistant/message", message: @ai_message if @ai_message %>
+  </div>
+<% end %>
+<%= turbo_stream.replace "header_actions" do %>
+  <%= render "business_assistant/header_actions", business: @business %>
+<% end %>

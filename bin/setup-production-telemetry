@@ -1,0 +1,67 @@
+#!/bin/bash
+# Run on the production host to install private, persistent, resource-bounded Jaeger.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+IMAGE=cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+STORAGE=/var/lib/dashi/traces
+BACKING=/var/lib/dashi/traces.img
+
+sudo install -d -m 700 /var/lib/dashi
+if ! sudo test -e "$BACKING"; then
+  sudo truncate -s 2G "$BACKING"
+  sudo chmod 600 "$BACKING"
+  sudo mkfs.ext4 -q -F -m 0 "$BACKING"
+fi
+sudo mkdir -p "$STORAGE"
+sudo tee /etc/systemd/system/var-lib-dashi-traces.mount >/dev/null <<'UNIT'
+[Unit]
+Description=Dashi capped trace storage
+Before=docker.service
+[Mount]
+What=/var/lib/dashi/traces.img
+Where=/var/lib/dashi/traces
+Type=ext4
+Options=loop,nodev,nosuid,noexec
+[Install]
+WantedBy=multi-user.target
+UNIT
+sudo systemctl daemon-reload
+sudo systemctl enable --now var-lib-dashi-traces.mount
+sudo mountpoint -q "$STORAGE"
+sudo chown 1000:1000 "$STORAGE"
+sudo chmod 700 "$STORAGE"
+docker network inspect dashi-observability >/dev/null 2>&1 || docker network create dashi-observability
+
+# Rails moves from Docker's default bridge; PostgreSQL must accept its new source subnet.
+SUBNET=$(docker network inspect dashi-observability --format '{{(index .IPAM.Config 0).Subnet}}')
+HBA_FILE=$(sudo -u postgres psql -Atc 'SHOW hba_file')
+RULE="host dashi_production dashi $SUBNET scram-sha-256"
+if ! sudo grep -Fxq "$RULE" "$HBA_FILE"; then
+  sudo cp -p "$HBA_FILE" "$HBA_FILE.before-dashi-telemetry"
+  printf '\n# Dashi private observability network\n%s\n' "$RULE" | sudo tee -a "$HBA_FILE" >/dev/null
+  sudo -u postgres psql -Atc 'SELECT pg_reload_conf()'
+fi
+
+docker pull "$IMAGE"
+docker run --rm -v "$PWD/config/telemetry/jaeger-production.yml:/etc/jaeger.yml:ro" "$IMAGE" validate --config=/etc/jaeger.yml
+# Replacement only affects the tracing service; the Rails app continues serving.
+docker stop -t 30 dashi-jaeger 2>/dev/null || true
+docker rm dashi-jaeger 2>/dev/null || true
+docker run -d --name dashi-jaeger --restart=unless-stopped \
+  --network dashi-observability --user 1000:1000 \
+  --memory=512m --memory-swap=512m --cpus=0.5 \
+  -e GOMEMLIMIT=384MiB -e OTEL_TRACES_SAMPLER=always_off \
+  -p 127.0.0.1:16686:16686 \
+  --mount "type=bind,src=$STORAGE,dst=/data" \
+  -v "$PWD/config/telemetry/jaeger-production.yml:/etc/jaeger.yml:ro" \
+  --log-driver=json-file --log-opt max-size=10m --log-opt max-file=3 \
+  "$IMAGE" --config=/etc/jaeger.yml
+for attempt in $(seq 1 30); do
+  if curl -fsS http://127.0.0.1:16686/api/v3/services >/dev/null; then
+    echo 'Jaeger ready: private UI :16686, internal OTLP :4318, seven-day TTL, 2 GiB filesystem'
+    exit 0
+  fi
+  sleep 1
+done
+docker logs --tail 30 dashi-jaeger
+exit 1

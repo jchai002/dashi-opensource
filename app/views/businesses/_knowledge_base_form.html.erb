@@ -1,0 +1,18 @@
+<div id="knowledge_base_form">
+  <%= form_with(model: business, url: business_path(business), class: "space-y-4") do |f| %>
+    <div class="form-control" data-controller="char-counter" data-char-counter-max-value="<%= Business::KB_MAX_LENGTH %>">
+      <%= f.text_area :knowledge_base, class: "textarea textarea-bordered w-full h-64 font-mono text-sm",
+          maxlength: Business::KB_MAX_LENGTH,
+          data: { char_counter_target: "input", action: "input->char-counter#update" } %>
+      <label class="label">
+        <span class="label-text-alt" data-char-counter-target="display">
+          <%= (business.knowledge_base&.length || 0).to_fs(:delimited) %> / <%= Business::KB_MAX_LENGTH.to_fs(:delimited) %>
+        </span>
+      </label>
+    </div>
+
+    <div class="flex gap-2">
+      <%= f.submit t("common.save"), class: "btn btn-primary btn-sm" %>
+    </div>
+  <% end %>
+</div>

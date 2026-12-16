@@ -1,0 +1,46 @@
+<%# Country-code phone input. Combines a searchable dropdown with a phone field.
+    Stores E.164 value in a hidden field.
+    Locals: name (form field name), value (current E.164 value), id (optional),
+            placeholder (optional), data (optional hash for extra data attrs on wrapper),
+            locked (optional, locks country code to +1 US only) %>
+<% id ||= name.gsub(/[\[\]]/, "_").chomp("_") %>
+<% placeholder ||= "555 123 4567" %>
+<% extra_data = local_assigns.fetch(:data, {}) %>
+<% locked = local_assigns.fetch(:locked, false) %>
+<div data-controller="phone-input" data-phone-input-locked-value="<%= locked %>" class="relative"
+     <% extra_data.each do |k, v| %> data-<%= k %>="<%= ERB::Util.html_escape(v) %>"<% end %>>
+  <input type="hidden" name="<%= name %>" value="<%= value %>" data-phone-input-target="hidden" id="<%= id %>">
+  <div class="join w-full">
+    <%# Country code button — locked when SMS-only (US numbers only) %>
+    <% if locked %>
+      <span class="join-item btn btn-ghost bg-base-200 border border-base-300 min-w-[4.5rem] font-mono text-sm px-2 btn-disabled opacity-100">+1</span>
+    <% else %>
+      <button type="button"
+              class="join-item btn btn-ghost bg-base-200 border border-base-300 min-w-[4.5rem] font-mono text-sm px-2"
+              data-action="phone-input#toggleDropdown"
+              data-phone-input-target="code">+1</button>
+    <% end %>
+    <%# Phone number field %>
+    <input type="tel"
+           class="join-item input input-bordered flex-1 w-full"
+           placeholder="<%= placeholder %>"
+           autocomplete="tel-national"
+           data-phone-input-target="number"
+           data-action="input->phone-input#updateHidden">
+  </div>
+  <% unless locked %>
+    <%# Dropdown %>
+    <div class="hidden absolute top-full mt-1 start-0 end-0 z-50" data-phone-input-target="dropdown">
+      <div class="bg-base-100 border border-base-300 rounded-box shadow-xl max-h-60 overflow-hidden flex flex-col">
+        <div class="p-2 border-b border-base-200">
+          <input type="text"
+                 class="input input-sm input-bordered w-full"
+                 placeholder="Search country..."
+                 data-phone-input-target="search"
+                 data-action="input->phone-input#filterOptions keydown->phone-input#searchKeydown">
+        </div>
+        <ul class="overflow-y-auto flex-1 py-1" data-phone-input-target="list"></ul>
+      </div>
+    </div>
+  <% end %>
+</div>

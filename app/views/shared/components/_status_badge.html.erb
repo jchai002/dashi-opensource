@@ -1,0 +1,3 @@
+<%# Status badge using the standard color mapping from status_badge_class helper.
+    Usage: render "shared/components/status_badge", status: item.status %>
+<div class="badge badge-sm <%= status_badge_class(status) %>"><%= t("statuses.#{status}") %></div>

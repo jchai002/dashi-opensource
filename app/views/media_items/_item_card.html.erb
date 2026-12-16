@@ -1,0 +1,31 @@
+<div class="card bg-base-100 shadow-sm border border-base-300 overflow-hidden group relative cursor-pointer"
+     data-media-select-target="item"
+     data-action="click->media-select#toggle"
+     data-media-select-id-param="<%= item.id %>">
+  <figure class="aspect-square">
+    <%= image_tag item.thumbnail, class: "w-full h-full object-cover", loading: "lazy",
+        alt: item.file.filename.to_s %>
+  </figure>
+  <div class="card-body p-2 gap-1">
+    <div class="flex items-center justify-between">
+      <span class="text-xs opacity-60 truncate"><%= item.file.filename %></span>
+      <% if item.analyzed? %>
+        <span class="badge badge-xs badge-success" title="<%= t('media_items.item_card.analyzed') %>">AI</span>
+      <% end %>
+    </div>
+    <div class="flex items-center justify-between text-xs opacity-50">
+      <span><%= t("media_items.item_card.used", count: item.times_selected) %></span>
+      <span><%= t("media_items.item_card.posted", count: item.times_posted) %></span>
+    </div>
+  </div>
+  <%# Delete button — visible on hover %>
+  <div class="absolute top-1 end-1 opacity-0 group-hover:opacity-100 transition-opacity">
+    <%= button_to media_item_path(item), method: :delete,
+        class: "btn btn-circle btn-xs btn-error",
+        data: { turbo_confirm: t("media_items.item_card.delete_confirm") } do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    <% end %>
+  </div>
+</div>

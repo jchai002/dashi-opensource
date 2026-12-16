@@ -1,0 +1,32 @@
+{
+  "name": "dashi",
+  "version": "1.0.0",
+  "description": "This README would normally document whatever steps are necessary to get the application up and running.",
+  "main": "index.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "eval:suite": "sh evals/customer_replies/run-suite.sh",
+    "eval:booking": "sh evals/customer_replies/run-suite.sh --booking",
+    "eval:judge": "PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1 PROMPTFOO_CONFIG_DIR=./tmp/promptfoo promptfoo eval --config evals/customer_replies/promptfooconfig.mjs --env-file .env --no-cache --no-share --no-write --no-table --output tmp/ai-evals/judge-calibration.json tmp/ai-evals/judge-calibration.html",
+    "eval:live": "RAILS_ENV=test DATABASE_URL=postgresql://127.0.0.1/dashi_public_ai_eval PGUSER=${PGUSER:-$(id -un)} PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1 PROMPTFOO_CONFIG_DIR=./tmp/promptfoo promptfoo eval --config evals/customer_replies/live.mjs --env-file .env --no-cache --no-share --no-write --no-table --output tmp/ai-evals/live-one.json tmp/ai-evals/live-one.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@tailwindcss/typography": "^0.5.19",
+    "daisyui": "^5.5.18"
+  },
+  "devDependencies": {
+    "happy-dom": "^17.6.1",
+    "promptfoo": "0.125.1",
+    "vitest": "^4.1.0",
+    "yaml": "2.9.1"
+  }
+}

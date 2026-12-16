@@ -1,0 +1,31 @@
+# examples:
+#   periodic_cleanup:
+#     class: CleanSoftDeletedRecordsJob
+#     queue: background
+#     args: [ 1000, { batch_size: 500 } ]
+#     schedule: every hour
+#   periodic_cleanup_with_command:
+#     command: "SoftDeletedRecord.due.delete_all"
+#     priority: 2
+#     schedule: at 5am every day
+
+production:
+  recover_outbound_deliveries:
+    class: RecoverOutboundDeliveriesJob
+    schedule: every minute
+
+  prune_ai_evidence:
+    command: "Telemetry::Evidence.prune!"
+    schedule: every hour at minute 27
+
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
+
+  poll_google_reviews:
+    class: PollGoogleReviewsJob
+    schedule: every 15 minutes
+
+  refresh_instagram_tokens:
+    class: RefreshInstagramTokensJob
+    schedule: at 4am every day

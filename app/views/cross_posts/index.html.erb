@@ -1,0 +1,23 @@
+<%= turbo_stream_from current_business, :cross_posts %>
+
+<%= render "shared/components/extension_banner" %>
+
+<div class="flex justify-between items-center mb-6">
+  <div>
+    <h1 class="text-2xl font-bold"><%= t("cross_posts.index.title") %></h1>
+    <p class="text-sm opacity-60 mt-1"><%= t("cross_posts.index.subtitle") %></p>
+  </div>
+</div>
+
+<div id="cross_posts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+  <% @items.each do |item| %>
+    <%= render "cross_posts/item_card", item: item %>
+  <% end %>
+</div>
+
+<% if @items.empty? %>
+  <div id="cross_posts_empty" class="text-center py-12">
+    <p class="text-sm opacity-50"><%= t("cross_posts.index.empty") %></p>
+    <p class="text-xs opacity-40 mt-1"><%= t("cross_posts.index.empty_hint") %></p>
+  </div>
+<% end %>

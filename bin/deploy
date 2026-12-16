@@ -1,0 +1,104 @@
+#!/bin/bash
+# Deploy Dashi to production via SSH + Docker on your configured host.
+# Usage: bin/deploy
+set -euo pipefail
+
+SERVER="${DEPLOY_HOST:?Set DEPLOY_HOST to your server}"
+SSH_USER="${DEPLOY_USER:?Set DEPLOY_USER to your SSH user}"
+SSH_KEY="${DEPLOY_SSH_KEY:-$HOME/.ssh/id_ed25519}"
+APP_DIR="${DEPLOY_APP_DIR:?Set DEPLOY_APP_DIR to the absolute remote app directory}"
+# The path is passed through an SSH command string; restrict it before any network access.
+[[ "$APP_DIR" =~ ^/[a-zA-Z0-9_./-]+$ ]] || { echo "Invalid DEPLOY_APP_DIR" >&2; exit 1; }
+
+# Keep the live server environment by default; local files can contain stale credentials.
+if [ "${DEPLOY_UPLOAD_ENV:-false}" = "true" ]; then
+  test -f .env.production || { echo "ERROR: .env.production is missing"; exit 1; }
+  grep -q '^SECRET_KEY_BASE=.' .env.production || { echo "ERROR: stable SECRET_KEY_BASE required"; exit 1; }
+fi
+REVISION=$(git rev-parse HEAD)
+
+echo "==> Syncing code to server..."
+rsync -az --delete \
+  --exclude='.git' \
+  --exclude='.agents' \
+  --exclude='project.md' \
+  --exclude='backups' \
+  --exclude='node_modules' \
+  --exclude='/mobile' \
+  --exclude='tmp' \
+  --exclude='log' \
+  --exclude='storage' \
+  --exclude='.env*' \
+  --exclude='prod.env' \
+  --exclude='.kamal/secrets' \
+  --exclude='config/master.key' \
+  --exclude='config/credentials' \
+  --exclude='config/credentials.yml.enc' \
+  --exclude='notes' \
+  --exclude='screens' \
+  -e "ssh -i $SSH_KEY" \
+  . "$SSH_USER@$SERVER:$APP_DIR/"
+
+if [ "${DEPLOY_UPLOAD_ENV:-false}" = "true" ]; then
+  scp -i "$SSH_KEY" .env.production "$SSH_USER@$SERVER:$APP_DIR/.env.production"
+fi
+ssh -i "$SSH_KEY" "$SSH_USER@$SERVER" "printf '%s\n' '$REVISION' > '$APP_DIR/.release-revision'"
+
+echo "==> Building Docker image on server..."
+ssh -i "$SSH_KEY" "$SSH_USER@$SERVER" "bash -s -- '$APP_DIR'" <<'REMOTE'
+set -e
+cd "$1"
+rm -rf mobile
+
+echo "Building image..."
+DOCKER_BUILDKIT="${DOCKER_BUILDKIT:-0}" docker build -t dashi:latest .
+
+echo "Running database migrations..."
+docker run --rm \
+  --add-host=host.docker.internal:host-gateway \
+  --env-file .env.production \
+  dashi:latest \
+  ./bin/rails db:prepare
+
+# Preserve a rollback image and check configuration before interrupting the app.
+grep -q '^SECRET_KEY_BASE=.' .env.production
+REVISION=$(cat .release-revision)
+docker tag "$(docker inspect dashi-web --format '{{.Image}}')" dashi:previous
+NETWORK_ARGS=()
+if grep -q '^OTEL_ENABLED=true$' .env.production; then
+  docker network inspect dashi-observability >/dev/null
+  curl -fsS http://127.0.0.1:16686/api/v3/services >/dev/null
+  NETWORK_ARGS=(--network dashi-observability)
+fi
+
+echo "Starting new container..."
+docker stop -t 60 dashi-web
+docker rm dashi-web
+docker run -d \
+  --name dashi-web \
+  --restart=unless-stopped \
+  "${NETWORK_ARGS[@]}" \
+  -e APP_REVISION="$REVISION" \
+  --add-host=host.docker.internal:host-gateway \
+  -p 80:80 \
+  -v dashi_storage:/rails/storage \
+  -v dashi_logs:/rails/log \
+  --log-driver json-file \
+  --log-opt max-size=50m \
+  --log-opt max-file=10 \
+  --env-file .env.production \
+  dashi:latest
+
+echo "Waiting for health check..."
+for attempt in $(seq 1 60); do
+  if curl -fsS http://127.0.0.1/up >/dev/null; then
+    echo "Application healthy at revision $REVISION"
+    exit 0
+  fi
+  sleep 1
+done
+docker logs dashi-web --tail 30
+echo "ERROR: health check failed; previous image retained as dashi:previous"
+exit 1
+
+REMOTE

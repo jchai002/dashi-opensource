@@ -1,0 +1,251 @@
+#!/bin/bash
+# Packages and publishes the Chrome extension to the Chrome Web Store.
+#
+# Prerequisites (one-time setup):
+#   1. Go to https://console.cloud.google.com/apis/credentials
+#   2. Create an OAuth 2.0 Client ID (Desktop app)
+#   3. Set these env vars in .env or export them:
+#      - CWS_CLIENT_ID       (OAuth client ID)
+#      - CWS_CLIENT_SECRET   (OAuth client secret)
+#      - CWS_REFRESH_TOKEN   (OAuth refresh token — see below)
+#      - CWS_EXTENSION_ID    (your extension ID from the developer dashboard)
+#
+#   To get the refresh token, run:
+#     bin/publish-ext --setup
+#
+# Usage:
+#   bin/publish-ext                # bump version, zip, upload, and publish
+#   bin/publish-ext --upload-only  # bump version, zip, and upload without publishing
+#   bin/publish-ext --zip-only     # bump version and create the zip
+#   bin/publish-ext --no-bump      # zip, upload, and publish without changing manifest version
+#   bin/publish-ext --setup        # get OAuth refresh token
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(dirname "$SCRIPT_DIR")"
+EXT_DIR="$ROOT_DIR/extension"
+ZIP_PATH="$ROOT_DIR/tmp/extension.zip"
+SHOULD_BUMP=1
+SHOULD_UPLOAD=1
+SHOULD_PUBLISH=1
+
+usage() {
+  cat <<'HELP'
+Usage:
+  bin/publish-ext                # bump version, zip, upload, and publish
+  bin/publish-ext --upload-only  # bump version, zip, and upload without publishing
+  bin/publish-ext --zip-only     # bump version and create the zip
+  bin/publish-ext --no-bump      # zip, upload, and publish without changing manifest version
+  bin/publish-ext --setup        # get OAuth refresh token
+HELP
+}
+
+# Load env vars
+if [ -f "$ROOT_DIR/.env" ]; then
+  set -a
+  source "$ROOT_DIR/.env"
+  set +a
+fi
+
+require_command() {
+  if ! command -v "$1" >/dev/null 2>&1; then
+    echo "Error: '$1' is required but was not found"
+    exit 1
+  fi
+}
+
+json_value() {
+  python3 -c "import json,sys; print(json.load(sys.stdin).get('$1', ''))"
+}
+
+# Bump version in manifest.json
+bump_version() {
+  local manifest="$EXT_DIR/manifest.json"
+  local current=$(grep '"version"' "$manifest" | sed 's/.*"\([0-9.]*\)".*/\1/')
+  local major=$(echo "$current" | cut -d. -f1)
+  local minor=$(echo "$current" | cut -d. -f2)
+  local patch=$(echo "$current" | cut -d. -f3)
+  local new_version="$major.$minor.$((patch + 1))"
+  sed -i "s/\"version\": \"$current\"/\"version\": \"$new_version\"/" "$manifest"
+  echo "Version: $current → $new_version"
+}
+
+# Create zip
+create_zip() {
+  mkdir -p "$(dirname "$ZIP_PATH")"
+  rm -f "$ZIP_PATH"
+  cd "$EXT_DIR"
+  zip -r "$ZIP_PATH" . -x '*.DS_Store' '__MACOSX/*' '*/.git/*' '*/node_modules/*'
+  cd "$ROOT_DIR"
+  echo "Zip created: $ZIP_PATH ($(du -h "$ZIP_PATH" | cut -f1))"
+}
+
+# OAuth setup — get refresh token via localhost redirect
+setup_oauth() {
+  if [ -z "$CWS_CLIENT_ID" ] || [ -z "$CWS_CLIENT_SECRET" ]; then
+    echo "Error: Set CWS_CLIENT_ID and CWS_CLIENT_SECRET first"
+    exit 1
+  fi
+
+  REDIRECT_URI="http://localhost:8234"
+
+  echo "Open this URL in your browser:"
+  echo ""
+  echo "https://accounts.google.com/o/oauth2/auth?response_type=code&scope=https://www.googleapis.com/auth/chromewebstore&client_id=$CWS_CLIENT_ID&redirect_uri=$REDIRECT_URI&access_type=offline&prompt=consent"
+  echo ""
+  echo "Waiting for redirect on localhost:8234..."
+
+  # Start a tiny server to catch the redirect and extract the code
+  AUTH_CODE=$(python3 -c "
+import http.server, urllib.parse
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        code = q.get('code', [''])[0]
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b'Authorization received! You can close this tab.')
+        print(code, flush=True)
+        raise SystemExit
+    def log_message(self, *a): pass
+http.server.HTTPServer(('127.0.0.1', 8234), H).handle_request()
+")
+
+  if [ -z "$AUTH_CODE" ]; then
+    echo "Error: No authorization code received"
+    exit 1
+  fi
+
+  echo "Got auth code, exchanging for token..."
+
+  RESPONSE=$(curl -s -X POST "https://oauth2.googleapis.com/token" \
+    --data-urlencode "client_id=$CWS_CLIENT_ID" \
+    --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+    --data-urlencode "code=$AUTH_CODE" \
+    --data-urlencode "grant_type=authorization_code" \
+    --data-urlencode "redirect_uri=$REDIRECT_URI")
+
+  REFRESH_TOKEN=$(echo "$RESPONSE" | json_value refresh_token)
+
+  if [ -n "$REFRESH_TOKEN" ]; then
+    echo ""
+    echo "Add this to your .env:"
+    echo "CWS_REFRESH_TOKEN=$REFRESH_TOKEN"
+  else
+    echo "Error getting refresh token:"
+    echo "$RESPONSE"
+  fi
+  exit 0
+}
+
+# Get access token from refresh token
+get_access_token() {
+  RESPONSE=$(curl -s -X POST "https://oauth2.googleapis.com/token" \
+    --data-urlencode "client_id=$CWS_CLIENT_ID" \
+    --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+    --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" \
+    --data-urlencode "grant_type=refresh_token")
+
+  ACCESS_TOKEN=$(echo "$RESPONSE" | json_value access_token)
+
+  if [ -z "$ACCESS_TOKEN" ]; then
+    echo "Error getting access token:"
+    echo "$RESPONSE"
+    exit 1
+  fi
+}
+
+# Upload zip to Chrome Web Store
+upload() {
+  echo "Uploading..."
+  RESPONSE=$(curl -s -X PUT \
+    "https://www.googleapis.com/upload/chromewebstore/v1.1/items/$CWS_EXTENSION_ID" \
+    -H "Authorization: Bearer $ACCESS_TOKEN" \
+    -H "x-goog-api-version: 2" \
+    -H "Content-Type: application/zip" \
+    -T "$ZIP_PATH")
+
+  STATUS=$(echo "$RESPONSE" | json_value uploadState)
+
+  if [ "$STATUS" = "SUCCESS" ]; then
+    echo "Upload successful"
+  else
+    echo "Upload failed:"
+    echo "$RESPONSE"
+    exit 1
+  fi
+}
+
+# Publish the uploaded extension
+publish() {
+  echo "Publishing..."
+  RESPONSE=$(curl -s -X POST \
+    "https://www.googleapis.com/chromewebstore/v1.1/items/$CWS_EXTENSION_ID/publish" \
+    -H "Authorization: Bearer $ACCESS_TOKEN" \
+    -H "x-goog-api-version: 2" \
+    -H "Content-Length: 0")
+
+  if echo "$RESPONSE" | python3 -c "import json,sys; data=json.load(sys.stdin); sys.exit(0 if 'OK' in data.get('status', []) else 1)"; then
+    echo "Published! Extension will be live after Chrome Web Store review."
+  else
+    echo "Publish response:"
+    echo "$RESPONSE"
+  fi
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --setup)
+      require_command python3
+      require_command curl
+      setup_oauth
+      ;;
+    --zip-only)
+      SHOULD_UPLOAD=0
+      SHOULD_PUBLISH=0
+      ;;
+    --upload-only)
+      SHOULD_PUBLISH=0
+      ;;
+    --no-bump)
+      SHOULD_BUMP=0
+      ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1"
+      usage
+      exit 1
+      ;;
+  esac
+  shift
+done
+
+require_command zip
+require_command curl
+require_command python3
+
+if [ "$SHOULD_UPLOAD" -eq 1 ] && { [ -z "$CWS_CLIENT_ID" ] || [ -z "$CWS_CLIENT_SECRET" ] || [ -z "$CWS_REFRESH_TOKEN" ] || [ -z "$CWS_EXTENSION_ID" ]; }; then
+  echo "Missing env vars. Run 'bin/publish-ext --setup' first."
+  echo "Required: CWS_CLIENT_ID, CWS_CLIENT_SECRET, CWS_REFRESH_TOKEN, CWS_EXTENSION_ID"
+  exit 1
+fi
+
+if [ "$SHOULD_BUMP" -eq 1 ]; then
+  bump_version
+else
+  echo "Version bump skipped"
+fi
+
+create_zip
+
+if [ "$SHOULD_UPLOAD" -eq 1 ]; then
+  get_access_token
+  upload
+fi
+
+if [ "$SHOULD_PUBLISH" -eq 1 ]; then
+  publish
+fi

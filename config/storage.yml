@@ -1,0 +1,26 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# S3-compatible cloud storage. Switching providers = changing env vars, no code
+# changes.
+amazon:
+  service: S3
+  access_key_id: <%= ENV["STORAGE_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["STORAGE_SECRET_ACCESS_KEY"] %>
+  region: <%= ENV.fetch("STORAGE_REGION", "auto") %>
+  bucket: <%= ENV.fetch("STORAGE_BUCKET", "dashi-storage") %>
+  endpoint: <%= ENV["STORAGE_ENDPOINT"] %>
+  force_path_style: true
+
+# Use during migration: writes to both cloud and local, reads from cloud.
+# Set config.active_storage.service = :mirror temporarily.
+mirror:
+  service: Mirror
+  primary: amazon
+  mirrors:
+    - local

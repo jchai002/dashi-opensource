@@ -1,0 +1,29 @@
+<%# Append AI response to the chat (user message is shown eagerly by JS) %>
+<%= turbo_stream.append "messages" do %>
+  <%= render "message", message: @user_message %>
+  <% if @ai_message %>
+    <%= render "message", message: @ai_message %>
+  <% end %>
+<% end %>
+
+<%# Remove the eagerly-inserted pending bubble now that server versions are in %>
+<%= turbo_stream.remove "pending-message" %>
+
+<%# Show spinner overlay — extraction job is running in background %>
+<%= turbo_stream.replace "kb_loading" do %>
+  <div id="kb_loading" class="absolute inset-0 z-10 bg-base-100/80 flex items-center justify-center">
+    <span class="loading loading-spinner loading-md text-primary"></span>
+  </div>
+<% end %>
+
+<%# Replace the form to clear the input field %>
+<%= turbo_stream.replace "message_form_container" do %>
+  <div id="message_form_container">
+    <%= render "message_form" %>
+  </div>
+<% end %>
+
+<%# Update the header to show "I'm done" button after enough messages %>
+<%= turbo_stream.replace "header_actions" do %>
+  <%= render "header_actions", business: @business %>
+<% end %>

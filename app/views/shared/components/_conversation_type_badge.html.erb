@@ -1,0 +1,3 @@
+<%# Conversation type badge (DM/Comment/Review). Color-coded per type.
+    Usage: render "shared/components/conversation_type_badge", type: "dm" %>
+<div class="badge badge-sm border-0 <%= conversation_type_badge_class(type) %>"><%= t("conversation_types.#{type}") %></div>

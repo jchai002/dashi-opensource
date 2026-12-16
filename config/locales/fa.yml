@@ -1,0 +1,853 @@
+---
+fa:
+  shared:
+    notification_banner: "اطلاع‌رسانی تنظیم نشده است — هنگامی که مشتریان به شما پیام دهند، هشداری دریافت نخواهید کرد."
+    notification_banner_link: "همین الان تنظیم کنید"
+
+  common:
+    app_name: Dashi
+    you: شما
+    websites_crawled:
+      one: 1 وب‌سایت بررسی شد
+      other: "%{count} وب‌سایت بررسی شد"
+    documents_uploaded:
+      one: 1 سند بارگذاری شد
+      other: "%{count} سند بارگذاری شد"
+    back: بازگشت
+    cancel: لغو
+    save: ذخیره
+    edit: ویرایش
+    delete: حذف
+    details: جزئیات
+    connect: اتصال
+    disconnect: قطع اتصال
+    regenerate: بازتولید
+    retry: تلاش مجدد
+    not_connected: متصل نیست
+    selected: انتخاب شده
+    ai_draft: پیش‌نویس هوش مصنوعی
+    posting_to: 'انتشار در:'
+    no_page_added: هیچ صفحه %{platform} اضافه نشده است.
+    no_oauth_hint: برای فعال کردن انتشار مستقیم، %{platform} را از طریق OAuth متصل
+      کنید. به جای آن از "انتشار از طریق مرورگر" استفاده کنید.
+    publishing_to: در حال انتشار در %{platform}...
+    view_post: مشاهده پست
+    posted_at: 'منتشر شده:'
+    post_via_browser: انتشار از طریق مرورگر
+    mark_as_posted: علامت‌گذاری به عنوان منتشرشده
+    mark_as_posted_confirm: فقط پس از انتشار موفق در پلتفرم، آن را منتشرشده علامت‌گذاری کنید.
+    confirm: تأیید
+    error: مشکلی پیش آمد. لطفاً دوباره تلاش کنید.
+    facebook_page: صفحه Facebook
+    facebook_messenger: Facebook Messenger
+    sending: در حال ارسال...
+    sent_to_extension: به افزونه ارسال شد!
+    crawling_website: در حال خزیدن وب‌سایت...
+    processing_files: "در حال پردازش فایل‌ها..."
+    send_failed_retry: ارسال ناموفق بود. برای تلاش مجدد کلیک کنید.
+    files_skipped: "%{count} فایل رد شد — نوع فایل پشتیبانی نمی‌شود. قابل قبول: PDF،
+      Word، Excel، CSV، TXT، Markdown."
+    more_files: "+%{count} فایل دیگر"
+    extension_not_configured: شناسه افزونه پیکربندی نشده است.
+    chrome_not_available: افزونه Chrome در دسترس نیست.
+    extension_not_responding: افزونه پاسخ نمی‌دهد.
+    knowledge_base: پایگاه دانش کسب‌وکار
+    unlimited: نامحدود
+    upload: بارگذاری
+    tos_agreement_html: "با استفاده از Dashi، شما با %{tos_link} ما موافقت می‌کنید."
+  activerecord:
+    attributes:
+      business:
+        name: نام کسب‌وکار
+        owner_name: نام مالک
+        timezone: منطقه زمانی
+        preferred_language: زبان اطلاع‌رسانی
+        notification_channel: کانال اطلاع‌رسانی
+        notification_address: شماره اطلاع‌رسانی
+        knowledge_base: پایگاه دانش کسب‌وکار
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: باید تصویر JPEG، PNG، WebP یا GIF باشد
+              file_size: بیش از حد بزرگ است (حداکثر %{max})
+  statuses:
+    pending: در انتظار
+    pending_draft: در انتظار پیش‌نویس
+    pending_approval: در انتظار تأیید
+    approved: تأیید شده
+    rejected: رد شده
+    expired: منقضی شده
+    sent: ارسال شده
+    revising: در حال بازبینی
+    parsing: در حال تجزیه
+    parsed: تجزیه شده
+    failed: ناموفق
+    adapting: در حال تطبیق
+    ready: آماده
+    posted: منتشر شده
+    publishing: در حال انتشار
+    active: فعال
+    archived: بایگانی شده
+    analyzing: در حال تحلیل
+    planning: در حال برنامه‌ریزی
+    rendering: در حال رندر
+    unprocessed: در صف
+    draft_failed: "پیش‌نویس ناموفق"
+    send_failed: "ارسال ناموفق"
+    no_response: "نیازی به پاسخ نیست"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: انگلیسی
+    zh_CN: چینی (ساده‌شده)
+    zh_TW: چینی (سنتی)
+    vi: ویتنامی
+    ko: کره‌ای
+    es: اسپانیایی
+    ja: ژاپنی
+    ar: عربی
+    hi: هندی
+    gu: گجراتی
+    pa: پنجابی
+    pt: پرتغالی
+    fr: فرانسوی
+    ru: روسی
+    fa: فارسی
+    ur: اردو
+    th: تایلندی
+    tl: فیلیپینی
+    sr: صربی
+  conversation_types:
+    dm: پیام
+    comment: نظر
+    review: بررسی
+  post_types:
+    text: متن
+    image: تصویر
+    video: ویدیو
+  dropzone:
+    drop_photos_here: عکس‌ها را اینجا رها کنید
+    accepted_formats: JPG، PNG، WebP، GIF
+  notifications:
+    send_failed: ارسال پاسخ شما به %{customer_name} در %{platform} پس از چندین تلاش
+      ناموفق بود.
+    send_failed_instructions: ۱ را بفرستید برای تلاش مجدد، یا ۲ برای لغو.
+    new_message: |-
+      پیام جدید مشتری برای حساب %{platform} شما دریافت شد.
+
+      از %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      نظر جدید روی پست %{platform} شما.
+
+      از %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      پاسخ پیشنهادی:
+      "%{draft_reply}"
+    pending_messages:
+      one: ۱ پیام
+      other: "%{count} پیام"
+    pending_reviews:
+      one: ۱ نظر
+      other: "%{count} نظر"
+    pending_comments:
+      one: ۱ کامنت
+      other: "%{count} کامنت"
+    pending_waiting: "+%{items} در انتظار"
+    instructions: برای ارسال ۱، برای رد شدن ۲ را بفرستید، یا بازخورد خود را بنویسید.
+    auto_replied: "Dashi به‌صورت خودکار به پیامی در حساب %{platform} شما پاسخ داد.\n\n%{customer_name} گفت:\n\"%{customer_message}\"\n\nDashi پاسخ داد:\n\"%{reply}\""
+
+  bookings:
+    upcoming: رزروهای آینده
+    no_bookings: رزروی آینده‌ای وجود ندارد
+    time: زمان
+    resource: منبع
+    customer: مشتری
+    contact: تماس
+    notes: یادداشت‌ها
+    unassigned: تخصیص نیافته
+    view_all: "مشاهده همه"
+    page_subtitle: "همه رزروهای آینده مدیریت شده توسط Dashi"
+
+  sms:
+    rejected: رد شد. اگر می‌خواهید پاسخ دهید، شبکه‌های اجتماعی خود را مستقیماً بررسی
+      کنید.
+    kb_suggestion: |-
+      Dashi متوجه شد که شما یک واقعیت را در آخرین پاسخ خود اصلاح کردید:
+      "%{suggestion}"
+
+      آیا پایگاه دانش شما به‌روزرسانی شود؟
+      1 = بله
+      2 = خیر
+    kb_updated: 'انجام شد! پایگاه دانش شما با این اطلاعات به‌روزرسانی شد: "%{fact}"'
+    kb_temp_suggestion: "Dashi یک وضعیت موقت در آخرین پاسخ شما متوجه شد:\n\"%{suggestion}\"\n\nآیا این را به یادداشت‌های موقت شما اضافه کنم؟\n1 = بله\n2 = خیر"
+    kb_temp_updated: "انجام شد! یادداشت موقت اضافه شد: \"%{fact}\""
+    booking_confirmed: "رزرو تأیید شد: %{customer} با %{resource} در %{date} ساعت %{time}."
+    booking_conflict: "رزرو %{customer} در ساعت %{time} تأیید نشد — تداخل زمانی. لطفاً داشبورد خود را بررسی کنید."
+    resource_voided: "'%{name}' از پایگاه دانش شما حذف شد اما %{count} رزرو آینده دارد. لطفاً از داشبورد مجدداً تخصیص دهید یا لغو کنید."
+  telegram:
+    btn_approve: تأیید و ارسال
+    btn_reject: رد شدن
+    btn_kb_yes: بله
+    btn_kb_no: خیر
+    kb_suggestion: |-
+      Dashi متوجه شد که شما یک واقعیت را در آخرین پاسخ خود اصلاح کردید:
+      "%{suggestion}"
+
+      آیا پایگاه دانش شما به‌روزرسانی شود؟
+    kb_accepted: انجام شد! پایگاه دانش شما به‌روزرسانی شد.
+    kb_temp_suggestion: "Dashi یک وضعیت موقت در آخرین پاسخ شما متوجه شد:\n\"%{suggestion}\"\n\nآیا این را به یادداشت‌های موقت شما اضافه کنم؟"
+    kb_temp_accepted: انجام شد! یادداشت موقت اضافه شد.
+    kb_rejected: متوجه شدم، تغییری اعمال نشد.
+    linked_success: به %{business_name} متصل شد! اطلاع‌رسانی پیش‌نویس پاسخ‌ها را اینجا
+      دریافت خواهید کرد.
+    approved: ارسال شد!
+    rejected: رد شد.
+    btn_retry: تلاش مجدد
+    btn_dismiss: لغو
+    retrying: در حال تلاش مجدد...
+    dismissed: لغو شد.
+    revision_received: دریافت شد، در حال بازبینی پیش‌نویس...
+    instructions: دکمه زیر را فشار دهید، یا بازخورد خود را برای بازبینی بنویسید.
+    notification_expired: "این اعلان منقضی شده است."
+    suggestion_expired: "این پیشنهاد منقضی شده است."
+  navbar:
+    dashboard: داشبورد
+    businesses: کسب‌وکارها
+    conversations: مکالمات
+    posts_menu: پست‌ها
+    cross_posts: انتشار متقابل
+    posts: پست‌های تولیدشده
+    media: رسانه
+    bookings: رزروها
+    business_settings: تنظیمات کسب‌وکار
+    account_settings: تنظیمات حساب
+    sign_out: خروج
+    admin: مدیریت
+    settings: تنظیمات
+    language: زبان
+  sessions:
+    new:
+      tagline: سفیر شبکه‌های اجتماعی شما
+      email: ایمیل
+      password: رمز عبور
+      sign_in: ورود
+      or: یا
+      sign_in_google: ورود با Google
+      no_account: حساب کاربری ندارید؟
+      sign_up: ثبت‌نام
+      forgot_password: رمز عبور را فراموش کرده‌اید؟
+  password_resets:
+    new:
+      title: فراموشی رمز عبور
+      instructions: ایمیل خود را وارد کنید تا لینک بازنشانی رمز عبور برایتان ارسال
+        شود.
+      submit: ارسال لینک بازنشانی
+      back_to_login: بازگشت به صفحه ورود
+    create:
+      check_email: اگر حسابی با این ایمیل وجود داشته باشد، لینک بازنشانی رمز عبور
+        ارسال شده است.
+      use_oauth: این حساب از ورود با %{provider} استفاده می‌کند. با %{provider} وارد
+        شوید.
+    edit:
+      title: بازنشانی رمز عبور
+      invalid_token: این لینک بازنشانی نامعتبر یا منقضی شده است. لطفاً لینک جدیدی
+        درخواست کنید.
+      submit: بازنشانی رمز عبور
+    update:
+      success: رمز عبور با موفقیت بازنشانی شد. اکنون وارد شده‌اید.
+  registrations:
+    new:
+      tagline: حساب کاربری خود را بسازید و شروع کنید.
+      name: نام
+      email: ایمیل
+      password: رمز عبور
+      confirm_password: تأیید رمز عبور
+      sign_up: ثبت‌نام
+      have_account: قبلاً حساب دارید؟
+      sign_in: ورود
+  account:
+    edit:
+      title: تنظیمات حساب
+      change_password: تغییر رمز عبور
+      set_password: تنظیم رمز عبور
+      set_password_hint: یک رمز عبور اضافه کنید تا بتوانید با ایمیل هم وارد شوید.
+      current_password: رمز عبور فعلی
+      current_password_incorrect: رمز عبور فعلی اشتباه است.
+      new_password: رمز عبور جدید
+      confirm_password: تأیید رمز عبور
+      update_password: به‌روزرسانی رمز عبور
+      password_blank: رمز عبور جدید نمی‌تواند خالی باشد.
+      password_too_short: رمز عبور جدید باید حداقل ۸ کاراکتر باشد.
+      password_mismatch: تأیید رمز عبور مطابقت ندارد.
+      password_updated: رمز عبور به‌روزرسانی شد.
+      change_email: تغییر ایمیل
+      current_email: ایمیل فعلی
+      new_email: ایمیل جدید
+      update_email: به‌روزرسانی ایمیل
+      email_blank: ایمیل نمی‌تواند خالی باشد.
+      email_same: این همان ایمیل فعلی شماست.
+      email_taken: این ایمیل قبلاً استفاده شده است.
+      email_confirmation_sent: ایمیل تأیید به %{email} ارسال شد. صندوق ورودی خود را
+        بررسی کنید.
+      email_pending: در انتظار تأیید %{email}. صندوق ورودی خود را بررسی کنید.
+      email_changed: ایمیل با موفقیت به‌روزرسانی شد.
+      delete_account: حذف حساب
+      delete_warning: این عمل حساب، کسب‌وکار و تمام داده‌های مرتبط شما را برای همیشه
+        حذف می‌کند. این عمل قابل بازگشت نیست.
+      delete_confirm: آیا مطمئن هستید؟ حساب و تمام داده‌های شما برای همیشه حذف خواهد
+        شد.
+      delete_password_incorrect: رمز عبور اشتباه است.
+      account_deleted: حساب شما حذف شد.
+      admin_email_locked: ایمیل مدیر قابل تغییر نیست.
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: کسب‌وکارها
+      conversations:
+        one: "%{count} مکالمه"
+        other: "%{count} مکالمه"
+    show:
+      owner: 'مالک:'
+      language: 'زبان:'
+      channel: 'کانال:'
+      notification_channel: 'کانال اعلان:'
+      phone: 'تلفن:'
+      notification_number: 'شماره اعلان:'
+      timezone: 'منطقه زمانی:'
+      daily_remaining: 'مصرف AI باقی‌مانده امروز:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: ویرایش با هوش مصنوعی
+      kb_empty: پایگاه دانش کسب‌وکار شما خالی است. Dashi برای پاسخگویی به مشتریان
+        به آن نیاز دارد.
+      platform_connections: اتصال پلتفرم‌ها
+      instagram_dms: پیام‌های Instagram
+      connected: متصل
+      disconnect_instagram: اتصال Instagram قطع شود؟
+      instagram_connect_prompt: حساب حرفه‌ای Instagram خود را متصل کنید (تجاری یا
+        تولیدکننده محتوا).
+      connect_instagram: اتصال Instagram
+      google_business: نمایه کسب‌وکار Google
+      disconnect_google: اتصال نمایه کسب‌وکار Google قطع شود؟
+      connect_google: اتصال Google
+      messages: پیام‌ها
+      google_reviews: نظرات Google
+      no_messages: هنوز پیامی وجود ندارد.
+      no_reviews: هنوز نظری وارد نشده است. نظرات هر ۱۵ دقیقه به‌طور خودکار دریافت
+        می‌شوند.
+      connect_google_reviews: برای مشاهده نظرات، نمایه کسب‌وکار Google را متصل کنید.
+      reply_all_reviews:
+        one: پاسخ به 1 نظر بی‌پاسخ
+        other: پاسخ به %{count} نظر بی‌پاسخ
+      bulk_reply_confirm: این کار به‌طور خودکار پاسخ‌ها را برای تمام نظرات بی‌پاسخ تنظیم و ارسال می‌کند. هر پاسخ بدون درخواست تأیید شما ارسال می‌شود. این ممکن است چند دقیقه طول بکشد. ادامه می‌دهید؟
+      recent_activity: فعالیت اخیر
+      platform_connections_subtitle: پلتفرم‌های اجتماعی خود را متصل کنید تا Dashi
+        بتواند پیام‌های مشتریان را دریافت و پاسخ دهد.
+      comments: نظرات
+      no_comments: هنوز نظری وجود ندارد.
+    edit:
+      title: ویرایش %{name}
+      business_info: اطلاعات کسب‌وکار
+      notifications: اطلاع‌رسانی
+      contact_details: اطلاعات تماس
+      channel_needs_sms: اعلان‌ها ارسال نخواهند شد — شماره SMS را در بخش اطلاعات تماس زیر اضافه کنید.
+      channel_needs_whatsapp: اعلان‌ها ارسال نخواهند شد — شماره WhatsApp را در بخش اطلاعات تماس زیر اضافه کنید.
+      channel_needs_telegram: اعلان‌ها ارسال نخواهند شد — Telegram را در بخش اطلاعات تماس زیر متصل کنید.
+      notification_language: زبان اطلاع‌رسانی
+      notification_channel: کانال اطلاع‌رسانی
+      sms_number: شماره پیامک
+      whatsapp_number: شماره واتساپ
+      telegram_status: Telegram
+      telegram_linked: متصل
+      telegram_not_linked: متصل نیست
+      telegram_relink: اتصال مجدد Telegram
+      telegram_unlink: قطع اتصال
+      telegram_unlink_confirm: اتصال این حساب Telegram قطع شود؟ بعداً می‌توانید حساب
+        دیگری متصل کنید.
+      telegram_unlinked: اتصال حساب Telegram قطع شد.
+      telegram_channel_warning: تا زمانی که Telegram متصل نشود، اطلاع‌رسانی ارسال
+        نمی‌شود!
+      telegram_unlink_disabled_tip: قبل از قطع اتصال، کانال اطلاع‌رسانی را تغییر دهید
+      telegram_unlink_blocked: تا زمانی که Telegram کانال اطلاع‌رسانی فعال شماست،
+        نمی‌توانید اتصال آن را قطع کنید.
+      sms_channel_warning: بدون شماره پیامک، اطلاع‌رسانی ارسال نمی‌شود!
+      sms_us_only_warning: اطلاع‌رسانی پیامکی فقط برای شماره‌های تلفن آمریکا (+1) در دسترس است. لطفاً برای شماره‌های بین‌المللی از واتساپ یا تلگرام استفاده کنید.
+      whatsapp_channel_warning: بدون شماره واتساپ، اطلاع‌رسانی ارسال نمی‌شود!
+      phone_format_hint: یک شماره تلفن معتبر با کد کشور وارد کنید (مثلاً +۹۸ ۹۱۲ ۱۲۳
+        ۴۵۶۷)
+      notifications_enabled: اعلان‌های فوری
+      notifications_enabled_hint: وقتی پیش‌نویسی نیاز به تأیید شما دارد، هشدار از طریق SMS، واتساپ یا تلگرام دریافت کنید.
+      notifications_off_warning: اعلان‌ها خاموش است. برخی فعالیت‌ها نیاز به تأیید شما دارند — داشبورد را مرتباً بررسی کنید یا اعلان‌ها را دوباره روشن کنید.
+      auto_reply: پاسخ خودکار هوش مصنوعی
+      auto_reply_hint: در صورت فعال بودن، Dashi پاسخ‌های تهیه‌شده توسط هوش مصنوعی
+        را بدون انتظار برای تأیید شما به‌طور خودکار ارسال می‌کند.
+      auto_reply_facebook: پاسخ خودکار به پیام‌های Facebook
+      auto_reply_instagram: پاسخ خودکار به پیام‌های Instagram
+      auto_reply_google: پاسخ خودکار به نظرات Google
+      require_booking_approval: نیاز به تأیید برای رزروها
+      require_booking_approval_hint: وقتی فعال باشد، Dashi همیشه قبل از تأیید رزرو از شما اجازه می‌گیرد — حتی اگر پاسخ خودکار روشن باشد.
+      temporary_notes: یادداشت‌های موقت
+      temporary_notes_hint: وضعیت‌های موقت (ناموجود، رزرو کامل، تعطیلی موقت). این یادداشت‌ها هنگام پاسخ هوش مصنوعی به مشتریان بر پایگاه دانش شما اولویت دارند. وقتی دیگر معتبر نیستند حذف کنید.
+      temporary_notes_placeholder: "- خرچنگ سلطنتی تا ۳۱ مارس ناموجود\n- ۲۳ مارس رزرو کامل\n- تعطیل برای بازسازی ۲۵-۲۸ مارس"
+      clear_temporary_notes: پاک کردن همه
+      clear_temporary_notes_confirm: همه یادداشت‌های موقت حذف شوند؟
+      social_pages: صفحات شبکه‌های اجتماعی
+      social_pages_hint: صفحات Facebook و حساب‌های Instagram خود را برای انتشار متقابل
+        اضافه کنید. صفحاتی که از طریق OAuth اضافه شده‌اند می‌توانند مستقیماً منتشر
+        کنند.
+      facebook_pages: صفحات Facebook
+      instagram_accounts: حساب‌های Instagram
+      select_timezone: "-- انتخاب منطقه زمانی --"
+      message_consent: با ذخیره شماره تلفن خود، شما موافقت می‌کنید که پیام‌های SMS
+        یا WhatsApp از Dashi دریافت کنید، از جمله اعلان‌های پاسخ‌های پیش‌نویس AI.
+        هزینه‌های پیام و داده ممکن است اعمال شود. شما می‌توانید هر زمان با حذف شماره
+        خود انصراف دهید.
+      auto_reply_off: خاموش
+      auto_reply_off_hint: همیشه پیش‌نویس‌ها را برای تأیید شما ارسال کن قبل از پاسخ
+        دادن.
+      auto_reply_confident: وقتی مطمئن است
+      auto_reply_confident_hint: پاسخ خودکار وقتی AI مطمئن است. اول از شما بپرسد وقتی
+        مطمئن نیست یا پاسخ در پایگاه دانش نیست.
+      auto_reply_all: همیشه
+      auto_reply_all_hint: پاسخ خودکار به هر پیام بدون پرسیدن. شما همچنان می‌توانید
+        پاسخ‌های ارسال شده را در داشبورد بررسی کنید.
+  conversations:
+    index:
+      title: مکالمات
+      subtitle: تاریخچه کامل مکالمات بین شما و مشتریانتان.
+      customer: مشتری
+      business: کسب‌وکار
+      platform: پلتفرم
+      status: وضعیت
+      messages: پیام‌ها
+      last_activity: آخرین فعالیت
+      no_conversations: هنوز مکالمه‌ای وجود ندارد.
+      unknown: ناشناس
+    show:
+      owner_edit: ویرایش مالک
+  cross_posts:
+    index:
+      title: انتشار متقابل
+      subtitle: پست‌های وارد شده که می‌توانند در سایر پلتفرم‌های اجتماعی بازنشر شوند.
+      empty: هنوز محتوایی وارد نشده است.
+      empty_hint: از افزونه Dashi Content Bridge برای وارد کردن پست‌های خود استفاده
+        کنید.
+      extension_required: Dashi Content Bridge شناسایی نشد
+      extension_hint: افزونه Chrome را نصب کنید تا قابلیت "انتشار از طریق مرورگر"
+        برای پست‌های شبکه‌های اجتماعی شما فعال شود.
+      install_extension: نصب افزونه
+    show:
+      delete_confirm: این محتوا و تمام تطبیق‌های آن حذف شود؟
+      status: 'وضعیت:'
+      type: 'نوع:'
+      platform: 'پلتفرم:'
+      source: 'منبع:'
+      original_post: پست اصلی
+      parsed_content: محتوای تجزیه‌شده
+      author: 'نویسنده:'
+      parsing: در حال تجزیه محتوا...
+      parse_failed: تجزیه ناموفق بود. می‌توانید از طریق API دوباره تلاش کنید.
+      media: رسانه
+      no_media: رسانه‌ای پیوست نشده است.
+      adaptations: تطبیق‌ها
+      no_adaptations: هنوز تطبیقی وجود ندارد. از دکمه‌های بالا برای ایجاد تطبیق استفاده
+        کنید.
+    item_card:
+      importing: در حال وارد کردن
+      processing: در حال پردازش محتوای %{platform}...
+      untitled: بدون عنوان
+      failed: ناموفق
+      parsed: تجزیه شده
+      no_adaptations: بدون تطبیق
+    facebook_card:
+      active_page: 'صفحه فعال:'
+      active_page_hint: Dashi پیام‌های ارسال شده به این صفحه را نظارت و پاسخ می‌دهد
+      disconnect_confirm: اتصال Facebook قطع شود؟ این کار اتصال Instagram را نیز قطع
+        می‌کند.
+      connect_facebook: اتصال Facebook
+      page_id: شناسه صفحه
+    adaptation_card:
+      tiktok_video_only: TikTok فقط از پست‌های ویدیویی پشتیبانی می‌کند.
+      adapting: در حال تطبیق برای %{platform}...
+      reel_title: عنوان ریل
+      your_edit: ویرایش شما
+      not_connected: حساب %{platform} متصل نیست.
+      adapt_to_english: تطبیق به انگلیسی
+      post_to: انتشار در %{platform}
+      edit_text: ویرایش متن تطبیق‌شده
+    publish:
+      not_ready: تطبیق آماده انتشار نیست.
+      started: در حال انتشار در %{platform}...
+  media_items:
+    index:
+      title: کتابخانه رسانه
+      subtitle: عکس‌ها را اینجا بارگذاری کنید تا هنگام ایجاد پست‌های تولیدشده از آن‌ها
+        استفاده کنید.
+      upload_label: بارگذاری عکس‌ها
+      upload_hint: عکس‌های تکراری به‌طور خودکار رد می‌شوند.
+      empty: هنوز عکسی وجود ندارد.
+      empty_hint: عکس‌ها را بارگذاری کنید تا کتابخانه رسانه خود را بسازید.
+      clear_selection: پاک کردن
+      confirm_bulk_delete: این عکس‌ها حذف شوند؟ این عمل قابل بازگشت نیست.
+      previous: قبلی
+      next: بعدی
+    item_card:
+      analyzed: تحلیل شده
+      used:
+        one: "%{count} بار استفاده شده"
+        other: "%{count} بار استفاده شده"
+      posted:
+        one: "%{count} بار منتشر شده"
+        other: "%{count} بار منتشر شده"
+      delete_confirm: این عکس از کتابخانه شما حذف شود؟
+    flash:
+      uploaded:
+        one: "%{count} عکس بارگذاری شد."
+        other: "%{count} عکس بارگذاری شد."
+      duplicates_skipped:
+        one: "%{count} مورد تکراری رد شد."
+        other: "%{count} مورد تکراری رد شد."
+      deleted: عکس حذف شد.
+      bulk_deleted:
+        one: "%{count} عکس حذف شد."
+        other: "%{count} عکس حذف شد."
+      no_files: لطفاً حداقل یک فایل انتخاب کنید.
+      no_selection: هیچ عکسی انتخاب نشده است.
+      upload_errors:
+        one: "%{count} فایل اعتبارسنجی نشد."
+        other: "%{count} فایل اعتبارسنجی نشد."
+  generated_posts:
+    index:
+      title: پست‌های تولید شده
+      subtitle: پست‌های تولیدشده با هوش مصنوعی که از عکس‌های شما ساخته شده‌اند.
+      new_post: پست جدید
+      create_title: ایجاد
+      quick_video: ویدیوی سریع
+      quick_photo: عکس سریع
+      custom_post: پست سفارشی
+      your_posts: پست‌های شما
+      empty: هنوز پستی وجود ندارد.
+      empty_hint: عکس‌ها را بارگذاری کنید تا محتوای تولیدشده با هوش مصنوعی بسازید.
+    new:
+      title: پست جدید
+      title_label: عنوان (اختیاری)
+      title_placeholder: به پست خود یک نام بدهید...
+      content_type: نوع محتوا
+      content_types:
+        slideshow: ویدیوی اسلایدشو
+        photo_post: پست عکس
+        ai_video: ویدیوی هوش مصنوعی
+      platform: پلتفرم هدف
+      select_photos: عکس‌ها
+      upload_auto_save: بارگذاری‌ها در کتابخانه رسانه ذخیره شده و به‌طور خودکار انتخاب
+        می‌شوند.
+      uploaded_message: عکس(ها) بارگذاری شد.
+      upload_limit_message: "فقط ۸ تصویر اول را می‌توان هر بار آپلود کرد."
+      duplicates_skipped: مورد(های) تکراری قبلاً در کتابخانه شما موجود است — رد شد.
+      or_pick_existing: 'یا از کتابخانه خود انتخاب کنید:'
+      photos_hint: برای ویدیوهای اسلایدشو، ۵ تا ۲۰ عکس بهترین نتیجه را می‌دهد — هوش
+        مصنوعی بهترین‌ها را انتخاب می‌کند. پست‌های عکس می‌توانند هر تعدادی باشند.
+      load_more: بارگذاری بیشتر
+      no_media: هنوز عکسی در کتابخانه شما نیست. از بالا بارگذاری کنید.
+      prompt_label: دستور سفارشی (اختیاری)
+      prompt_placeholder: 'مثلاً: روی منوی جدید تمرکز کن، فضای گرم و دنج ایجاد کن...'
+      prompt_hint: اگر وارد شود، هوش مصنوعی از آن برای هدایت محتوا استفاده می‌کند.
+        اگر خالی بماند، هوش مصنوعی خودش تصمیم می‌گیرد.
+      generate: تولید پست
+    errors:
+      photos_required: لطفاً حداقل یک عکس انتخاب کنید.
+      no_media: هنوز عکسی در کتابخانه رسانه شما نیست. ابتدا چند عکس بارگذاری کنید.
+      tiktok_no_photo_post: TikTok از پست‌های عکسی پشتیبانی نمی‌کند. لطفاً اسلایدشو
+        را انتخاب کنید.
+    show:
+      delete_confirm: این پست و تمام محتوای تولیدشده حذف شود؟
+      analyzing: در حال تحلیل عکس‌های شما...
+      planning: در حال برنامه‌ریزی ترکیب‌بندی...
+      rendering: در حال رندر ویدیو...
+      generation_failed: تولید ناموفق بود. دوباره تلاش کنید.
+      video_preview: پیش‌نمایش ویدیو
+      share_save_video: اشتراک‌گذاری / ذخیره ویدیو
+      mobile_save_video_hint: از صفحه اشتراک‌گذاری استفاده کنید و اگر ذخیره ویدیو نمایش داده شد آن را انتخاب کنید.
+      output_images: تصاویر تولیدشده
+      mobile_save_image_hint: برای ذخیره در گالری، تصویر را لمس کرده و نگه دارید.
+      download: دانلود MP4
+      download_image: دانلود تصویر
+      photos: عکس‌ها
+      platform_label: 'پلتفرم:'
+      content_type_label: 'نوع:'
+      aspect_ratio: 'نسبت تصویر:'
+      music: 'موسیقی:'
+      slides_label: 'اسلایدها:'
+      user_prompt: 'دستور شما:'
+      caption_hashtags: کپشن و هشتگ‌ها
+      title_placeholder: عنوان (حداکثر ۲۰ کاراکتر)
+      hashtags_placeholder: "#هشتگ۱ #هشتگ۲ #هشتگ۳"
+      save_caption: ذخیره
+      photo_analysis: تحلیل عکس
+      quality: کیفیت
+      composition: ترکیب‌بندی برنامه‌ریزی‌شده
+      photo: عکس
+      generate_other: تولید برای پلتفرم‌های دیگر
+      generate_other_hint: از همان عکس‌ها برای ساخت محتوای بهینه‌شده برای پلتفرم‌های
+        دیگر استفاده کنید.
+      generate_for: تولید برای %{platform}
+      post_share: انتشار و اشتراک‌گذاری
+      copy_caption: کپی کپشن
+      copy_title: کپی عنوان
+      copy_post_body: کپی متن پست
+      copied: کپی شد!
+      select_account: 'انتشار در حساب:'
+      post_directly: انتشار مستقیم
+      publishing_btn: در حال انتشار...
+      publish_failed: 'انتشار ناموفق:'
+      post_hint: محتوا را دانلود کرده و کپشن را بچسبانید تا در پلتفرم خود منتشر کنید.
+      revise_with_feedback: بازبینی با بازخورد
+      feedback_placeholder: 'مثلاً: کوتاه‌ترش کن، عکس‌های ۲ و ۳ را جابه‌جا کن، از
+        افکت زوم بیشتر استفاده کن...'
+      revise: بازبینی
+    item_card:
+      untitled: پست بدون عنوان
+      photos: عکس
+      slides: اسلاید
+      analyzing: در حال تحلیل عکس‌ها...
+      planning: در حال برنامه‌ریزی ترکیب‌بندی...
+      rendering: در حال رندر ویدیو...
+  onboarding:
+    notification_setup:
+      title: Dashi چگونه با شما تماس بگیرد؟
+      subtitle: وقتی مشتری به کسب‌وکار شما پیام می‌دهد، Dashi پیش‌نویس پاسخ تهیه کرده
+        و برای تأیید به شما ارسال می‌کند. نحوه دریافت اطلاع‌رسانی را انتخاب کنید.
+      channel_label: کانال ترجیحی
+      phone_label: شماره تلفن
+      phone_placeholder: "+۹۸ ۹۱۲ ۱۲۳ ۴۵۶۷"
+      phone_hint: "کد کشور را وارد کنید. Dashi پیش‌نویس پاسخ‌ها را برای تأیید شما به این شماره ارسال می‌کند. Dashi برای پیامک فقط از شماره‌های آمریکا (+1) پشتیبانی می‌کند؛ برای شماره‌های بین‌المللی از واتساپ استفاده کنید."
+      phone_required: لطفاً شماره تلفن خود را وارد کنید.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: ادامه
+      telegram_link: باز کردن ربات Telegram
+      telegram_hint: دکمه را فشار دهید تا ربات Telegram دشی باز شود، سپس Start را
+        بزنید تا متصل شوید.
+      telegram_linking: در انتظار اتصال Telegram...
+      telegram_linked: Telegram متصل شد!
+      skip: فعلاً رد شود
+  business_assistant:
+    show:
+      title: دستیار کسب‌وکار
+      subtitle: پایگاه دانش خود را به‌روزرسانی کنید، یادداشت‌های موقت اضافه کنید، یا هر سؤالی درباره کسب‌وکارتان از Dashi بپرسید.
+      done: تمام شد
+      back_to_dashboard: داشبورد
+      dashi: Dashi
+      drop_file_here: فایل خود را اینجا رها کنید
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: در حال ساخت همزمان با گفتگو...
+      kb_empty: پایگاه دانش شما با پاسخ دادن به سؤالات در اینجا نمایش داده می‌شود.
+      tn_empty: هنوز یادداشت موقتی وجود ندارد.
+      reply_placeholder: پاسخ...
+  message_actions:
+    ai_draft_reply: پیش‌نویس پاسخ هوش مصنوعی
+    sent: ارسال شده
+    direct_owner_reply: پاسخ داده شد
+    approve_send: تأیید و ارسال
+    edit_with_ai: ویرایش با هوش مصنوعی
+    reject: رد کردن
+    edit_draft: ویرایش پیش‌نویس
+    edit_reply: ویرایش پاسخ
+    ai_feedback_prompt: به هوش مصنوعی بگویید چگونه پاسخ را بهبود دهد
+    ai_feedback_placeholder: 'مثلاً: کوتاه‌ترش کن، ساعات کاری آخر هفته را اضافه کن...'
+    redraft_with_ai: بازنویسی با هوش مصنوعی
+    generating_draft: در حال تولید پیش‌نویس...
+    draft_ai_response: تولید پاسخ هوش مصنوعی
+    delete_reply: حذف پاسخ
+    delete_reply_confirm: این پاسخ از Google حذف شود؟
+    save_update_google: ذخیره و به‌روزرسانی در Google
+    retry_send: ارسال مجدد
+    bad_response: "پاسخ بد؟ به من اطلاع دهید."
+    bad_response_detail: "مشکل چه بود؟ (اختیاری)"
+    bad_response_placeholder: "مثلاً: بیش از حد رسمی، اطلاعات اشتباه، به سؤال پاسخ نداده..."
+    send_feedback: ارسال بازخورد
+    feedback_sent: بازخورد ارسال شد
+  google_location:
+    title: انتخاب مکان
+    subtitle: حساب Google شما چندین مکان دارد. مکان مورد نظر برای اتصال به %{name}
+      را انتخاب کنید.
+  admin:
+    dashboard:
+      title: داشبورد مدیریت
+      businesses: کسب‌وکارها
+      name: نام
+      owner: مالک
+      daily_limit: سقف روزانه
+      view: مشاهده
+    businesses:
+      daily_limit: سقف روزانه هوش مصنوعی
+      daily_limit_hint: برای نامحدود روی ۰ تنظیم کنید. تعداد تماس‌های روزانه هوش مصنوعی
+        این کسب‌وکار را محدود می‌کند.
+      daily_remaining: باقی‌مانده امروز
+      recent_usage: استفاده اخیر
+      time: زمان
+      caller: فراخوان‌کننده
+      provider: ارائه‌دهنده
+      tokens: توکن‌ها
+      cost: هزینه
+      latency: تأخیر
+      no_usage: هنوز استفاده‌ای ثبت نشده است.
+      limit_updated: سقف روزانه به‌روزرسانی شد.
+      limit_update_failed: به‌روزرسانی سقف ناموفق بود.
+    common:
+      calls_today: تماس‌های امروز
+      cost_today: هزینه امروز
+      calls_this_month: تماس‌های این ماه
+      cost_this_month: هزینه این ماه
+  platform_connections:
+    invalid_platform: پلتفرم نامعتبر.
+    blank_identifier: لطفاً شناسه صفحه، نام کاربری یا URL را وارد کنید.
+    invalid_identifier: شناسه %{platform} قابل تجزیه نیست. سعی کنید URL کامل را بچسبانید.
+    connected: "%{platform} متصل شد!"
+    already_connected: آن صفحه %{platform} قبلاً متصل شده است.
+    disconnected: "%{platform} قطع شد."
+    updated: اتصال %{platform} به‌روزرسانی شد.
+    manual_badge: دستی
+    oauth_badge: OAuth
+    default_badge: پیش‌فرض
+    add_manually: افزودن دستی
+    add: افزودن
+    remove: حذف
+    remove_confirm: این اتصال حذف شود؟
+    remove_oauth_hint: برای حذف این اتصال، OAuth خود را از صفحه کسب‌وکار قطع کنید.
+    change: تغییر
+    select_page: انتخاب صفحه %{platform}
+    select_page_hint: صفحه‌ای را که می‌خواهید برای این تطبیق در آن منتشر کنید انتخاب
+      کنید.
+    add_facebook_title: افزودن صفحه Facebook
+    add_facebook_hint: آدرس URL صفحه Facebook یا شناسه عددی صفحه خود را بچسبانید.
+    edit_facebook_title: ویرایش صفحه Facebook
+    facebook_placeholder: https://facebook.com/81531376566572 or 81531376566572
+    add_instagram_title: افزودن حساب Instagram
+    add_instagram_hint: آدرس URL پروفایل Instagram یا نام کاربری خود را بچسبانید.
+    edit_instagram_title: ویرایش حساب Instagram
+    instagram_placeholder: https://instagram.com/yourhandle or @yourhandle
+  flash:
+    not_found: صفحه یافت نشد.
+    sign_in_required: لطفاً برای ادامه وارد شوید.
+    not_authorized: مجاز نیستید.
+    access_denied: دسترسی ممنوع.
+    signed_in: به عنوان %{email} وارد شدید
+    signed_out: خارج شدید
+    oauth_provider_hint: این حساب از ورود با %{provider} استفاده می‌کند. از دکمه "ورود
+      با %{provider}" در زیر استفاده کنید، یا در تنظیمات حساب رمز عبور تنظیم کنید.
+    invalid_credentials: ایمیل یا رمز عبور نامعتبر است.
+    confirm_email_first: لطفاً ابتدا ایمیل خود را تأیید کنید. ایمیل تأیید جدیدی ارسال
+      شده است.
+    auth_failed: 'احراز هویت ناموفق: %{message}'
+    qr_login_invalid: 'این لینک ورود نامعتبر یا منقضی شده است.'
+    invalid_confirmation_link: لینک تأیید نامعتبر یا منقضی شده است.
+    email_confirmed: ایمیل تأیید شد! به Dashi خوش آمدید.
+    check_email_confirm: ایمیل خود را برای تأیید حساب بررسی کنید.
+    business_updated: کسب‌وکار به‌روزرسانی شد.
+    bulk_reviews_started: "در حال پاسخ به نظرات بدون پاسخ در پس‌زمینه..."
+    bulk_reviews_done: "انجام شد! به %{replied} نظر پاسخ داده شد (%{skipped} رد شد)."
+    default_page_set: صفحه پیش‌فرض انتشار روی %{name} تنظیم شد.
+    now_monitoring: 'در حال نظارت: %{name}.'
+    similar_post_exists: یک پست مشابه اخیراً ساخته شده است، بنابراین همان را باز کردیم.
+    marked_as_posted: به عنوان منتشرشده علامت‌گذاری شد.
+    message_not_pending: پیام در انتظار تأیید نیست.
+    message_not_failed: پیام شکست نخورده است.
+    retry_queued: در حال ارسال مجدد...
+    response_approved: پاسخ تأیید و ارسال شد!
+    response_rejected: پاسخ رد شد.
+    draft_requested: پیش‌نویس هوش مصنوعی درخواست شد. چند ثانیه دیگر صفحه را بازخوانی
+      کنید.
+    reply_not_editable: پاسخ فقط پس از ارسال قابل ویرایش است.
+    reply_updated: پاسخ به‌روزرسانی شد!
+    reply_deleted: پاسخ از Google حذف شد.
+    draft_updated: پیش‌نویس به‌روزرسانی شد.
+    draft_feedback_received: ممنون از بازخورد شما!
+    ai_redrafting: هوش مصنوعی در حال بازنویسی...
+    adapting_for: در حال تطبیق برای %{platform}...
+    content_deleted: محتوا حذف شد.
+    adaptation_updated: تطبیق %{platform} به‌روزرسانی شد.
+    business_ready: پروفایل کسب‌وکار شما آماده است!
+    ai_temporarily_unavailable: هوش مصنوعی به دلیل تقاضای بالا موقتاً در دسترس نیست. لطفاً چند لحظه دیگر دوباره امتحان کنید.
+    facebook_connect_failed: اتصال Facebook ناموفق بود. لطفاً دوباره تلاش کنید.
+    facebook_token_failed: اتصال Facebook ناموفق بود. ارتقاء توکن ناموفق بود.
+    facebook_no_pages: اتصال Facebook ناموفق بود. هیچ صفحه‌ای یافت نشد.
+    facebook_connected: Facebook متصل شد! %{count} صفحه متصل شد.
+    facebook_disconnected: "%{count} اتصال Facebook قطع شد."
+    instagram_connect_failed: اتصال Instagram ناموفق بود. لطفاً دوباره تلاش کنید.
+    instagram_profile_failed: اتصال Instagram ناموفق بود. دریافت پروفایل ناموفق بود.
+    instagram_connected: Instagram متصل شد! @%{username}
+    instagram_no_connection: اتصال OAuth برای Instagram یافت نشد.
+    instagram_disconnected: اتصال Instagram قطع شد.
+    google_connect_failed: اتصال Google ناموفق بود. لطفاً دوباره تلاش کنید.
+    google_no_locations: اتصال Google ناموفق بود. هیچ مکانی یافت نشد.
+    google_connected: نمایه کسب‌وکار Google متصل شد!
+    google_session_expired: نشست منقضی شده است. لطفاً Google را مجدداً متصل کنید.
+    google_location_not_found: مکان یافت نشد. لطفاً دوباره تلاش کنید.
+    google_disconnected: "%{count} اتصال Google قطع شد."
+    post_generating: پست شما در حال تولید است! پیشرفت را اینجا مشاهده خواهید کرد.
+    post_deleted: پست حذف شد.
+    post_regenerating: در حال بازتولید پست...
+    post_not_ready: پست آماده بازتولید نیست.
+    post_generating_for: در حال تولید پست برای %{platform}...
+    caption_updated: کپشن به‌روزرسانی شد.
+    invalid_platform: پلتفرم نامعتبر.
+    publish_in_progress: انتشار در حال انجام است. لطفاً صبر کنید.
+    publish_unsupported: انتشار مستقیم فقط برای Facebook و Instagram در دسترس است.
+    publish_no_oauth: اتصال OAuth برای انتشار مستقیم لازم است.
+    post_publishing: در حال انتشار در %{platform}...
+  footer:
+    terms_of_service: شرایط استفاده از خدمات
+    privacy_policy: سیاست حفظ حریم خصوصی
+    contact: تماس با ما
+  kb_suggestions:
+    title: به‌روزرسانی‌های پیشنهادی پایگاه دانش
+    hint: هوش مصنوعی اصلاحاتی را در پاسخ‌های ویرایش‌شده شما شناسایی کرد. آن‌ها را
+      بررسی و اعمال کنید تا پایگاه دانش شما دقیق بماند.
+    accept: اعمال
+    reject: رد کردن
+    accepted: به‌روزرسانی پایگاه دانش اعمال شد.
+    rejected: پیشنهاد رد شد.
+    accept_confirm: این به‌روزرسانی را در پایگاه دانش اعمال کنید؟
+    expired_title: پیشنهادهای منقضی شده (%{count})
+    expired_hint: این پیشنهادها به دلیل عدم تأیید به موقع منقضی شده‌اند. هنوز می‌توانید
+      آن‌ها را اعمال کنید.

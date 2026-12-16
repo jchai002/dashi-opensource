@@ -1,0 +1,19 @@
+<%# Compact bookings preview on the dashboard. Shows next 10 bookings
+    with a link to the full bookings page. Live-updates via Turbo Stream.
+    Uses `business` local (not @business) so it works from broadcasts. %>
+<div class="card bg-base-100 shadow-sm">
+  <div class="card-body">
+    <div class="flex items-center justify-between">
+      <h2 class="card-title text-sm uppercase opacity-50"><%= t("bookings.upcoming") %></h2>
+      <%= link_to t("bookings.view_all"), bookings_path, class: "btn btn-sm btn-primary" %>
+    </div>
+
+    <div class="bg-base-200 p-4 rounded-lg overflow-auto max-h-96">
+      <% if upcoming_bookings.empty? %>
+        <p class="text-sm opacity-50"><%= t("bookings.no_bookings") %></p>
+      <% else %>
+        <%= render "shared/bookings_table", bookings: upcoming_bookings, zone: business.time_zone_object, show_contact: true %>
+      <% end %>
+    </div>
+  </div>
+</div>

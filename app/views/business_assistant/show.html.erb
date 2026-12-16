@@ -1,0 +1,64 @@
+<div class="flex h-full relative" data-controller="business-assistant<%= ' voice-onboarding' unless current_business.onboarded_at? %>"
+     data-voice-onboarding-url-value="<%= business_assistant_voice_sessions_path %>"
+     data-voice-onboarding-save-url-value="<%= business_assistant_voice_transcripts_path %>"
+     data-voice-onboarding-labels-value="<%= t('voice_onboarding').to_json %>"
+     data-business-assistant-you-label-value="<%= t("common.you") %>"
+     data-business-assistant-crawling-label-value="<%= t("common.crawling_website") %>"
+     data-business-assistant-processing-files-label-value="<%= t("common.processing_files") %>"
+     data-business-assistant-send-failed-label-value="<%= t("common.send_failed_retry") %>"
+     data-business-assistant-files-skipped-label-value="<%= t("common.files_skipped", count: "") %>"
+     data-business-assistant-more-files-label-value="<%= t("common.more_files", count: "") %>">
+  <%# Drop zone overlay — covers the whole page when dragging files %>
+  <div class="hidden absolute inset-0 z-50 bg-base-100/90 backdrop-blur-sm flex items-center justify-center pointer-events-none" data-business-assistant-target="dropOverlay">
+    <div class="flex flex-col items-center gap-3 text-base-content">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-primary" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" />
+      </svg>
+      <p class="text-lg font-semibold"><%= t("business_assistant.show.drop_file_here") %></p>
+      <p class="text-sm opacity-60"><%= t("business_assistant.show.accepted_formats") %></p>
+    </div>
+  </div>
+  <%# Chat panel — left side (or full width on mobile) %>
+  <div class="flex flex-col flex-1 max-w-2xl mx-auto">
+    <%# Header — sticky on mobile so it stays visible while scrolling %>
+    <div class="sticky top-0 z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-4 border-b border-base-300 bg-base-100">
+      <div>
+        <h1 class="text-lg font-bold"><%= t("business_assistant.show.title") %></h1>
+        <p class="text-sm opacity-60"><%= t("business_assistant.show.subtitle") %></p>
+      </div>
+      <%= render "header_actions", business: current_business %>
+    </div>
+
+    <%# Messages area — scrollable %>
+    <div id="messages" class="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-4 min-h-0" data-business-assistant-target="messages">
+      <% @messages.each do |message| %>
+        <%= render "message", message: message %>
+      <% end %>
+
+      <%# Typing indicator — hidden by default, shown during requests %>
+      <div id="typing-indicator" class="chat chat-start" style="display:none" data-business-assistant-target="typing">
+        <div class="chat-header"><%= t("business_assistant.show.dashi") %></div>
+        <div class="chat-bubble">
+          <span class="loading loading-dots loading-sm"></span>
+        </div>
+      </div>
+    </div>
+
+    <%# Input form — sticky at bottom so it's always reachable on mobile %>
+    <div id="message_form_container" class="sticky bottom-0 z-10 bg-base-100">
+      <%= render "message_form" %>
+    </div>
+  </div>
+
+  <%# KB + TN preview panel — right side, hidden on mobile %>
+  <div class="hidden lg:flex lg:flex-col lg:w-96 border-s border-base-300 bg-base-100 relative">
+    <%= turbo_stream_from current_business, :kb_preview %>
+
+    <%# Spinner overlay — shown when extraction job is running, hidden by broadcast %>
+    <div id="kb_loading" class="hidden absolute inset-0 z-10 bg-base-100/80 flex items-center justify-center">
+      <span class="loading loading-spinner loading-md text-primary"></span>
+    </div>
+
+    <%= render "kb_panel", business: current_business %>
+  </div>
+</div>

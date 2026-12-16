@@ -1,0 +1,42 @@
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="card bg-white shadow-xl w-full max-w-md">
+    <div class="card-body">
+      <h1 class="text-4xl font-bold text-center"><%= t("common.app_name") %></h1>
+      <p class="text-center text-base-content/70">
+        <%= t("sessions.new.tagline") %>
+      </p>
+
+      <%= form_with url: login_path, method: :post, class: "flex flex-col gap-3" do |f| %>
+        <label class="form-control w-full">
+          <div class="label"><span class="label-text"><%= t("sessions.new.email") %></span></div>
+          <input type="email" name="email" class="input input-bordered w-full <%= 'input-error' if alert %>" required />
+        </label>
+
+        <label class="form-control w-full">
+          <div class="label"><span class="label-text"><%= t("sessions.new.password") %></span></div>
+          <input type="password" name="password" class="input input-bordered w-full <%= 'input-error' if alert %>" required />
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg w-full mt-2"><%= t("sessions.new.sign_in") %></button>
+      <% end %>
+
+      <p class="text-end text-sm">
+        <%= link_to t("sessions.new.forgot_password"), forgot_password_path, class: "link link-primary" %>
+      </p>
+
+      <div class="divider"><%= t("sessions.new.or") %></div>
+
+      <div class="flex flex-col gap-3">
+        <%= button_to t("sessions.new.sign_in_google"), "/auth/google", method: :post, class: "btn btn-outline btn-lg w-full", data: { turbo: false } %>
+      </div>
+
+      <p class="mt-2 text-center text-base-content/70">
+        <%= t("sessions.new.no_account") %> <%= link_to t("sessions.new.sign_up"), signup_path, class: "link link-primary" %>
+      </p>
+
+      <p class="text-xs text-center text-base-content/50 mt-2">
+        <%= t("common.tos_agreement_html", tos_link: link_to(t("footer.terms_of_service"), "https://heydashi.com/terms-of-service/", target: "_blank", class: "link link-primary")) %>
+      </p>
+    </div>
+  </div>
+</div>

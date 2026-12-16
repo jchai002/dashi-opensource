@@ -1,0 +1,846 @@
+---
+sr:
+  shared:
+    notification_banner: "Obaveštenja nisu podešena — nećete primati upozorenja kada vam klijenti pošalju poruku."
+    notification_banner_link: "Podesi sada"
+
+  common:
+    app_name: Dashi
+    you: Vi
+    websites_crawled:
+      one: 1 sajt pretražen
+      other: "%{count} sajtova pretraženo"
+    documents_uploaded:
+      one: 1 dokument otpremljen
+      other: "%{count} dokumenata otpremljeno"
+    back: Nazad
+    cancel: Otkaži
+    save: Sačuvaj
+    edit: Izmeni
+    delete: Obriši
+    details: Detalji
+    connect: Poveži
+    disconnect: Prekini vezu
+    regenerate: Ponovo generiši
+    retry: Pokušaj ponovo
+    not_connected: Nije povezano
+    selected: izabrano
+    ai_draft: AI nacrt
+    posting_to: 'Objavljuje se na:'
+    no_page_added: Nije dodata %{platform} stranica.
+    no_oauth_hint: Povežite %{platform} putem OAuth da omogućite direktno objavljivanje.
+      Koristite "Objavi putem pregledača" umesto toga.
+    publishing_to: Objavljivanje na %{platform}...
+    view_post: Pogledaj objavu
+    posted_at: 'Objavljeno:'
+    post_via_browser: Objavi putem pregledača
+    mark_as_posted: Označi kao objavljeno
+    mark_as_posted_confirm: Označi kao objavljeno tek nakon uspešne objave na platformi.
+    confirm: Potvrdi
+    error: Nešto je pošlo naopako. Pokušajte ponovo.
+    facebook_page: Facebook stranica
+    facebook_messenger: Facebook Messenger
+    sending: Slanje...
+    sent_to_extension: Poslato ekstenziji!
+    crawling_website: Pretraživanje sajta...
+    send_failed_retry: Slanje nije uspelo. Kliknite da pokušate ponovo.
+    files_skipped: "%{count} fajl(ova) preskočeno — nepodržan tip. Prihvaćeni: PDF,
+      Word, Excel, CSV, TXT, Markdown."
+    more_files: "+%{count} fajl(ova) više"
+    extension_not_configured: ID ekstenzije nije konfigurisan.
+    chrome_not_available: Chrome ekstenzija nije dostupna.
+    extension_not_responding: Ekstenzija ne odgovara.
+    knowledge_base: Baza znanja firme
+    unlimited: Neograničeno
+    upload: Otpremi
+    tos_agreement_html: "Korišćenjem Dashi-ja, prihvatate naše %{tos_link}."
+    processing_files: "Обрада фајлова..."
+  activerecord:
+    attributes:
+      business:
+        name: Naziv firme
+        owner_name: Ime vlasnika
+        timezone: Vremenska zona
+        preferred_language: Jezik obaveštenja
+        notification_channel: Kanal za obaveštenja
+        notification_address: Broj za obaveštenja
+        knowledge_base: Baza znanja firme
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: mora biti JPEG, PNG, WebP ili GIF slika
+              file_size: je prevelik (maksimum %{max})
+  statuses:
+    pending: Na čekanju
+    pending_draft: Nacrt na čekanju
+    pending_approval: Čeka odobrenje
+    approved: Odobreno
+    rejected: Odbijeno
+    expired: Isteklo
+    sent: Poslato
+    revising: Revidira se
+    parsing: Parsira se
+    parsed: Parsirano
+    failed: Neuspešno
+    adapting: Prilagođava se
+    ready: Spremno
+    posted: Objavljeno
+    publishing: Objavljuje se
+    active: Aktivno
+    archived: Arhivirano
+    analyzing: Analizira se
+    planning: Planira se
+    rendering: Renderuje se
+    unprocessed: Na čekanju
+    draft_failed: "Нацрт неуспешан"
+    send_failed: "Слање неуспешно"
+    no_response: "Одговор није потребан"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: Engleski
+    zh_CN: Kineski (pojednostavljeni)
+    zh_TW: Kineski (tradicionalni)
+    vi: Vijetnamski
+    ko: Korejski
+    es: Španski
+    ja: Japanski
+    ar: Arapski
+    hi: Hindi
+    gu: Gudžaratski
+    pa: Pandžabski
+    pt: Portugalski
+    fr: Francuski
+    ru: Ruski
+    fa: Persijski
+    ur: Urdu
+    th: Tajlandski
+    tl: Filipinski
+    sr: Srpski
+  conversation_types:
+    dm: Direktna poruka
+    comment: Komentar
+    review: Recenzija
+  post_types:
+    text: Tekst
+    image: Slika
+    video: Vídeo
+  dropzone:
+    drop_photos_here: Prevucite fotografije ovde
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: Slanje odgovora korisniku %{customer_name} na %{platform} nije uspelo
+      nakon više pokušaja.
+    send_failed_instructions: Odgovorite 1 da pokušate ponovo, ili 2 da odbacite.
+    new_message: |-
+      Nova poruka klijenta primljena za vaš %{platform} nalog.
+
+      Od %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      Novi komentar na vašoj %{platform} objavi.
+
+      Od %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      Predloženi odgovor:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 poruka
+      other: "%{count} poruka"
+    pending_reviews:
+      one: 1 recenzija
+      other: "%{count} recenzija"
+    pending_comments:
+      one: 1 komentar
+      other: "%{count} komentara"
+    pending_waiting: "+%{items} na čekanju"
+    instructions: Odgovorite 1 da pošaljete, 2 da preskočite, ili otkucajte odgovor
+      da izmenite nacrt.
+    auto_replied: "Dashi je automatski odgovorio na poruku na vašem %{platform} nalogu.\n\n%{customer_name} je rekao/la:\n\"%{customer_message}\"\n\nDashi je odgovorio:\n\"%{reply}\""
+
+  bookings:
+    upcoming: "Предстојеће резервације"
+    no_bookings: "Нема предстојећих резервација"
+    time: "Време"
+    resource: "Ресурс"
+    customer: "Клијент"
+    contact: "Контакт"
+    notes: "Напомене"
+    unassigned: "Недодељено"
+    view_all: "Прикажи све"
+    page_subtitle: "Све предстојеће резервације којима управља Dashi"
+
+  sms:
+    rejected: Preskočeno. Proverite društvene mreže ako želite da odgovorite ručno.
+    kb_suggestion: |-
+      Dashi je primetio da ste ispravili činjenicu u poslednjem odgovoru:
+      "%{suggestion}"
+
+      Da li da ažuriram vašu bazu znanja?
+      1 = Da
+      2 = Ne
+    kb_updated: 'Gotovo! Vaša baza znanja je ažurirana sa: "%{fact}"'
+    kb_temp_suggestion: "Dashi je primetio privremenu situaciju u vašem poslednjem odgovoru:\n\"%{suggestion}\"\n\nDa li da dodam ovo u vaše privremene beleške?\n1 = Da\n2 = Ne"
+    kb_temp_updated: "Gotovo! Privremena beleška dodata: \"%{fact}\""
+    booking_confirmed: "Резервација потврђена: %{customer} са %{resource}, %{date} у %{time}."
+    booking_conflict: "Није могуће потврдити резервацију за %{customer} у %{time} — конфликт термина. Проверите контролну таблу."
+    resource_voided: "'%{name}' је уклоњен из ваше базе знања али има %{count} предстојећих резервација. Преусмерите или откажите на контролној табли."
+  telegram:
+    btn_approve: Odobri i pošalji
+    btn_reject: Preskoči
+    btn_kb_yes: Da
+    btn_kb_no: Ne
+    kb_suggestion: |-
+      Dashi je primetio da ste ispravili činjenicu u poslednjem odgovoru:
+      "%{suggestion}"
+
+      Da li da ažuriram vašu bazu znanja?
+    kb_accepted: Gotovo! Vaša baza znanja je ažurirana.
+    kb_temp_suggestion: "Dashi je primetio privremenu situaciju u vašem poslednjem odgovoru:\n\"%{suggestion}\"\n\nDa li da dodam ovo u vaše privremene beleške?"
+    kb_temp_accepted: Gotovo! Privremena beleška dodata.
+    kb_rejected: Razumem, ništa nije promenjeno.
+    linked_success: Povezano sa %{business_name}! Ovde ćete primati obaveštenja o
+      nacrtima.
+    approved: Poslato!
+    rejected: Preskočeno.
+    btn_retry: Pokušaj ponovo
+    btn_dismiss: Odbaci
+    retrying: Pokušavam ponovo...
+    dismissed: Odbačeno.
+    revision_received: Primljeno, revidiram nacrt...
+    instructions: Dodirnite dugme ispod, ili otkucajte odgovor da izmenite nacrt.
+    notification_expired: "Ово обавештење је истекло."
+    suggestion_expired: "Овај предлог је истекао."
+  navbar:
+    dashboard: Kontrolna tabla
+    businesses: Firme
+    conversations: Razgovori
+    posts_menu: Objave
+    cross_posts: Unakrsne objave
+    posts: Generisane objave
+    bookings: "Резервације"
+    media: Mediji
+    business_settings: Podešavanja firme
+    account_settings: Podešavanja naloga
+    sign_out: Odjavi se
+    admin: Administrator
+    settings: Podešavanja
+    language: Jezik
+  sessions:
+    new:
+      tagline: Vaš ambasador na društvenim mrežama
+      email: Correo electrónico
+      password: Lozinka
+      sign_in: Prijavite se
+      or: ILI
+      sign_in_google: Prijavite se sa Google
+      no_account: Nemate nalog?
+      sign_up: Registrujte se
+      forgot_password: Zaboravili ste lozinku?
+  password_resets:
+    new:
+      title: Zaboravljena lozinka
+      instructions: Unesite vaš email i poslaćemo vam link za resetovanje lozinke.
+      submit: Pošalji link za resetovanje
+      back_to_login: Nazad na prijavu
+    create:
+      check_email: Ako nalog sa tim emailom postoji, poslali smo vam link za resetovanje
+        lozinke.
+      use_oauth: Taj nalog koristi %{provider} prijavu. Pokušajte da se prijavite
+        sa %{provider}.
+    edit:
+      title: Resetovanje lozinke
+      invalid_token: Ovaj link za resetovanje je nevažeći ili je istekao. Zatražite
+        novi.
+      submit: Resetuj lozinku
+    update:
+      success: Lozinka je uspešno resetovana. Sada ste prijavljeni.
+  registrations:
+    new:
+      tagline: Kreirajte nalog da biste počeli.
+      name: Ime
+      email: Correo electrónico
+      password: Lozinka
+      confirm_password: Potvrdite lozinku
+      sign_up: Registrujte se
+      have_account: Već imate nalog?
+      sign_in: Prijavite se
+  account:
+    edit:
+      title: Podešavanja naloga
+      change_password: Promenite lozinku
+      set_password: Postavite lozinku
+      set_password_hint: Dodajte lozinku da biste se mogli prijaviti i sa emailom.
+      current_password: Trenutna lozinka
+      current_password_incorrect: Trenutna lozinka je netačna.
+      new_password: Nova lozinka
+      confirm_password: Potvrdite lozinku
+      update_password: Ažuriraj lozinku
+      password_blank: Nova lozinka ne može biti prazna.
+      password_too_short: Nova lozinka mora imati najmanje 8 karaktera.
+      password_mismatch: Potvrda lozinke se ne poklapa.
+      password_updated: Lozinka je ažurirana.
+      change_email: Promenite email
+      current_email: Trenutni email
+      new_email: Novi email
+      update_email: Ažuriraj email
+      email_blank: Email ne može biti prazan.
+      email_same: To je već vaš trenutni email.
+      email_taken: Taj email je već u upotrebi.
+      email_confirmation_sent: Email za potvrdu poslat na %{email}. Proverite prijemno
+        sanduče.
+      email_pending: Čeka se potvrda za %{email}. Proverite prijemno sanduče.
+      email_changed: Email je uspešno ažuriran.
+      delete_account: Obriši nalog
+      delete_warning: Ovo će trajno obrisati vaš nalog, firmu i sve povezane podatke.
+        Ova radnja se ne može poništiti.
+      delete_confirm: Da li ste sigurni? Ovo će trajno obrisati vaš nalog i sve podatke.
+      delete_password_incorrect: Lozinka je netačna.
+      account_deleted: Vaš nalog je obrisan.
+      admin_email_locked: Email administratora ne može biti promenjen.
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: Firme
+      conversations:
+        one: "%{count} razgovor"
+        other: "%{count} razgovora"
+    show:
+      owner: 'Vlasnik:'
+      language: 'Jezik:'
+      channel: 'Kanal:'
+      notification_channel: 'Kanal za obaveštenja:'
+      phone: 'Telefon:'
+      notification_number: 'Broj za obaveštenja:'
+      timezone: 'Vremenska zona:'
+      daily_remaining: 'Preostala dnevna AI upotreba:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: Izmeni sa AI
+      kb_empty: Vaša baza znanja firme je prazna. Dashi je potrebna da bi odgovarao
+        klijentima.
+      platform_connections: Veze sa platformama
+      instagram_dms: Instagram direktne poruke
+      connected: Povezano
+      disconnect_instagram: Prekinuti vezu sa Instagram?
+      instagram_connect_prompt: Povežite vaš profesionalni Instagram nalog (Biznis
+        ili Kreator).
+      connect_instagram: Poveži Instagram
+      google_business: Google Business profil
+      disconnect_google: Prekinuti vezu sa Google Business profilom?
+      connect_google: Poveži Google
+      messages: Poruke
+      google_reviews: Google recenzije
+      comments: Komentari
+      no_comments: Još nema komentara.
+      no_messages: Još nema poruka.
+      platform_connections_subtitle: Povežite vaše društvene platforme da bi Dashi
+        mogao da prima i odgovara na poruke klijenata.
+      no_reviews: Još nema uvezenih recenzija. Recenzije se automatski preuzimaju
+        svakih 15 minuta.
+      connect_google_reviews: Povežite Google Business profil da vidite recenzije.
+      reply_all_reviews:
+        one: Odgovori na 1 neodgovorenu recenziju
+        other: Odgovori na %{count} neodgovorenih recenzija
+      bulk_reply_confirm: Ovo će automatski sastaviti i objaviti odgovore na sve neodgovorene recenzije. Svaki odgovor se šalje bez traženja vašeg odobrenja. Ovo može potrajati nekoliko minuta. Nastaviti?
+      recent_activity: Nedavna aktivnost
+    edit:
+      title: Izmeni %{name}
+      business_info: Informacije o firmi
+      notifications: Obaveštenja
+      contact_details: Kontakt podaci
+      channel_needs_sms: Obaveštenja neće biti poslata — dodajte SMS broj u kontakt podacima ispod.
+      channel_needs_whatsapp: Obaveštenja neće biti poslata — dodajte WhatsApp broj u kontakt podacima ispod.
+      channel_needs_telegram: Obaveštenja neće biti poslata — povežite Telegram u kontakt podacima ispod.
+      notification_language: Jezik obaveštenja
+      notification_channel: Kanal za obaveštenja
+      sms_number: SMS broj
+      whatsapp_number: WhatsApp broj
+      telegram_status: Status Telegrama
+      telegram_linked: Povezano
+      telegram_not_linked: Nije povezano
+      telegram_relink: Poveži Telegram
+      telegram_unlink: Prekini vezu
+      telegram_unlink_confirm: Prekinuti vezu sa ovim Telegram nalogom? Posle možete
+        povezati drugi.
+      telegram_unlinked: Telegram nalog je odvezan.
+      telegram_channel_warning: Obaveštenja se neće slati dok Telegram ne bude povezan!
+      telegram_unlink_disabled_tip: Promenite kanal za obaveštenja pre nego što prekinete
+        vezu
+      telegram_unlink_blocked: Ne možete prekinuti vezu sa Telegramom dok je to vaš
+        aktivni kanal za obaveštenja.
+      sms_channel_warning: Obaveštenja se neće slati bez SMS broja!
+      sms_us_only_warning: SMS obaveštenja su dostupna samo za američke brojeve telefona (+1). Koristite WhatsApp ili Telegram za međunarodne brojeve.
+      whatsapp_channel_warning: Obaveštenja se neće slati bez WhatsApp broja!
+      phone_format_hint: Unesite važeći telefonski broj sa pozivnim brojem zemlje
+        (npr. +1 555 123 4567)
+      notifications_enabled: Push obaveštenja
+      notifications_enabled_hint: Primajte SMS, WhatsApp ili Telegram obaveštenja kada nacrt zahteva vaše odobrenje.
+      notifications_off_warning: Obaveštenja su isključena. Neke aktivnosti zahtevaju vaše odobrenje — redovno proveravajte kontrolnu tablu ili ponovo uključite obaveštenja.
+      message_consent: Čuvanjem broja telefona pristajete na primanje SMS ili WhatsApp
+        poruka od Dashi-ja, uključujući obaveštenja o AI nacrtima odgovora. Mogu se
+        primeniti troškovi poruka i podataka. Možete se odjaviti u bilo kom trenutku
+        uklanjanjem broja.
+      auto_reply: AI automatski odgovor
+      auto_reply_hint: Kontrolišite kada Dashi automatski šalje AI odgovore, a kada
+        traži vaše odobrenje.
+      auto_reply_off: Isključeno
+      auto_reply_off_hint: Uvek šalji nacrte tebi na odobrenje pre odgovaranja.
+      auto_reply_confident: Kada je siguran
+      auto_reply_confident_hint: Automatski odgovori kada je AI siguran. Pita te prvo
+        kada nije siguran ili odgovor nije u bazi znanja.
+      auto_reply_all: Uvek
+      auto_reply_all_hint: Automatski odgovori na svaku poruku bez pitanja. I dalje
+        možeš pregledati poslate odgovore na kontrolnoj tabli.
+      auto_reply_facebook: Facebook poruke
+      auto_reply_instagram: Instagram poruke
+      auto_reply_google: Google recenzije
+      require_booking_approval: Zahtevaj odobrenje za rezervacije
+      require_booking_approval_hint: Kada je omogućeno, Dashi će uvek tražiti vaše odobrenje pre potvrde rezervacije — čak i ako je automatski odgovor uključen.
+      temporary_notes: Privremene beleške
+      temporary_notes_hint: Vremenski osetljive situacije (nema na stanju, sve rezervisano, privremeno zatvoreno). Ove beleške imaju prioritet nad bazom znanja kada AI odgovara klijentima. Uklonite kada više nisu aktuelne.
+      temporary_notes_placeholder: "- Kraljevski rak nedostupan do 31. marta\n- Sve rezervisano 23. marta\n- Zatvoreno zbog renoviranja 25-28. marta"
+      clear_temporary_notes: Obriši sve
+      clear_temporary_notes_confirm: Obrisati sve privremene beleške?
+      social_pages: Stranice na društvenim mrežama
+      social_pages_hint: Dodajte vaše Facebook stranice i Instagram naloge za unakrsno
+        objavljivanje. Stranice dodate putem OAuth mogu objavljivati direktno.
+      facebook_pages: Facebook stranice
+      instagram_accounts: Instagram nalozi
+      select_timezone: "-- Izaberite vremensku zonu --"
+  conversations:
+    index:
+      title: Razgovori
+      subtitle: Kompletna istorija razgovora između vas i vaših klijenata.
+      customer: Klijent
+      business: Firma
+      platform: Platforma
+      status: Estado
+      messages: Poruke
+      last_activity: Poslednja aktivnost
+      no_conversations: Još nema razgovora.
+      unknown: Nepoznato
+    show:
+      owner_edit: Izmena vlasnika
+  cross_posts:
+    index:
+      title: Unakrsne objave
+      subtitle: Uvezene objave koje mogu biti ponovo objavljene na drugim platformama.
+      empty: Još nema uvezenog sadržaja.
+      empty_hint: Koristite Dashi Content Bridge ekstenziju da uvezete vaše objave.
+      extension_required: Dashi Content Bridge nije detektovan
+      extension_hint: Instala la extensión de Chrome para habilitar la función "Publicar
+        vía navegador" para tus publicaciones en redes sociales.
+      install_extension: Instaliraj ekstenziju
+    show:
+      delete_confirm: Obrisati ovaj sadržaj i sve njegove adaptacije?
+      status: 'Estado:'
+      type: 'Tip:'
+      platform: 'Platforma:'
+      source: 'Izvor:'
+      original_post: Originalna objava
+      parsed_content: Parsirani sadržaj
+      author: 'Autor:'
+      parsing: Parsiranje sadržaja...
+      parse_failed: Parsiranje nije uspelo. Možete pokušati ponovo iz API-ja.
+      media: Mediji
+      no_media: Nema priloženih medija.
+      adaptations: Adaptacije
+      no_adaptations: Još nema adaptacija. Koristite dugmad iznad da generišete adaptacije.
+    item_card:
+      importing: Uvoženje
+      processing: Obrada %{platform} sadržaja...
+      untitled: Bez naslova
+      failed: Neuspešno
+      parsed: Parsirano
+      no_adaptations: Nema adaptacija
+    facebook_card:
+      active_page: 'Aktivna stranica:'
+      active_page_hint: Dashi prati i odgovara na poruke poslate ovoj stranici
+      disconnect_confirm: Prekinuti vezu sa Facebook? Ovo će prekinuti i vezu sa Instagram.
+      connect_facebook: Poveži Facebook
+      page_id: ID stranice
+    adaptation_card:
+      tiktok_video_only: TikTok podržava samo video objave.
+      adapting: Prilagođavanje za %{platform}...
+      reel_title: Naslov Reels-a
+      your_edit: Vaša izmena
+      not_connected: Nema povezanog %{platform} naloga.
+      adapt_to_english: Prilagodi na engleski
+      post_to: Objavi na %{platform}
+      edit_text: Izmeni prilagođeni tekst
+    publish:
+      not_ready: Adaptacija nije spremna za objavljivanje.
+      started: Objavljivanje na %{platform}...
+  media_items:
+    index:
+      title: Biblioteka medija
+      subtitle: Otpremite fotografije ovde za korišćenje pri kreiranju generisanih
+        objava.
+      upload_label: Otpremi fotografije
+      upload_hint: Duplirane fotografije se automatski preskaču.
+      empty: Još nema fotografija.
+      empty_hint: Otpremite fotografije da izgradite biblioteku medija.
+      clear_selection: Obriši izbor
+      confirm_bulk_delete: Obrisati ove fotografije? Ovo se ne može poništiti.
+      previous: Prethodna
+      next: Sledeća
+    item_card:
+      analyzed: Analizirano
+      used:
+        one: Korišćeno %{count} put
+        other: Korišćeno %{count} puta
+      posted:
+        one: Objavljeno %{count} put
+        other: Objavljeno %{count} puta
+      delete_confirm: Obrisati ovu fotografiju iz biblioteke?
+    flash:
+      uploaded:
+        one: "%{count} fotografija otpremljena."
+        other: "%{count} fotografija otpremljeno."
+      duplicates_skipped:
+        one: "%{count} duplikat preskočen."
+        other: "%{count} duplikata preskočeno."
+      deleted: Fotografija obrisana.
+      bulk_deleted:
+        one: "%{count} fotografija obrisana."
+        other: "%{count} fotografija obrisano."
+      no_files: Izaberite bar jedan fajl.
+      no_selection: Nema izabranih fotografija.
+      upload_errors:
+        one: "%{count} fajl nije prošao validaciju."
+        other: "%{count} fajlova nije prošlo validaciju."
+  generated_posts:
+    index:
+      title: Generisane objave
+      subtitle: Objave generisane AI-jem iz vaših fotografija.
+      new_post: Nova objava
+      create_title: Kreiraj
+      quick_video: Brzi video
+      quick_photo: Brza fotografija
+      custom_post: Prilagođena objava
+      your_posts: Vaše objave
+      empty: Još nema objava.
+      empty_hint: Otpremite fotografije da generišete sadržaj pomoću AI-ja.
+    new:
+      title: Nova objava
+      title_label: Naslov (opciono)
+      title_placeholder: Dajte naziv vašoj objavi...
+      content_type: Tip sadržaja
+      content_types:
+        slideshow: Video prezentacija
+        photo_post: Foto objava
+        ai_video: AI video
+      platform: Ciljna platforma
+      select_photos: Fotografije
+      upload_auto_save: Otpremljene fotografije se čuvaju u biblioteci medija i automatski
+        se biraju.
+      uploaded_message: fotografija otpremljeno.
+      upload_limit_message: "Odjednom može da se otpremi samo prvih 8 slika."
+      duplicates_skipped: duplikat(a) već u biblioteci — preskočeno.
+      or_pick_existing: 'Ili izaberite iz biblioteke:'
+      photos_hint: Za video prezentacije, 5-20 fotografija daje najbolje rezultate
+        — AI će izabrati najbolje. Foto objave mogu imati bilo koji broj.
+      load_more: Učitaj više
+      no_media: Još nema fotografija u biblioteci. Otpremite neke iznad.
+      prompt_label: Prilagođena uputstva (opciono)
+      prompt_placeholder: npr. Fokusiraj se na naša nova jela, koristi toplu i prijatnu
+        atmosferu...
+      prompt_hint: Ako je navedeno, AI će koristiti ovo da vodi sadržaj. Ako se ostavi
+        prazno, AI sam odlučuje o svemu.
+      generate: Generiši objavu
+    errors:
+      photos_required: Izaberite bar jednu fotografiju.
+      no_media: Još nema fotografija u biblioteci medija. Prvo otpremite neke.
+      tiktok_no_photo_post: TikTok ne podržava foto objave. Izaberite prezentaciju
+        umesto toga.
+    show:
+      delete_confirm: Obrisati ovu objavu i sav generisani sadržaj?
+      analyzing: Analiziranje vaših fotografija...
+      planning: Planiranje kompozicije...
+      rendering: Renderovanje videa...
+      generation_failed: Generisanje nije uspelo. Pokušajte ponovo.
+      video_preview: Pregled videa
+      share_save_video: Podeli / sačuvaj video
+      mobile_save_video_hint: Koristite meni za deljenje i izaberite Save Video ako se pojavi.
+      output_images: Generisane slike
+      mobile_save_image_hint: Pritisnite i držite sliku da je sačuvate u galeriji.
+      download: Preuzmi MP4
+      download_image: Preuzmi sliku
+      photos: Fotografije
+      platform_label: 'Platforma:'
+      content_type_label: 'Tip:'
+      aspect_ratio: 'Odnos stranica:'
+      music: 'Muzika:'
+      slides_label: 'Slajdovi:'
+      user_prompt: 'Vaša uputstva:'
+      caption_hashtags: Opis i heštagovi
+      title_placeholder: Naslov (maks. 20 karaktera)
+      hashtags_placeholder: "#hashtag1 #hashtag2 #hashtag3"
+      save_caption: Sačuvaj
+      photo_analysis: Analiza fotografija
+      quality: Kvalitet
+      composition: Planirana kompozicija
+      photo: Fotografija
+      generate_other: Generiši za druge platforme
+      generate_other_hint: Koristite iste fotografije da kreirate sadržaj optimizovan
+        za druge platforme.
+      generate_for: Generiši za %{platform}
+      post_share: Objavi i podeli
+      copy_caption: Kopiraj opis
+      copy_title: Kopiraj naslov
+      copy_post_body: Kopiraj tekst objave
+      copied: Kopirano!
+      select_account: 'Objavi na nalog:'
+      post_directly: Objavi direktno
+      publishing_btn: Objavljivanje...
+      publish_failed: 'Objavljivanje nije uspelo:'
+      post_hint: Preuzmite sadržaj i nalepite opis da objavite na vašoj platformi.
+      revise_with_feedback: Revidiraj sa povratnom informacijom
+      feedback_placeholder: npr. Skrati, zameni fotografije 2 i 3, koristi više efekata
+        zumiranja...
+      revise: Revidiraj
+    item_card:
+      untitled: Objava bez naslova
+      photos: fotografije
+      slides: slajdovi
+      analyzing: Analiziranje fotografija...
+      planning: Planiranje kompozicije...
+      rendering: Renderovanje videa...
+  onboarding:
+    notification_setup:
+      title: Kako da vas Dashi kontaktira?
+      subtitle: Kada klijent pošalje poruku vašoj firmi, Dashi napravi nacrt odgovora
+        i pošalje vam ga na odobrenje. Izaberite kako želite da primate ova obaveštenja.
+      channel_label: Preferiran kanal
+      phone_label: Broj telefona
+      phone_placeholder: "+1 (555) 123-4567"
+      phone_hint: "Uključite pozivni broj zemlje. Ovde Dashi šalje nacrte odgovora za vaše odobrenje. Dashi podržava SMS samo za američke brojeve (+1); za međunarodne brojeve koristite WhatsApp."
+      phone_required: Unesite vaš broj telefona.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: Nastavi
+      telegram_link: Povežite vaš Telegram
+      telegram_hint: Dodirnite dugme ispod da otvorite Telegram i povežete nalog.
+      telegram_linking: Čekamo da pošaljete poruku botu...
+      telegram_linked: Telegram je povezan!
+      skip: Preskoči za sada
+  business_assistant:
+    show:
+      title: Poslovni asistent
+      subtitle: Ažurirajte svoju bazu znanja, dodajte privremene beleške ili pitajte Dashi bilo šta o vašem poslu.
+      done: Gotovo
+      back_to_dashboard: Kontrolna tabla
+      dashi: Dashi
+      drop_file_here: Prevucite fajl ovde
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: Gradi se dok čavrljate...
+      kb_empty: Vaša baza znanja će se pojaviti ovde kako budete odgovarali na pitanja.
+      tn_empty: Nema privremenih beležaka za sada.
+      reply_placeholder: Odgovorite...
+  message_actions:
+    ai_draft_reply: AI nacrt odgovora
+    sent: Poslato
+    direct_owner_reply: Odgovoreno
+    approve_send: Odobri i pošalji
+    edit_with_ai: Izmeni sa AI
+    reject: Odbij
+    edit_draft: Izmeni nacrt
+    edit_reply: Izmeni odgovor
+    ai_feedback_prompt: Recite AI-ju kako da poboljša odgovor
+    ai_feedback_placeholder: npr. Skrati, dodaj naše radno vreme vikendom...
+    redraft_with_ai: Ponovo napravi nacrt sa AI
+    generating_draft: Generisanje nacrta...
+    draft_ai_response: AI nacrt odgovora
+    delete_reply: Obriši odgovor
+    delete_reply_confirm: Obrisati ovaj odgovor sa Google?
+    save_update_google: Sačuvaj i ažuriraj na Google
+    retry_send: Pokušaj ponovo slanje
+    bad_response: "Loš odgovor? Javite mi."
+    bad_response_detail: "Šta nije bilo u redu? (opciono)"
+    bad_response_placeholder: "npr. Previše formalno, pogrešne informacije, nije odgovorio na pitanje..."
+    send_feedback: Pošalji povratnu informaciju
+    feedback_sent: Povratna informacija poslata
+  google_location:
+    title: Izaberite lokaciju
+    subtitle: Vaš Google nalog ima više lokacija. Izaberite onu koju želite da povežete
+      sa %{name}.
+  admin:
+    dashboard:
+      title: Administratorska kontrolna tabla
+      businesses: Firme
+      name: Naziv
+      owner: Vlasnik
+      daily_limit: Dnevni limit
+      view: Pogledaj
+    businesses:
+      daily_limit: Dnevni AI limit
+      daily_limit_hint: Postavite na 0 za neograničeno. Ovo ograničava AI pozive dnevno
+        za ovu firmu.
+      daily_remaining: Preostalo danas
+      recent_usage: Nedavna upotreba
+      time: Vreme
+      caller: Pozivalac
+      provider: Provajder
+      tokens: Tokeni
+      cost: Cena
+      latency: Latencija
+      no_usage: Još nema zabeležene upotrebe.
+      limit_updated: Dnevni limit ažuriran.
+      limit_update_failed: Ažuriranje limita nije uspelo.
+    common:
+      calls_today: Pozivi danas
+      cost_today: Cena danas
+      calls_this_month: Pozivi ovog meseca
+      cost_this_month: Cena ovog meseca
+  platform_connections:
+    invalid_platform: Nevažeća platforma.
+    blank_identifier: Unesite ID stranice, korisničko ime ili URL.
+    invalid_identifier: Nije moguće parsirati taj %{platform} identifikator. Pokušajte
+      da nalepite pun URL.
+    connected: "%{platform} je povezan!"
+    already_connected: Ta %{platform} stranica je već povezana.
+    disconnected: "%{platform} veza prekinuta."
+    updated: "%{platform} veza ažurirana."
+    manual_badge: Ručno
+    oauth_badge: OAuth
+    default_badge: Podrazumevano
+    add_manually: Dodaj ručno
+    add: Dodaj
+    remove: Ukloni
+    remove_confirm: Ukloniti ovu vezu?
+    remove_oauth_hint: Da uklonite ovu vezu, prekinite OAuth vezu sa stranice firme.
+    change: Promeni
+    select_page: Izaberite %{platform} stranicu
+    select_page_hint: Izaberite na koju stranicu da objavite za ovu adaptaciju.
+    add_facebook_title: Dodaj Facebook stranicu
+    add_facebook_hint: Nalepite URL vaše Facebook stranice ili numerički ID stranice.
+    edit_facebook_title: Izmeni Facebook stranicu
+    facebook_placeholder: https://facebook.com/81531376566572 ili 81531376566572
+    add_instagram_title: Dodaj Instagram nalog
+    add_instagram_hint: Nalepite URL vašeg Instagram profila ili korisničko ime.
+    edit_instagram_title: Izmeni Instagram nalog
+    instagram_placeholder: https://instagram.com/vašeime ili @vašeime
+  flash:
+    not_found: Stranica nije pronađena.
+    sign_in_required: Prijavite se da nastavite.
+    not_authorized: Niste autorizovani.
+    access_denied: Pristup odbijen.
+    signed_in: Prijavljeni kao %{email}
+    signed_out: Odjavljeni
+    oauth_provider_hint: Ovaj nalog koristi %{provider} prijavu. Koristite dugme "Prijavite
+      se sa %{provider}" ispod, ili postavite lozinku u Podešavanjima naloga.
+    invalid_credentials: Nevažeći email ili lozinka.
+    confirm_email_first: Prvo potvrdite vaš email. Novi email za potvrdu je poslat.
+    auth_failed: 'Autentifikacija nije uspela: %{message}'
+    qr_login_invalid: 'Ovaj link za prijavu je nevažeći ili je istekao.'
+    invalid_confirmation_link: Nevažeći ili istekao link za potvrdu.
+    email_confirmed: Email potvrđen! Dobrodošli u Dashi.
+    check_email_confirm: Proverite email da potvrdite vaš nalog.
+    business_updated: Firma ažurirana.
+    bulk_reviews_started: "Одговарање на неодговорене рецензије у позадини..."
+    bulk_reviews_done: "Готово! Одговорено на %{replied} рецензија (%{skipped} прескочено)."
+    default_page_set: Podrazumevana stranica za objavljivanje postavljena na %{name}.
+    now_monitoring: 'Sada se prati: %{name}.'
+    similar_post_exists: Slična objava je nedavno generisana, pa smo otvorili nju.
+    marked_as_posted: Označeno kao objavljeno.
+    message_not_pending: Poruka nije na čekanju za odobrenje.
+    message_not_failed: Poruka nije neuspešna.
+    retry_queued: Pokušaj ponovnog slanja...
+    response_approved: Odgovor odobren i poslat!
+    response_rejected: Odgovor odbijen.
+    draft_requested: AI nacrt zatražen. Osvežite za nekoliko sekundi.
+    reply_not_editable: Odgovor se može menjati tek nakon slanja.
+    reply_updated: Odgovor ažuriran!
+    reply_deleted: Odgovor obrisan sa Google.
+    draft_updated: Nacrt ažuriran.
+    draft_feedback_received: Hvala na povratnoj informaciji!
+    ai_redrafting: AI ponovo pravi nacrt...
+    adapting_for: Prilagođavanje za %{platform}...
+    content_deleted: Sadržaj obrisan.
+    adaptation_updated: "%{platform} adaptacija ažurirana."
+    business_ready: Profil vaše firme je spreman!
+    ai_temporarily_unavailable: AI je privremeno nedostupna zbog velikog broja zahteva. Pokušajte ponovo za trenutak.
+    facebook_connect_failed: Povezivanje sa Facebook nije uspelo. Pokušajte ponovo.
+    facebook_token_failed: Povezivanje sa Facebook nije uspelo. Nadogradnja tokena
+      nije uspela.
+    facebook_no_pages: Povezivanje sa Facebook nije uspelo. Stranice nisu pronađene.
+    facebook_connected: Facebook je povezan! %{count} stranica povezano.
+    facebook_disconnected: "%{count} Facebook veza prekinuto."
+    instagram_connect_failed: Povezivanje sa Instagram nije uspelo. Pokušajte ponovo.
+    instagram_profile_failed: Povezivanje sa Instagram nije uspelo. Profil nije moguće
+      preuzeti.
+    instagram_connected: Instagram je povezan! @%{username}
+    instagram_no_connection: OAuth Instagram veza nije pronađena.
+    instagram_disconnected: Instagram veza prekinuta.
+    google_connect_failed: Povezivanje sa Google nije uspelo. Pokušajte ponovo.
+    google_no_locations: Povezivanje sa Google nije uspelo. Lokacije nisu pronađene.
+    google_connected: Google Business profil je povezan!
+    google_session_expired: Sesija je istekla. Ponovo povežite Google.
+    google_location_not_found: Lokacija nije pronađena. Pokušajte ponovo.
+    google_disconnected: "%{count} Google veza prekinuto."
+    post_generating: Generisanje vaše objave! Ovde ćete videti ažuriranja napretka.
+    post_deleted: Objava obrisana.
+    post_regenerating: Ponovo generisanje objave...
+    post_not_ready: Objava nije spremna za ponovno generisanje.
+    post_generating_for: Generisanje objave za %{platform}...
+    caption_updated: Opis ažuriran.
+    invalid_platform: Nevažeća platforma.
+    publish_in_progress: Objavljivanje je već u toku. Sačekajte.
+    publish_unsupported: Direktno objavljivanje je dostupno samo za Facebook i Instagram.
+    publish_no_oauth: OAuth veza je potrebna za direktno objavljivanje.
+    post_publishing: Objavljivanje na %{platform}...
+  footer:
+    terms_of_service: Uslovi korišćenja
+    privacy_policy: Politika privatnosti
+    contact: Kontakt
+  kb_suggestions:
+    title: Predložena ažuriranja baze znanja
+    hint: AI je otkrio ispravke u vašim izmenjenim odgovorima. Pregledajte ih i primenite
+      da biste održali bazu znanja tačnom.
+    accept: Primeni
+    reject: Odbaci
+    accepted: Ažuriranje baze znanja primenjeno.
+    rejected: Predlog odbačen.
+    accept_confirm: Primeniti ovo ažuriranje na vašu bazu znanja?
+    expired_title: Istekli predlozi (%{count})
+    expired_hint: Ovi predlozi su istekli jer nisu odobreni na vreme. Još uvek ih
+      možete primeniti.

@@ -1,0 +1,5 @@
+<%# Content type badge (video/photo). Yellow for video/slideshow, gray for photo/image.
+    Usage: render "shared/components/content_type_badge", content_type: "slideshow"
+    Optional: label override via local `label` variable. %>
+<% badge_label = local_assigns[:label] || (I18n.exists?("generated_posts.new.content_types.#{content_type}") ? t("generated_posts.new.content_types.#{content_type}") : t("post_types.#{content_type}")) %>
+<div class="badge badge-sm <%= content_type_badge_class(content_type) %>"><%= badge_label %></div>

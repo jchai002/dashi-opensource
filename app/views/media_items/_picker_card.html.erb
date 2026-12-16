@@ -1,0 +1,14 @@
+<%# Compact media card for the post form picker grid. Clickable thumbnail
+    with optional "Analyzed" badge — no delete button or usage counters. %>
+<div class="relative aspect-square cursor-pointer rounded-lg overflow-hidden transition-all"
+     data-media-picker-target="item"
+     data-action="click->media-picker#toggle"
+     data-media-picker-id-param="<%= item.id %>">
+  <%= image_tag item.thumbnail,
+                class: "w-full h-full object-cover",
+                loading: "lazy",
+                alt: "Media #{item.id}" %>
+  <% if item.analyzed? %>
+    <span class="absolute top-1 end-1 badge badge-xs badge-success"><%= t("media_items.item_card.analyzed") %></span>
+  <% end %>
+</div>

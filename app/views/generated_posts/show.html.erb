@@ -1,0 +1,9 @@
+<%# Detail view for a single GeneratedPost. After generation completes, shows
+    the video/images with copy caption + download, and a Post & Share card with
+    platform target selection, API posting, and browser extension posting.
+    The inner content is a turbo_frame that gets broadcast-replaced on status changes.
+    Heavy states (ready/posted/failed) use broadcast_refresh_to which triggers a
+    lightweight Turbo page visit instead of pushing large HTML over WebSocket. %>
+<%= turbo_stream_from @item %>
+
+<%= render "generated_posts/show_content", item: @item %>

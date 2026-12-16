@@ -1,0 +1,21 @@
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="card bg-white shadow-xl w-full max-w-md">
+    <div class="card-body">
+      <h1 class="text-2xl font-bold text-center"><%= t("password_resets.new.title") %></h1>
+      <p class="text-center text-base-content/70"><%= t("password_resets.new.instructions") %></p>
+
+      <%= form_with url: forgot_password_path, method: :post, class: "flex flex-col gap-3 mt-4" do |f| %>
+        <label class="form-control w-full">
+          <div class="label"><span class="label-text"><%= t("sessions.new.email") %></span></div>
+          <input type="email" name="email" class="input input-bordered w-full" required />
+        </label>
+
+        <button type="submit" class="btn btn-primary w-full mt-2"><%= t("password_resets.new.submit") %></button>
+      <% end %>
+
+      <p class="mt-4 text-center text-base-content/70">
+        <%= link_to t("password_resets.new.back_to_login"), login_path, class: "link link-primary" %>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui";
+
+/* Dashi brand theme — derived from marketing site + logo colors */
+@plugin "daisyui/theme" {
+  name: "dashi";
+  default: true;
+  color-scheme: light;
+
+  /* Base: white bg, warm off-white surfaces, warm gray borders */
+  --color-base-100: #fff;
+  --color-base-200: #f0eae6;
+  --color-base-300: #e5e0dc;
+  --color-base-content: #1a1412;
+
+  /* Primary: coral from logo + marketing */
+  --color-primary: #E8735A;
+  --color-primary-content: #fff;
+
+  /* Secondary: teal/mint from logo hands */
+  --color-secondary: #5DBDAD;
+  --color-secondary-content: #fff;
+
+  /* Accent: golden yellow from logo antenna */
+  --color-accent: #F0BE4A;
+  --color-accent-content: #1a1412;
+
+  /* Neutral: warm brown-gray from brand text */
+  --color-neutral: #4a4140;
+  --color-neutral-content: #faf6f4;
+
+  /* Semantic */
+  --color-info: #5DBDAD;
+  --color-info-content: #fff;
+  --color-success: #5aad7a;
+  --color-success-content: #fff;
+  --color-warning: #F0BE4A;
+  --color-warning-content: #1a1412;
+  --color-error: #d9534f;
+  --color-error-content: #fff;
+
+  /* Shape */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}

@@ -1,0 +1,115 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=<GEMINI_API_KEY>
+    body:
+      encoding: UTF-8
+      string: '{"system_instruction":{"parts":[{"text":"You are responding to public
+        Google reviews on behalf of Test Nail Salon.\nYour replies are visible to
+        everyone — keep them professional and on-brand.\n\n## Business Info\nBusiness
+        name: Test Nail Salon\nOwner: Jane\nTimezone: Pacific Time (US \u0026 Canada)\nCurrent
+        local time: Thursday, March 19, 2026 07:15 AM\nPreferred language: en\n\n##
+        Knowledge Base\n# Test Nail Salon\nNail salon in Fremont, CA\n\n## Hours\nMon-Sat
+        10am-7pm\n\n## Services\nGel manicure - $35\nPedicure - $30\n\n\n## Rules\n-
+        CRITICAL: Reply in the same language as the review.\n- Thank every reviewer,
+        whether positive or negative.\n- For positive reviews: be warm and brief (1-2
+        sentences). Don''t over-explain.\n- For negative reviews: acknowledge concerns,
+        apologize if appropriate, and invite them to contact the business directly.
+        Prefer the contact number from the knowledge base; only use the one from Business
+        Info as a fallback if the KB has none.\n- NEVER invent or assume ANY facts
+        — phone numbers, addresses, hours, prices, services, product details, availability,
+        or options. Only state what is explicitly provided above. If the knowledge
+        base doesn''t mention it, you don''t know it.\n- If a review mentions a specific
+        product, size, option, or service that is NOT explicitly listed in the knowledge
+        base, do NOT guess or fill in details. Only reference what the knowledge base
+        explicitly covers.\n- Do NOT extrapolate prices, sizes, or availability from
+        similar items in the knowledge base. For example, if the KB lists prices for
+        two sizes, do NOT infer a price for a third size.\n- NEVER use vague filler
+        like \"we have a variety of options\", \"we offer many choices\", or \"we
+        have something for everyone\". If you can''t give specifics from the knowledge
+        base, say you don''t have that information.\n- Keep it concise — public review
+        replies should be 2-4 sentences max.\n- Do not be defensive or argumentative.
+        Stay gracious.\n\n## Confidence Tag\nAfter your reply, on a NEW line, add
+        exactly one of these tags:\n[CONFIDENCE: HIGH] — your reply is fully backed
+        by the business info/knowledge base above\n[CONFIDENCE: MEDIUM] — you answered
+        but had to infer or generalize slightly\n[CONFIDENCE: LOW] — the knowledge
+        base didn''t cover this; you hedged, said \"I don''t know\", or guessed\n"}]},"contents":[{"role":"user","parts":[{"text":"This
+        is a public Google review. Draft a professional, public response.\n- Thank
+        the reviewer\n- Address their specific feedback\n- Keep it warm but professional
+        — this is visible to everyone\n- For negative reviews, acknowledge concerns
+        and invite them to contact you directly\n\n★☆☆☆☆\n\nTerrible experience. Had
+        to wait 45 minutes past my appointment. Staff was rude."}]}],"generationConfig":{"maxOutputTokens":4000}}'
+    headers:
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - generativelanguage.googleapis.com
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Thu, 19 Mar 2026 14:15:55 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=2219
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Thank you for taking the time to share your feedback. We sincerely apologize to hear about your terrible experience, the unexpected wait past your appointment, and that our staff was not as welcoming as they should be. We would appreciate the opportunity to discuss this further with you directly.\n[CONFIDENCE: HIGH]"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 617,
+            "candidatesTokenCount": 61,
+            "totalTokenCount": 983,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 617
+              }
+            ],
+            "thoughtsTokenCount": 305
+          },
+          "modelVersion": "gemini-2.5-flash",
+          "responseId": "GAW8adPhNavk7M8P2LrgwQ8"
+        }
+  recorded_at: Thu, 19 Mar 2026 14:15:54 GMT
+recorded_with: VCR 6.4.0

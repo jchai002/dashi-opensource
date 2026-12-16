@@ -1,0 +1,818 @@
+---
+th:
+  shared:
+    notification_banner: "ยังไม่ได้ตั้งค่าการแจ้งเตือน — คุณจะไม่ได้รับการแจ้งเตือนเมื่อลูกค้าส่งข้อความถึงคุณ"
+    notification_banner_link: "ตั้งค่าเลย"
+
+  common:
+    app_name: Dashi
+    you: คุณ
+    websites_crawled:
+      one: รวบรวม 1 เว็บไซต์แล้ว
+      other: รวบรวม %{count} เว็บไซต์แล้ว
+    documents_uploaded:
+      one: อัปโหลด 1 เอกสารแล้ว
+      other: อัปโหลด %{count} เอกสารแล้ว
+    back: กลับ
+    cancel: ยกเลิก
+    save: บันทึก
+    edit: แก้ไข
+    delete: ลบ
+    details: รายละเอียด
+    connect: เชื่อมต่อ
+    disconnect: ยกเลิกการเชื่อมต่อ
+    regenerate: สร้างใหม่
+    retry: ลองใหม่
+    not_connected: ยังไม่เชื่อมต่อ
+    selected: เลือกแล้ว
+    ai_draft: ร่าง AI
+    posting_to: 'กำลังโพสต์ไปยัง:'
+    no_page_added: ยังไม่ได้เพิ่มเพจ %{platform}
+    no_oauth_hint: เชื่อมต่อ %{platform} ผ่าน OAuth เพื่อเปิดใช้งานการโพสต์โดยตรง
+      ใช้ "โพสต์ผ่านเบราว์เซอร์" แทน
+    publishing_to: กำลังเผยแพร่ไปยัง %{platform}...
+    view_post: ดูโพสต์
+    posted_at: 'โพสต์แล้ว:'
+    post_via_browser: โพสต์ผ่านเบราว์เซอร์
+    mark_as_posted: ทำเครื่องหมายว่าโพสต์แล้ว
+    mark_as_posted_confirm: ทำเครื่องหมายว่าโพสต์แล้วเฉพาะหลังจากเผยแพร่บนแพลตฟอร์มสำเร็จแล้วเท่านั้น
+    confirm: ยืนยัน
+    error: เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง
+    facebook_page: เพจ Facebook
+    facebook_messenger: Facebook Messenger
+    sending: กำลังส่ง...
+    sent_to_extension: ส่งไปยังส่วนขยายแล้ว!
+    crawling_website: กำลังรวบรวมข้อมูลเว็บไซต์...
+    processing_files: "กำลังประมวลผลไฟล์..."
+    send_failed_retry: ส่งไม่สำเร็จ คลิกเพื่อลองใหม่
+    files_skipped: 'ข้าม %{count} ไฟล์ — ประเภทไม่รองรับ รองรับ: PDF, Word, Excel,
+      CSV, TXT, Markdown'
+    more_files: "+%{count} ไฟล์เพิ่มเติม"
+    extension_not_configured: ยังไม่ได้กำหนดค่า ID ส่วนขยาย
+    chrome_not_available: ส่วนขยาย Chrome ไม่พร้อมใช้งาน
+    extension_not_responding: ส่วนขยายไม่ตอบสนอง
+    knowledge_base: ฐานความรู้ธุรกิจ
+    unlimited: ไม่จำกัด
+    upload: อัปโหลด
+    tos_agreement_html: "การใช้ Dashi แสดงว่าคุณยอมรับ%{tos_link}ของเรา"
+  activerecord:
+    attributes:
+      business:
+        name: ชื่อธุรกิจ
+        owner_name: ชื่อเจ้าของ
+        timezone: เขตเวลา
+        preferred_language: ภาษาการแจ้งเตือน
+        notification_channel: ช่องทางการแจ้งเตือน
+        notification_address: หมายเลขการแจ้งเตือน
+        knowledge_base: ฐานความรู้ธุรกิจ
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: ต้องเป็นรูปภาพ JPEG, PNG, WebP หรือ GIF
+              file_size: ใหญ่เกินไป (สูงสุด %{max})
+  statuses:
+    pending: รอดำเนินการ
+    pending_draft: รอร่างข้อความ
+    pending_approval: รออนุมัติ
+    approved: อนุมัติแล้ว
+    rejected: ปฏิเสธแล้ว
+    expired: หมดอายุ
+    sent: ส่งแล้ว
+    revising: กำลังแก้ไข
+    parsing: กำลังวิเคราะห์
+    parsed: วิเคราะห์แล้ว
+    failed: ล้มเหลว
+    adapting: กำลังดัดแปลง
+    ready: พร้อม
+    posted: โพสต์แล้ว
+    publishing: กำลังโพสต์
+    active: ใช้งานอยู่
+    archived: เก็บถาวรแล้ว
+    analyzing: กำลังวิเคราะห์
+    planning: กำลังวางแผน
+    rendering: กำลังเรนเดอร์
+    unprocessed: รอดำเนินการ
+    draft_failed: "ร่างล้มเหลว"
+    send_failed: "ส่งล้มเหลว"
+    no_response: "ไม่จำเป็นต้องตอบ"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: อังกฤษ
+    zh_CN: จีน (ตัวย่อ)
+    zh_TW: จีน (ตัวเต็ม)
+    vi: เวียดนาม
+    ko: เกาหลี
+    es: สเปน
+    ja: ญี่ปุ่น
+    ar: อาหรับ
+    hi: ฮินดี
+    gu: คุชราต
+    pa: ปัญจาบ
+    pt: โปรตุเกส
+    fr: ฝรั่งเศส
+    ru: รัสเซีย
+    fa: เปอร์เซีย
+    ur: อูรดู
+    th: ไทย
+    tl: ฟิลิปปินส์
+    sr: เซอร์เบีย
+  conversation_types:
+    dm: ข้อความ
+    comment: ความคิดเห็น
+    review: รีวิว
+  post_types:
+    text: ข้อความ
+    image: รูปภาพ
+    video: วิดีโอ
+  dropzone:
+    drop_photos_here: วางรูปภาพที่นี่
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: ส่งคำตอบถึง %{customer_name} บน %{platform} ไม่สำเร็จหลังจากลองหลายครั้ง
+    send_failed_instructions: ตอบ 1 เพื่อลองใหม่ หรือ 2 เพื่อยกเลิก
+    new_message: |-
+      ได้รับข้อความลูกค้าใหม่สำหรับบัญชี %{platform} ของคุณ
+
+      จาก %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      มีความคิดเห็นใหม่บนโพสต์ %{platform} ของคุณ
+
+      จาก %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      คำตอบที่แนะนำ:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 ข้อความ
+      other: "%{count} ข้อความ"
+    pending_reviews:
+      one: 1 รีวิว
+      other: "%{count} รีวิว"
+    pending_comments:
+      one: 1 ความคิดเห็น
+      other: "%{count} ความคิดเห็น"
+    pending_waiting: "+%{items} รอดำเนินการ"
+    instructions: ตอบ 1 เพื่อส่ง, 2 เพื่อข้าม หรือพิมพ์ข้อเสนอแนะเพื่อแก้ไข
+    auto_replied: "Dashi ตอบกลับข้อความในบัญชี %{platform} ของคุณโดยอัตโนมัติ\n\n%{customer_name} กล่าวว่า:\n\"%{customer_message}\"\n\nDashi ตอบกลับว่า:\n\"%{reply}\""
+
+  bookings:
+    upcoming: การจองที่กำลังจะมาถึง
+    no_bookings: ไม่มีการจองที่กำลังจะมาถึง
+    time: เวลา
+    resource: ทรัพยากร
+    customer: ลูกค้า
+    contact: ติดต่อ
+    notes: หมายเหตุ
+    unassigned: ยังไม่ได้มอบหมาย
+    view_all: "ดูทั้งหมด"
+    page_subtitle: "การจองที่กำลังจะมาถึงทั้งหมดที่จัดการโดย Dashi"
+
+  sms:
+    rejected: ข้ามแล้ว ตรวจสอบโซเชียลมีเดียของคุณหากต้องการตอบด้วยตนเอง
+    kb_suggestion: |-
+      Dashi สังเกตว่าคุณแก้ไขข้อเท็จจริงในคำตอบล่าสุดของคุณ:
+      "%{suggestion}"
+
+      ต้องการให้ Dashi อัปเดตฐานความรู้ธุรกิจของคุณหรือไม่?
+      1 = ใช่
+      2 = ไม่
+    kb_updated: 'เสร็จแล้ว! ฐานความรู้ของคุณได้รับการอัปเดตด้วย: "%{fact}"'
+    kb_temp_suggestion: "Dashi สังเกตเห็นสถานการณ์ชั่วคราวในคำตอบล่าสุดของคุณ:\n\"%{suggestion}\"\n\nต้องการเพิ่มในบันทึกชั่วคราวหรือไม่?\n1 = ใช่\n2 = ไม่"
+    kb_temp_updated: "เสร็จแล้ว! เพิ่มบันทึกชั่วคราวแล้ว: \"%{fact}\""
+    booking_confirmed: "ยืนยันการจอง: %{customer} กับ %{resource} วันที่ %{date} เวลา %{time}"
+    booking_conflict: "ไม่สามารถยืนยันการจองของ %{customer} เวลา %{time} — เวลาซ้ำซ้อน กรุณาตรวจสอบแดชบอร์ดของคุณ"
+    resource_voided: "'%{name}' ถูกลบออกจากฐานความรู้แล้ว แต่มี %{count} การจองที่กำลังจะมาถึง กรุณามอบหมายใหม่หรือยกเลิกบนแดชบอร์ด"
+  telegram:
+    btn_approve: อนุมัติและส่ง
+    btn_reject: ข้าม
+    btn_kb_yes: ใช่
+    btn_kb_no: ไม่
+    kb_suggestion: |-
+      Dashi สังเกตว่าคุณแก้ไขข้อเท็จจริงในคำตอบล่าสุดของคุณ:
+      "%{suggestion}"
+
+      ต้องการให้ Dashi อัปเดตฐานความรู้ธุรกิจของคุณหรือไม่?
+    kb_accepted: เสร็จแล้ว! ฐานความรู้ของคุณได้รับการอัปเดตแล้ว
+    kb_temp_suggestion: "Dashi สังเกตเห็นสถานการณ์ชั่วคราวในคำตอบล่าสุดของคุณ:\n\"%{suggestion}\"\n\nต้องการเพิ่มในบันทึกชั่วคราวหรือไม่?"
+    kb_temp_accepted: เสร็จแล้ว! เพิ่มบันทึกชั่วคราวแล้ว
+    kb_rejected: รับทราบ ไม่มีการเปลี่ยนแปลง
+    linked_success: เชื่อมต่อกับ %{business_name} แล้ว! คุณจะได้รับการแจ้งเตือนร่างคำตอบที่นี่
+    approved: ส่งแล้ว!
+    rejected: ข้ามแล้ว
+    btn_retry: ลองใหม่
+    btn_dismiss: ยกเลิก
+    retrying: กำลังลองใหม่...
+    dismissed: ยกเลิกแล้ว
+    revision_received: ได้รับแล้ว กำลังแก้ไขร่าง...
+    instructions: กดปุ่มด้านล่าง หรือพิมพ์ข้อเสนอแนะเพื่อแก้ไข
+    notification_expired: "การแจ้งเตือนนี้หมดอายุแล้ว"
+    suggestion_expired: "คำแนะนำนี้หมดอายุแล้ว"
+  navbar:
+    dashboard: แดชบอร์ด
+    businesses: ธุรกิจ
+    conversations: การสนทนา
+    posts_menu: โพสต์
+    cross_posts: โพสต์ข้ามแพลตฟอร์ม
+    posts: โพสต์ที่สร้างแล้ว
+    media: สื่อ
+    bookings: การจอง
+    business_settings: ตั้งค่าธุรกิจ
+    account_settings: ตั้งค่าบัญชี
+    sign_out: ออกจากระบบ
+    admin: ผู้ดูแลระบบ
+    settings: ตั้งค่า
+    language: ภาษา
+  sessions:
+    new:
+      tagline: ทูตโซเชียลมีเดียของคุณ
+      email: อีเมล
+      password: รหัสผ่าน
+      sign_in: เข้าสู่ระบบ
+      or: หรือ
+      sign_in_google: เข้าสู่ระบบด้วย Google
+      no_account: ยังไม่มีบัญชี?
+      sign_up: สมัครสมาชิก
+      forgot_password: ลืมรหัสผ่าน?
+  password_resets:
+    new:
+      title: ลืมรหัสผ่าน
+      instructions: กรอกอีเมลของคุณ แล้วเราจะส่งลิงก์สำหรับรีเซ็ตรหัสผ่านให้
+      submit: ส่งลิงก์รีเซ็ต
+      back_to_login: กลับไปหน้าเข้าสู่ระบบ
+    create:
+      check_email: หากมีบัญชีที่ใช้อีเมลนี้ เราได้ส่งลิงก์รีเซ็ตรหัสผ่านไปแล้ว
+      use_oauth: บัญชีนี้ใช้การเข้าสู่ระบบผ่าน %{provider} ลองเข้าสู่ระบบด้วย %{provider}
+        แทน
+    edit:
+      title: รีเซ็ตรหัสผ่าน
+      invalid_token: ลิงก์รีเซ็ตนี้ไม่ถูกต้องหรือหมดอายุแล้ว กรุณาขอลิงก์ใหม่
+      submit: รีเซ็ตรหัสผ่าน
+    update:
+      success: รีเซ็ตรหัสผ่านสำเร็จ คุณเข้าสู่ระบบแล้ว
+  registrations:
+    new:
+      tagline: สร้างบัญชีของคุณเพื่อเริ่มต้นใช้งาน
+      name: ชื่อ
+      email: อีเมล
+      password: รหัสผ่าน
+      confirm_password: ยืนยันรหัสผ่าน
+      sign_up: สมัครสมาชิก
+      have_account: มีบัญชีอยู่แล้ว?
+      sign_in: เข้าสู่ระบบ
+  account:
+    edit:
+      title: ตั้งค่าบัญชี
+      change_password: เปลี่ยนรหัสผ่าน
+      set_password: ตั้งรหัสผ่าน
+      set_password_hint: เพิ่มรหัสผ่านเพื่อให้คุณสามารถเข้าสู่ระบบด้วยอีเมลได้
+      current_password: รหัสผ่านปัจจุบัน
+      current_password_incorrect: รหัสผ่านปัจจุบันไม่ถูกต้อง
+      new_password: รหัสผ่านใหม่
+      confirm_password: ยืนยันรหัสผ่าน
+      update_password: อัปเดตรหัสผ่าน
+      password_blank: รหัสผ่านใหม่ต้องไม่เว้นว่าง
+      password_too_short: รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร
+      password_mismatch: การยืนยันรหัสผ่านไม่ตรงกัน
+      password_updated: อัปเดตรหัสผ่านแล้ว
+      change_email: เปลี่ยนอีเมล
+      current_email: อีเมลปัจจุบัน
+      new_email: อีเมลใหม่
+      update_email: อัปเดตอีเมล
+      email_blank: อีเมลต้องไม่เว้นว่าง
+      email_same: นี่เป็นอีเมลปัจจุบันของคุณอยู่แล้ว
+      email_taken: อีเมลนี้ถูกใช้งานแล้ว
+      email_confirmation_sent: ส่งอีเมลยืนยันไปยัง %{email} แล้ว ตรวจสอบกล่องจดหมายของคุณ
+      email_pending: รอการยืนยันสำหรับ %{email} ตรวจสอบกล่องจดหมายของคุณ
+      email_changed: อัปเดตอีเมลสำเร็จ
+      delete_account: ลบบัญชี
+      delete_warning: การดำเนินการนี้จะลบบัญชี ธุรกิจ และข้อมูลที่เกี่ยวข้องทั้งหมดของคุณอย่างถาวร
+        ไม่สามารถยกเลิกได้
+      delete_confirm: คุณแน่ใจหรือไม่? การดำเนินการนี้จะลบบัญชีและข้อมูลทั้งหมดของคุณอย่างถาวร
+      delete_password_incorrect: รหัสผ่านไม่ถูกต้อง
+      account_deleted: บัญชีของคุณถูกลบแล้ว
+      admin_email_locked: ไม่สามารถเปลี่ยนอีเมลผู้ดูแลระบบได้
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: ธุรกิจ
+      conversations:
+        one: "%{count} การสนทนา"
+        other: "%{count} การสนทนา"
+    show:
+      owner: 'เจ้าของ:'
+      language: 'ภาษา:'
+      channel: 'ช่องทาง:'
+      notification_channel: 'ช่องทางแจ้งเตือน:'
+      phone: 'โทรศัพท์:'
+      notification_number: 'หมายเลขแจ้งเตือน:'
+      timezone: 'เขตเวลา:'
+      daily_remaining: 'การใช้ AI เหลือวันนี้:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: แก้ไขด้วย AI
+      kb_empty: ฐานความรู้ธุรกิจของคุณว่างเปล่า Dashi ต้องใช้มันเพื่อตอบลูกค้า
+      platform_connections: การเชื่อมต่อแพลตฟอร์ม
+      platform_connections_subtitle: เชื่อมต่อแพลตฟอร์มโซเชียลของคุณเพื่อให้ Dashi
+        สามารถรับและตอบกลับข้อความลูกค้าได้
+      instagram_dms: ข้อความ Instagram
+      connected: เชื่อมต่อแล้ว
+      disconnect_instagram: ยกเลิกการเชื่อมต่อ Instagram?
+      instagram_connect_prompt: เชื่อมต่อบัญชี Instagram Professional ของคุณ (ธุรกิจหรือครีเอเตอร์)
+      connect_instagram: เชื่อมต่อ Instagram
+      google_business: โปรไฟล์ธุรกิจ Google
+      disconnect_google: ยกเลิกการเชื่อมต่อ Google Business Profile?
+      connect_google: เชื่อมต่อ Google
+      messages: ข้อความ
+      google_reviews: รีวิว Google
+      comments: ความคิดเห็น
+      no_comments: ยังไม่มีความคิดเห็น
+      no_messages: ยังไม่มีข้อความ
+      no_reviews: ยังไม่มีรีวิวที่นำเข้า รีวิวจะถูกดึงโดยอัตโนมัติทุก 15 นาที
+      connect_google_reviews: เชื่อมต่อ Google Business Profile เพื่อดูรีวิว
+      reply_all_reviews:
+        one: ตอบกลับรีวิวที่ยังไม่ได้ตอบ 1 รายการ
+        other: ตอบกลับรีวิวที่ยังไม่ได้ตอบ %{count} รายการ
+      bulk_reply_confirm: ระบบจะร่างและโพสต์การตอบกลับรีวิวที่ยังไม่ได้ตอบทั้งหมดโดยอัตโนมัติ แต่ละการตอบกลับจะถูกส่งโดยไม่ต้องขออนุมัติจากคุณ อาจใช้เวลาสักครู่ ดำเนินการต่อหรือไม่?
+      recent_activity: กิจกรรมล่าสุด
+    edit:
+      title: แก้ไข %{name}
+      business_info: ข้อมูลธุรกิจ
+      notifications: การแจ้งเตือน
+      contact_details: ข้อมูลติดต่อ
+      channel_needs_sms: การแจ้งเตือนจะไม่ถูกส่ง — เพิ่มหมายเลข SMS ในข้อมูลติดต่อด้านล่าง
+      channel_needs_whatsapp: การแจ้งเตือนจะไม่ถูกส่ง — เพิ่มหมายเลข WhatsApp ในข้อมูลติดต่อด้านล่าง
+      channel_needs_telegram: การแจ้งเตือนจะไม่ถูกส่ง — เชื่อมต่อ Telegram ในข้อมูลติดต่อด้านล่าง
+      notification_language: ภาษาการแจ้งเตือน
+      notification_channel: ช่องทางการแจ้งเตือน
+      sms_number: หมายเลข SMS
+      whatsapp_number: หมายเลข WhatsApp
+      telegram_status: Telegram
+      telegram_linked: เชื่อมต่อแล้ว
+      telegram_not_linked: ยังไม่เชื่อมต่อ
+      telegram_relink: เชื่อมต่อ Telegram ใหม่
+      telegram_unlink: ยกเลิกการเชื่อมต่อ
+      telegram_unlink_confirm: ยกเลิกการเชื่อมต่อบัญชี Telegram นี้? คุณสามารถเชื่อมต่อบัญชีอื่นได้ภายหลัง
+      telegram_unlinked: ยกเลิกการเชื่อมต่อบัญชี Telegram แล้ว
+      telegram_channel_warning: การแจ้งเตือนจะไม่ส่งจนกว่าจะเชื่อมต่อ Telegram!
+      telegram_unlink_disabled_tip: เปลี่ยนช่องทางแจ้งเตือนก่อนยกเลิกการเชื่อมต่อ
+      telegram_unlink_blocked: ไม่สามารถยกเลิกการเชื่อมต่อ Telegram ในขณะที่เป็นช่องทางแจ้งเตือนที่ใช้งานอยู่
+      sms_channel_warning: การแจ้งเตือนจะไม่ส่งหากไม่มีหมายเลข SMS!
+      sms_us_only_warning: การแจ้งเตือนทาง SMS ใช้ได้เฉพาะหมายเลขโทรศัพท์ในสหรัฐอเมริกา (+1) เท่านั้น กรุณาใช้ WhatsApp หรือ Telegram สำหรับหมายเลขต่างประเทศ
+      whatsapp_channel_warning: การแจ้งเตือนจะไม่ส่งหากไม่มีหมายเลข WhatsApp!
+      phone_format_hint: กรอกหมายเลขโทรศัพท์พร้อมรหัสประเทศ (เช่น +1 555 123 4567)
+      notifications_enabled: การแจ้งเตือนแบบพุช
+      notifications_enabled_hint: รับการแจ้งเตือนผ่าน SMS, WhatsApp หรือ Telegram เมื่อแบบร่างต้องการการอนุมัติจากคุณ
+      notifications_off_warning: การแจ้งเตือนปิดอยู่ กิจกรรมบางอย่างต้องการการอนุมัติจากคุณ — ตรวจสอบแดชบอร์ดเป็นประจำหรือเปิดการแจ้งเตือนอีกครั้ง
+      auto_reply: AI ตอบกลับอัตโนมัติ
+      auto_reply_hint: เมื่อเปิดใช้งาน Dashi จะส่งคำตอบที่ AI ร่างไว้โดยอัตโนมัติโดยไม่ต้องรอการอนุมัติจากคุณ
+      auto_reply_facebook: ตอบกลับข้อความ Facebook อัตโนมัติ
+      auto_reply_instagram: ตอบกลับข้อความ Instagram อัตโนมัติ
+      auto_reply_google: ตอบกลับรีวิว Google อัตโนมัติ
+      require_booking_approval: ต้องอนุมัติการจอง
+      require_booking_approval_hint: เมื่อเปิดใช้งาน Dashi จะขออนุมัติจากคุณเสมอก่อนยืนยันการจอง — แม้จะเปิดตอบกลับอัตโนมัติอยู่ก็ตาม
+      temporary_notes: บันทึกชั่วคราว
+      temporary_notes_hint: สถานการณ์ที่มีกำหนดเวลา (สินค้าหมด, จองเต็ม, ปิดชั่วคราว) บันทึกเหล่านี้จะมีความสำคัญเหนือฐานความรู้เมื่อ AI ตอบลูกค้า ลบออกเมื่อไม่ใช้แล้ว
+      temporary_notes_placeholder: "- ปูอลาสก้าหมดจนถึง 31 มีนาคม\n- จองเต็ม 23 มีนาคม\n- ปิดปรับปรุง 25-28 มีนาคม"
+      clear_temporary_notes: ล้างทั้งหมด
+      clear_temporary_notes_confirm: ลบบันทึกชั่วคราวทั้งหมดหรือไม่?
+      social_pages: หน้าโซเชียลมีเดีย
+      social_pages_hint: เพิ่มเพจ Facebook และบัญชี Instagram ของคุณสำหรับโพสต์ข้ามแพลตฟอร์ม
+        เพจที่เพิ่มผ่าน OAuth สามารถโพสต์ได้โดยตรง
+      facebook_pages: เพจ Facebook
+      instagram_accounts: บัญชี Instagram
+      select_timezone: "-- เลือกเขตเวลา --"
+      message_consent: การบันทึกหมายเลขโทรศัพท์ของคุณ ถือว่าคุณยินยอมรับข้อความ SMS
+        หรือ WhatsApp จาก Dashi รวมถึงการแจ้งเตือนการตอบกลับที่ร่างโดย AI อาจมีค่าบริการข้อความและข้อมูล
+        คุณสามารถยกเลิกได้ทุกเมื่อโดยลบหมายเลขของคุณ
+      auto_reply_off: ปิด
+      auto_reply_off_hint: ส่งแบบร่างให้คุณอนุมัติก่อนตอบกลับเสมอ
+      auto_reply_confident: เมื่อมั่นใจ
+      auto_reply_confident_hint: ตอบกลับอัตโนมัติเมื่อ AI มั่นใจ ถามคุณก่อนเมื่อไม่แน่ใจหรือคำตอบไม่อยู่ในฐานความรู้
+      auto_reply_all: เสมอ
+      auto_reply_all_hint: ตอบกลับอัตโนมัติทุกข้อความโดยไม่ถาม คุณยังสามารถตรวจสอบการตอบกลับที่ส่งแล้วได้ที่แดชบอร์ด
+  conversations:
+    index:
+      title: การสนทนา
+      subtitle: ประวัติการสนทนาทั้งหมดระหว่างคุณกับลูกค้า
+      customer: ลูกค้า
+      business: ธุรกิจ
+      platform: แพลตฟอร์ม
+      status: สถานะ
+      messages: ข้อความ
+      last_activity: กิจกรรมล่าสุด
+      no_conversations: ยังไม่มีการสนทนา
+      unknown: ไม่ทราบ
+    show:
+      owner_edit: เจ้าของแก้ไข
+  cross_posts:
+    index:
+      title: โพสต์ข้ามแพลตฟอร์ม
+      subtitle: โพสต์ที่นำเข้าซึ่งสามารถโพสต์ซ้ำไปยังแพลตฟอร์มโซเชียลอื่นได้
+      empty: ยังไม่มีเนื้อหาที่นำเข้า
+      empty_hint: ใช้ส่วนขยาย Dashi Content Bridge เพื่อนำเข้าโพสต์ของคุณ
+      extension_required: ไม่พบ Dashi Content Bridge
+      extension_hint: ติดตั้งส่วนขยาย Chrome เพื่อเปิดใช้งานฟีเจอร์ "โพสต์ผ่านเบราว์เซอร์"
+        สำหรับโพสต์โซเชียลมีเดียของคุณ
+      install_extension: ติดตั้งส่วนขยาย
+    show:
+      delete_confirm: ลบเนื้อหานี้และการดัดแปลงทั้งหมด?
+      status: 'สถานะ:'
+      type: 'ประเภท:'
+      platform: 'แพลตฟอร์ม:'
+      source: 'แหล่งที่มา:'
+      original_post: โพสต์ต้นฉบับ
+      parsed_content: เนื้อหาที่วิเคราะห์แล้ว
+      author: 'ผู้เขียน:'
+      parsing: กำลังวิเคราะห์เนื้อหา...
+      parse_failed: การวิเคราะห์ล้มเหลว คุณสามารถลองใหม่ได้จาก API
+      media: สื่อ
+      no_media: ไม่มีสื่อแนบ
+      adaptations: การดัดแปลง
+      no_adaptations: ยังไม่มีการดัดแปลง ใช้ปุ่มด้านบนเพื่อสร้างการดัดแปลง
+    item_card:
+      importing: กำลังนำเข้า
+      processing: กำลังประมวลผลเนื้อหา %{platform}...
+      untitled: ไม่มีชื่อ
+      failed: ล้มเหลว
+      parsed: วิเคราะห์แล้ว
+      no_adaptations: ไม่มีการดัดแปลง
+    facebook_card:
+      active_page: 'เพจที่ใช้งาน:'
+      active_page_hint: Dashi ตรวจสอบและตอบกลับข้อความที่ส่งไปยังเพจนี้
+      disconnect_confirm: ยกเลิกการเชื่อมต่อ Facebook? การดำเนินการนี้จะยกเลิกการเชื่อมต่อ
+        Instagram ด้วย
+      connect_facebook: เชื่อมต่อ Facebook
+      page_id: Page ID
+    adaptation_card:
+      tiktok_video_only: TikTok รองรับเฉพาะโพสต์วิดีโอเท่านั้น
+      adapting: กำลังดัดแปลงสำหรับ %{platform}...
+      reel_title: ชื่อ Reel
+      your_edit: คุณแก้ไข
+      not_connected: ไม่ได้เชื่อมต่อบัญชี %{platform}
+      adapt_to_english: ดัดแปลงเป็นภาษาอังกฤษ
+      post_to: โพสต์ไปยัง %{platform}
+      edit_text: แก้ไขข้อความที่ดัดแปลง
+    publish:
+      not_ready: การดัดแปลงยังไม่พร้อมสำหรับการเผยแพร่
+      started: กำลังเผยแพร่ไปยัง %{platform}...
+  media_items:
+    index:
+      title: คลังสื่อ
+      subtitle: อัปโหลดรูปภาพที่นี่เพื่อใช้ในการสร้างโพสต์
+      upload_label: อัปโหลดรูปภาพ
+      upload_hint: รูปภาพซ้ำจะถูกข้ามโดยอัตโนมัติ
+      empty: ยังไม่มีรูปภาพ
+      empty_hint: อัปโหลดรูปภาพเพื่อสร้างคลังสื่อของคุณ
+      clear_selection: ล้าง
+      confirm_bulk_delete: ลบรูปภาพเหล่านี้? ไม่สามารถยกเลิกได้
+      previous: ก่อนหน้า
+      next: ถัดไป
+    item_card:
+      analyzed: วิเคราะห์แล้ว
+      used:
+        one: ใช้แล้ว %{count} ครั้ง
+        other: ใช้แล้ว %{count} ครั้ง
+      posted:
+        one: โพสต์แล้ว %{count} ครั้ง
+        other: โพสต์แล้ว %{count} ครั้ง
+      delete_confirm: ลบรูปภาพนี้จากคลังของคุณ?
+    flash:
+      uploaded:
+        one: อัปโหลดรูปภาพ %{count} รูปแล้ว
+        other: อัปโหลดรูปภาพ %{count} รูปแล้ว
+      duplicates_skipped:
+        one: ข้ามรูปภาพซ้ำ %{count} รูป
+        other: ข้ามรูปภาพซ้ำ %{count} รูป
+      deleted: ลบรูปภาพแล้ว
+      bulk_deleted:
+        one: ลบรูปภาพ %{count} รูปแล้ว
+        other: ลบรูปภาพ %{count} รูปแล้ว
+      no_files: กรุณาเลือกไฟล์อย่างน้อยหนึ่งไฟล์
+      no_selection: ไม่ได้เลือกรูปภาพ
+      upload_errors:
+        one: ไฟล์ %{count} ไฟล์ไม่ผ่านการตรวจสอบ
+        other: ไฟล์ %{count} ไฟล์ไม่ผ่านการตรวจสอบ
+  generated_posts:
+    index:
+      title: โพสต์ที่สร้างแล้ว
+      subtitle: โพสต์ที่สร้างด้วย AI จากรูปภาพของคุณ
+      new_post: โพสต์ใหม่
+      create_title: สร้าง
+      quick_video: วิดีโอด่วน
+      quick_photo: รูปภาพด่วน
+      custom_post: โพสต์กำหนดเอง
+      your_posts: โพสต์ของคุณ
+      empty: ยังไม่มีโพสต์
+      empty_hint: อัปโหลดรูปภาพเพื่อสร้างเนื้อหาด้วย AI
+    new:
+      title: โพสต์ใหม่
+      title_label: ชื่อ (ไม่บังคับ)
+      title_placeholder: ตั้งชื่อโพสต์ของคุณ...
+      content_type: ประเภทเนื้อหา
+      content_types:
+        slideshow: วิดีโอสไลด์โชว์
+        photo_post: โพสต์รูปภาพ
+        ai_video: วิดีโอ AI
+      platform: แพลตฟอร์มเป้าหมาย
+      select_photos: รูปภาพ
+      upload_auto_save: รูปที่อัปโหลดจะถูกบันทึกลงคลังสื่อและเลือกโดยอัตโนมัติ
+      uploaded_message: อัปโหลดรูปภาพแล้ว
+      upload_limit_message: "อัปโหลดได้ครั้งละ 8 รูปแรกเท่านั้น"
+      duplicates_skipped: รูปภาพซ้ำในคลังของคุณ — ข้ามแล้ว
+      or_pick_existing: 'หรือเลือกจากคลังของคุณ:'
+      photos_hint: สำหรับวิดีโอสไลด์โชว์ 5-20 รูปจะได้ผลดีที่สุด — AI จะเลือกรูปที่ดีที่สุด
+        โพสต์รูปภาพใช้จำนวนเท่าไรก็ได้
+      load_more: โหลดเพิ่ม
+      no_media: ยังไม่มีรูปภาพในคลังของคุณ อัปโหลดรูปภาพด้านบน
+      prompt_label: พรอมต์กำหนดเอง (ไม่บังคับ)
+      prompt_placeholder: เช่น เน้นเมนูใหม่ของเรา ใช้บรรยากาศอบอุ่น...
+      prompt_hint: หากระบุ AI จะใช้สิ่งนี้เป็นแนวทาง หากเว้นว่าง AI จะตัดสินใจเอง
+      generate: สร้างโพสต์
+    errors:
+      photos_required: กรุณาเลือกรูปภาพอย่างน้อยหนึ่งรูป
+      no_media: ยังไม่มีรูปภาพในคลังสื่อของคุณ กรุณาอัปโหลดก่อน
+      tiktok_no_photo_post: TikTok ไม่รองรับโพสต์รูปภาพ กรุณาเลือกสไลด์โชว์แทน
+    show:
+      delete_confirm: ลบโพสต์นี้และเนื้อหาที่สร้างทั้งหมด?
+      analyzing: กำลังวิเคราะห์รูปภาพของคุณ...
+      planning: กำลังวางแผนองค์ประกอบ...
+      rendering: กำลังเรนเดอร์วิดีโอ...
+      generation_failed: การสร้างล้มเหลว ลองสร้างใหม่อีกครั้ง
+      video_preview: ตัวอย่างวิดีโอ
+      share_save_video: แชร์ / บันทึกวิดีโอ
+      mobile_save_video_hint: ใช้แผ่นแชร์ แล้วเลือก Save Video หากมีตัวเลือกนี้
+      output_images: รูปภาพที่สร้างแล้ว
+      mobile_save_image_hint: กดรูปภาพค้างไว้เพื่อบันทึกลงม้วนฟิล์ม
+      download: ดาวน์โหลด MP4
+      download_image: ดาวน์โหลดรูปภาพ
+      photos: รูปภาพ
+      platform_label: 'แพลตฟอร์ม:'
+      content_type_label: 'ประเภท:'
+      aspect_ratio: 'อัตราส่วน:'
+      music: 'เพลง:'
+      slides_label: 'สไลด์:'
+      user_prompt: 'พรอมต์ของคุณ:'
+      caption_hashtags: คำบรรยายและแฮชแท็ก
+      title_placeholder: ชื่อ (สูงสุด 20 ตัวอักษร)
+      hashtags_placeholder: "#แฮชแท็ก1 #แฮชแท็ก2 #แฮชแท็ก3"
+      save_caption: บันทึก
+      photo_analysis: การวิเคราะห์รูปภาพ
+      quality: คุณภาพ
+      composition: องค์ประกอบที่วางแผนไว้
+      photo: รูปภาพ
+      generate_other: สร้างสำหรับแพลตฟอร์มอื่น
+      generate_other_hint: ใช้รูปภาพเดิมเพื่อสร้างเนื้อหาที่ปรับให้เหมาะกับแพลตฟอร์มอื่น
+      generate_for: สร้างสำหรับ %{platform}
+      post_share: โพสต์และแชร์
+      copy_caption: คัดลอกคำบรรยาย
+      copy_title: คัดลอกชื่อ
+      copy_post_body: คัดลอกเนื้อหาโพสต์
+      copied: คัดลอกแล้ว!
+      select_account: 'โพสต์ไปยังบัญชี:'
+      post_directly: โพสต์โดยตรง
+      publishing_btn: กำลังเผยแพร่...
+      publish_failed: 'การเผยแพร่ล้มเหลว:'
+      post_hint: ดาวน์โหลดเนื้อหาและวางคำบรรยายเพื่อโพสต์บนแพลตฟอร์มของคุณ
+      revise_with_feedback: แก้ไขด้วยข้อเสนอแนะ
+      feedback_placeholder: เช่น ทำให้สั้นลง สลับรูปที่ 2 กับ 3 ใช้เอฟเฟกต์ซูมมากขึ้น...
+      revise: แก้ไข
+    item_card:
+      untitled: โพสต์ไม่มีชื่อ
+      photos: รูปภาพ
+      slides: สไลด์
+      analyzing: กำลังวิเคราะห์รูปภาพ...
+      planning: กำลังวางแผนองค์ประกอบ...
+      rendering: กำลังเรนเดอร์วิดีโอ...
+  onboarding:
+    notification_setup:
+      title: Dashi ควรติดต่อคุณอย่างไร?
+      subtitle: เมื่อลูกค้าส่งข้อความถึงธุรกิจของคุณ Dashi จะร่างคำตอบและส่งให้คุณอนุมัติ
+        เลือกวิธีรับการแจ้งเตือน
+      channel_label: ช่องทางที่ต้องการ
+      phone_label: หมายเลขโทรศัพท์
+      phone_placeholder: "+1 (555) 123-4567"
+      phone_hint: "ระบุรหัสประเทศ นี่คือหมายเลขที่ Dashi จะส่งร่างคำตอบเพื่อให้คุณอนุมัติ Dashi รองรับ SMS เฉพาะหมายเลขสหรัฐฯ (+1) เท่านั้น; ใช้ WhatsApp สำหรับหมายเลขต่างประเทศ"
+      phone_required: กรุณากรอกหมายเลขโทรศัพท์ของคุณ
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: ดำเนินการต่อ
+      telegram_link: เปิด Telegram Bot
+      telegram_hint: กดปุ่มเพื่อเปิด Telegram bot ของ Dashi จากนั้นกด Start เพื่อเชื่อมต่อ
+      telegram_linking: กำลังรอการเชื่อมต่อ Telegram...
+      telegram_linked: Telegram เชื่อมต่อแล้ว!
+      skip: ข้ามไปก่อน
+  business_assistant:
+    show:
+      title: ผู้ช่วยธุรกิจ
+      subtitle: อัปเดตฐานความรู้ของคุณ เพิ่มบันทึกชั่วคราว หรือถาม Dashi อะไรก็ได้เกี่ยวกับธุรกิจของคุณ
+      done: เสร็จแล้ว
+      back_to_dashboard: แดชบอร์ด
+      dashi: Dashi
+      drop_file_here: วางไฟล์ของคุณที่นี่
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: กำลังสร้างขณะที่คุณสนทนา...
+      kb_empty: ฐานความรู้ของคุณจะปรากฏที่นี่เมื่อคุณตอบคำถาม
+      tn_empty: ยังไม่มีบันทึกชั่วคราว
+      reply_placeholder: ตอบกลับ...
+  message_actions:
+    ai_draft_reply: ร่างคำตอบ AI
+    sent: ส่งแล้ว
+    direct_owner_reply: ตอบแล้ว
+    approve_send: อนุมัติและส่ง
+    edit_with_ai: แก้ไขด้วย AI
+    reject: ปฏิเสธ
+    edit_draft: แก้ไขร่าง
+    edit_reply: แก้ไขคำตอบ
+    ai_feedback_prompt: บอก AI ว่าควรปรับปรุงคำตอบอย่างไร
+    ai_feedback_placeholder: เช่น ทำให้สั้นลง เพิ่มเวลาทำการวันหยุดสุดสัปดาห์...
+    redraft_with_ai: ร่างใหม่ด้วย AI
+    generating_draft: กำลังสร้างร่าง...
+    draft_ai_response: ร่างคำตอบ AI
+    delete_reply: ลบคำตอบ
+    delete_reply_confirm: ลบคำตอบนี้จาก Google?
+    save_update_google: บันทึกและอัปเดตบน Google
+    retry_send: ส่งอีกครั้ง
+    bad_response: "คำตอบไม่ดี? บอกฉันได้เลย"
+    bad_response_detail: "มีปัญหาอะไร? (ไม่บังคับ)"
+    bad_response_placeholder: "เช่น ทางการเกินไป, ข้อมูลผิด, ไม่ตอบคำถาม..."
+    send_feedback: ส่งความคิดเห็น
+    feedback_sent: ส่งความคิดเห็นแล้ว
+  google_location:
+    title: เลือกสถานที่
+    subtitle: บัญชี Google ของคุณมีหลายสถานที่ เลือกสถานที่ที่ต้องการเชื่อมต่อกับ
+      %{name}
+  admin:
+    dashboard:
+      title: แดชบอร์ดผู้ดูแลระบบ
+      businesses: ธุรกิจ
+      name: ชื่อ
+      owner: เจ้าของ
+      daily_limit: ขีดจำกัดรายวัน
+      view: ดู
+    businesses:
+      daily_limit: ขีดจำกัด AI รายวัน
+      daily_limit_hint: ตั้งค่าเป็น 0 สำหรับไม่จำกัด จำกัดการเรียกใช้ AI ต่อวันสำหรับธุรกิจนี้
+      daily_remaining: เหลือวันนี้
+      recent_usage: การใช้งานล่าสุด
+      time: เวลา
+      caller: ผู้เรียกใช้
+      provider: ผู้ให้บริการ
+      tokens: โทเค็น
+      cost: ค่าใช้จ่าย
+      latency: เวลาตอบสนอง
+      no_usage: ยังไม่มีบันทึกการใช้งาน
+      limit_updated: อัปเดตขีดจำกัดรายวันแล้ว
+      limit_update_failed: ไม่สามารถอัปเดตขีดจำกัดได้
+    common:
+      calls_today: การเรียกใช้วันนี้
+      cost_today: ค่าใช้จ่ายวันนี้
+      calls_this_month: การเรียกใช้เดือนนี้
+      cost_this_month: ค่าใช้จ่ายเดือนนี้
+  platform_connections:
+    invalid_platform: แพลตฟอร์มไม่ถูกต้อง
+    blank_identifier: กรุณากรอก Page ID ชื่อผู้ใช้ หรือ URL
+    invalid_identifier: ไม่สามารถแยกวิเคราะห์ตัวระบุ %{platform} นั้นได้ ลองวาง URL
+      แบบเต็ม
+    connected: "%{platform} เชื่อมต่อแล้ว!"
+    already_connected: เพจ %{platform} นั้นเชื่อมต่ออยู่แล้ว
+    disconnected: "%{platform} ยกเลิกการเชื่อมต่อแล้ว"
+    updated: อัปเดตการเชื่อมต่อ %{platform} แล้ว
+    manual_badge: เพิ่มเอง
+    oauth_badge: OAuth
+    default_badge: ค่าเริ่มต้น
+    add_manually: เพิ่มด้วยตนเอง
+    add: เพิ่ม
+    remove: ลบ
+    remove_confirm: ลบการเชื่อมต่อนี้?
+    remove_oauth_hint: หากต้องการลบการเชื่อมต่อนี้ ให้ยกเลิกการเชื่อมต่อ OAuth จากหน้าธุรกิจ
+    change: เปลี่ยน
+    select_page: เลือกเพจ %{platform}
+    select_page_hint: เลือกเพจที่จะโพสต์สำหรับการดัดแปลงนี้
+    add_facebook_title: เพิ่มเพจ Facebook
+    add_facebook_hint: วาง URL เพจ Facebook หรือ Page ID ตัวเลขของคุณ
+    edit_facebook_title: แก้ไขเพจ Facebook
+    facebook_placeholder: https://facebook.com/81531376566572 or 81531376566572
+    add_instagram_title: เพิ่มบัญชี Instagram
+    add_instagram_hint: วาง URL โปรไฟล์ Instagram หรือชื่อผู้ใช้ของคุณ
+    edit_instagram_title: แก้ไขบัญชี Instagram
+    instagram_placeholder: https://instagram.com/yourhandle or @yourhandle
+  flash:
+    not_found: ไม่พบหน้า
+    sign_in_required: กรุณาเข้าสู่ระบบเพื่อดำเนินการต่อ
+    not_authorized: ไม่ได้รับอนุญาต
+    access_denied: การเข้าถึงถูกปฏิเสธ
+    signed_in: เข้าสู่ระบบในชื่อ %{email}
+    signed_out: ออกจากระบบแล้ว
+    oauth_provider_hint: บัญชีนี้ใช้การเข้าสู่ระบบผ่าน %{provider} ใช้ปุ่ม "เข้าสู่ระบบด้วย
+      %{provider}" ด้านล่าง หรือตั้งรหัสผ่านในตั้งค่าบัญชี
+    invalid_credentials: อีเมลหรือรหัสผ่านไม่ถูกต้อง
+    confirm_email_first: กรุณายืนยันอีเมลของคุณก่อน ได้ส่งอีเมลยืนยันใหม่แล้ว
+    auth_failed: 'การยืนยันตัวตนล้มเหลว: %{message}'
+    qr_login_invalid: 'ลิงก์เข้าสู่ระบบนี้ไม่ถูกต้องหรือหมดอายุแล้ว'
+    invalid_confirmation_link: ลิงก์ยืนยันไม่ถูกต้องหรือหมดอายุ
+    email_confirmed: ยืนยันอีเมลแล้ว! ยินดีต้อนรับสู่ Dashi
+    check_email_confirm: ตรวจสอบอีเมลของคุณเพื่อยืนยันบัญชี
+    business_updated: อัปเดตธุรกิจแล้ว
+    bulk_reviews_started: "กำลังตอบรีวิวที่ยังไม่ได้ตอบในพื้นหลัง..."
+    bulk_reviews_done: "เสร็จแล้ว! ตอบ %{replied} รีวิว (ข้าม %{skipped} รีวิว)"
+    default_page_set: ตั้งเพจโพสต์เริ่มต้นเป็น %{name} แล้ว
+    now_monitoring: 'กำลังตรวจสอบ: %{name}'
+    similar_post_exists: มีการสร้างโพสต์ที่คล้ายกันเมื่อไม่นานนี้ เราจึงเปิดโพสต์นั้นแทน
+    marked_as_posted: ทำเครื่องหมายว่าโพสต์แล้ว
+    message_not_pending: ข้อความไม่อยู่ในสถานะรออนุมัติ
+    message_not_failed: ข้อความไม่ล้มเหลว
+    retry_queued: กำลังส่งอีกครั้ง...
+    response_approved: อนุมัติคำตอบและส่งแล้ว!
+    response_rejected: ปฏิเสธคำตอบแล้ว
+    draft_requested: ขอร่าง AI แล้ว รอสักครู่แล้วรีเฟรช
+    reply_not_editable: สามารถแก้ไขคำตอบได้หลังจากส่งแล้วเท่านั้น
+    reply_updated: อัปเดตคำตอบแล้ว!
+    reply_deleted: ลบคำตอบจาก Google แล้ว
+    draft_updated: อัปเดตร่างแล้ว
+    draft_feedback_received: ขอบคุณสำหรับความคิดเห็น!
+    ai_redrafting: AI กำลังร่างใหม่...
+    adapting_for: กำลังดัดแปลงสำหรับ %{platform}...
+    content_deleted: ลบเนื้อหาแล้ว
+    adaptation_updated: อัปเดตการดัดแปลง %{platform} แล้ว
+    business_ready: โปรไฟล์ธุรกิจของคุณพร้อมแล้ว!
+    ai_temporarily_unavailable: AI ไม่พร้อมใช้งานชั่วคราวเนื่องจากมีความต้องการสูง กรุณาลองใหม่อีกครั้งในอีกสักครู่
+    facebook_connect_failed: เชื่อมต่อ Facebook ไม่สำเร็จ กรุณาลองอีกครั้ง
+    facebook_token_failed: เชื่อมต่อ Facebook ไม่สำเร็จ การอัปเกรดโทเค็นล้มเหลว
+    facebook_no_pages: เชื่อมต่อ Facebook ไม่สำเร็จ ไม่พบเพจ
+    facebook_connected: เชื่อมต่อ Facebook แล้ว! เชื่อมต่อ %{count} เพจ
+    facebook_disconnected: ยกเลิกการเชื่อมต่อ Facebook %{count} รายการ
+    instagram_connect_failed: เชื่อมต่อ Instagram ไม่สำเร็จ กรุณาลองอีกครั้ง
+    instagram_profile_failed: เชื่อมต่อ Instagram ไม่สำเร็จ ไม่สามารถดึงข้อมูลโปรไฟล์ได้
+    instagram_connected: เชื่อมต่อ Instagram แล้ว! @%{username}
+    instagram_no_connection: ไม่พบการเชื่อมต่อ Instagram ผ่าน OAuth
+    instagram_disconnected: ยกเลิกการเชื่อมต่อ Instagram แล้ว
+    google_connect_failed: เชื่อมต่อ Google ไม่สำเร็จ กรุณาลองอีกครั้ง
+    google_no_locations: เชื่อมต่อ Google ไม่สำเร็จ ไม่พบสถานที่
+    google_connected: เชื่อมต่อ Google Business Profile แล้ว!
+    google_session_expired: เซสชันหมดอายุ กรุณาเชื่อมต่อ Google ใหม่
+    google_location_not_found: ไม่พบสถานที่ กรุณาลองอีกครั้ง
+    google_disconnected: ยกเลิกการเชื่อมต่อ Google %{count} รายการ
+    post_generating: กำลังสร้างโพสต์ของคุณ! คุณจะเห็นความคืบหน้าที่นี่
+    post_deleted: ลบโพสต์แล้ว
+    post_regenerating: กำลังสร้างโพสต์ใหม่...
+    post_not_ready: โพสต์ยังไม่พร้อมสำหรับการสร้างใหม่
+    post_generating_for: กำลังสร้างโพสต์สำหรับ %{platform}...
+    caption_updated: อัปเดตคำบรรยายแล้ว
+    invalid_platform: แพลตฟอร์มไม่ถูกต้อง
+    publish_in_progress: กำลังเผยแพร่อยู่ กรุณารอสักครู่
+    publish_unsupported: การเผยแพร่โดยตรงใช้ได้เฉพาะ Facebook และ Instagram
+    publish_no_oauth: ต้องมีการเชื่อมต่อ OAuth สำหรับการเผยแพร่โดยตรง
+    post_publishing: กำลังเผยแพร่ไปยัง %{platform}...
+  footer:
+    terms_of_service: ข้อกำหนดการใช้บริการ
+    privacy_policy: นโยบายความเป็นส่วนตัว
+    contact: ติดต่อเรา
+  kb_suggestions:
+    title: การอัปเดตฐานความรู้ที่แนะนำ
+    hint: AI ตรวจพบการแก้ไขในคำตอบที่คุณแก้ไข ตรวจสอบและนำไปใช้เพื่อรักษาความถูกต้องของฐานความรู้
+    accept: นำไปใช้
+    reject: ยกเลิก
+    accepted: อัปเดตฐานความรู้แล้ว
+    rejected: ข้อเสนอแนะถูกยกเลิก
+    accept_confirm: นำการอัปเดตนี้ไปใช้กับฐานความรู้ของคุณ?
+    expired_title: ข้อเสนอแนะที่หมดอายุ (%{count})
+    expired_hint: ข้อเสนอแนะเหล่านี้หมดอายุเนื่องจากไม่ได้รับการอนุมัติทันเวลา คุณยังสามารถนำไปใช้ได้

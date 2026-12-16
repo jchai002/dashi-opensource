@@ -1,0 +1,21 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold"><%= t("businesses.index.title") %></h1>
+</div>
+
+<div class="grid gap-4">
+  <% @businesses.each do |business| %>
+    <%= link_to business_path(business), class: "card bg-base-100 shadow-sm hover:shadow-md transition-shadow" do %>
+      <div class="card-body">
+        <h2 class="card-title"><%= business.name %></h2>
+        <p class="text-sm opacity-70">
+          <%= t("businesses.show.owner") %> <%= business.owner_name %> &middot;
+          <%= t("businesses.show.language") %> <%= business.preferred_language %> &middot;
+          <%= t("businesses.show.channel") %> <%= business.notification_channel %>
+        </p>
+        <div class="card-actions justify-end">
+          <div class="badge badge-outline"><%= t("businesses.index.conversations", count: business.conversations.count) %></div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

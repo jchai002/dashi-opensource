@@ -1,0 +1,866 @@
+---
+tl:
+  shared:
+    notification_banner: "Hindi pa naka-set up ang mga notipikasyon — hindi ka makakatanggap ng mga alerto kapag nag-message ang mga customer."
+    notification_banner_link: "I-set up ngayon"
+
+  common:
+    app_name: Dashi
+    you: Ikaw
+    websites_crawled:
+      one: 1 website ang na-crawl
+      other: "%{count} websites ang na-crawl"
+    documents_uploaded:
+      one: 1 dokumento ang na-upload
+      other: "%{count} dokumento ang na-upload"
+    back: Bumalik
+    cancel: Kanselahin
+    save: I-save
+    edit: I-edit
+    delete: I-delete
+    details: Mga Detalye
+    connect: Ikonekta
+    disconnect: I-disconnect
+    regenerate: I-regenerate
+    retry: Subukan muli
+    not_connected: Hindi konektado
+    selected: napili
+    ai_draft: Draft ng AI
+    posting_to: 'Ipo-post sa:'
+    no_page_added: Walang naidagdag na %{platform} page.
+    no_oauth_hint: Ikonekta ang %{platform} sa pamamagitan ng OAuth para ma-enable
+      ang direktang pag-post. Gamitin ang "I-post sa pamamagitan ng browser" sa halip.
+    publishing_to: Ipo-post sa %{platform}...
+    view_post: Tingnan ang post
+    posted_at: 'Na-post:'
+    post_via_browser: I-post sa pamamagitan ng browser
+    mark_as_posted: Markahan bilang na-post
+    mark_as_posted_confirm: Markahan lang ito bilang na-post pagkatapos mong matagumpay na ma-publish sa platform.
+    confirm: Kumpirmahin
+    error: May nangyaring mali. Pakisubukan muli.
+    facebook_page: Facebook Page
+    facebook_messenger: Facebook Messenger
+    sending: Ipinapadala...
+    sent_to_extension: Naipadala sa extension!
+    crawling_website: Kina-crawl ang website...
+    processing_files: "Pinoproseso ang mga file..."
+    send_failed_retry: Hindi naipadala. I-click para subukan muli.
+    files_skipped: "%{count} file(s) na-skip — hindi suportadong uri. Tanggap: PDF,
+      Word, Excel, CSV, TXT, Markdown."
+    more_files: "+%{count} pa na file(s)"
+    extension_not_configured: Hindi naka-configure ang Extension ID.
+    chrome_not_available: Hindi available ang Chrome extension.
+    extension_not_responding: Hindi sumasagot ang extension.
+    knowledge_base: Knowledge Base ng Negosyo
+    unlimited: Walang limitasyon
+    upload: I-upload
+    tos_agreement_html: "Sa paggamit ng Dashi, sumasang-ayon ka sa aming %{tos_link}."
+  activerecord:
+    attributes:
+      business:
+        name: Pangalan ng Negosyo
+        owner_name: Pangalan ng May-ari
+        timezone: Timezone
+        preferred_language: Wika ng Notipikasyon
+        notification_channel: Channel ng Notipikasyon
+        notification_address: Numero ng Notipikasyon
+        knowledge_base: Knowledge Base ng Negosyo
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: dapat ay JPEG, PNG, WebP, o GIF na larawan
+              file_size: masyadong malaki (max %{max})
+  statuses:
+    pending: Nakabinbin
+    pending_draft: Nakabinbing Draft
+    pending_approval: Naghihintay ng Pag-apruba
+    approved: Naaprubahan
+    rejected: Tinanggihan
+    expired: Nag-expire
+    sent: Naipadala
+    revising: Binabago
+    parsing: Pinoproseso
+    parsed: Naproseso
+    failed: Nabigo
+    adapting: Ina-adapt
+    ready: Handa
+    posted: Nai-post
+    publishing: Nagpo-post
+    active: Aktibo
+    archived: Naka-archive
+    analyzing: Sinusuri
+    planning: Nagpaplano
+    rendering: Nire-render
+    unprocessed: Nakapila
+    draft_failed: "Nabigong i-draft"
+    send_failed: "Nabigong ipadala"
+    no_response: "Hindi kailangan ng sagot"
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: Ingles
+    zh_CN: Tsino (Pinasimple)
+    zh_TW: Tsino (Tradisyonal)
+    vi: Vietnamese
+    ko: Korean
+    es: Espanyol
+    ja: Hapon
+    ar: Arabe
+    hi: Hindi
+    gu: Gujarati
+    pa: Punjabi
+    pt: Portuges
+    fr: Pranses
+    ru: Ruso
+    fa: Farsi
+    ur: Urdu
+    th: Thai
+    tl: Filipino
+    sr: Serbian
+  conversation_types:
+    dm: Mensahe
+    comment: Komento
+    review: Repasuhin
+  post_types:
+    text: Teksto
+    image: Larawan
+    video: Bidyo
+  dropzone:
+    drop_photos_here: I-drop ang mga larawan dito
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: Hindi naipadala ang sagot mo kay %{customer_name} sa %{platform}
+      pagkatapos ng maraming pagsubok.
+    send_failed_instructions: Mag-reply ng 1 para subukan muli, o 2 para kanselahin.
+    new_message: |-
+      May bagong mensahe mula sa customer para sa iyong %{platform} account.
+
+      Mula kay %{customer_name}:
+      "%{customer_message}"
+    new_comment: |-
+      May bagong komento sa iyong %{platform} post.
+
+      Mula kay %{customer_name}:
+      "%{customer_message}"
+    draft_reply: |-
+      Iminungkahing sagot:
+      "%{draft_reply}"
+    pending_messages:
+      one: 1 mensahe
+      other: "%{count} mga mensahe"
+    pending_reviews:
+      one: 1 pagsusuri
+      other: "%{count} mga review"
+    pending_comments:
+      one: 1 komento
+      other: "%{count} mga komento"
+    pending_waiting: "+%{items} naghihintay"
+    instructions: Mag-reply ng 1 para ipadala, 2 para i-skip, o mag-type ng feedback
+      para baguhin.
+    auto_replied: "Awtomatikong sumagot ang Dashi sa isang mensahe sa iyong %{platform} account.\n\n%{customer_name} ang sabi:\n\"%{customer_message}\"\n\nSumagot ang Dashi ng:\n\"%{reply}\""
+
+  bookings:
+    upcoming: Mga Paparating na Booking
+    no_bookings: Walang paparating na booking
+    time: Oras
+    resource: Resource
+    customer: Customer
+    contact: Contact
+    notes: Mga Tala
+    unassigned: Hindi nakatalaga
+    view_all: "Tingnan Lahat"
+    page_subtitle: "Lahat ng paparating na booking na pinamamahalaan ng Dashi"
+
+  sms:
+    rejected: Na-skip. Tingnan ang iyong social media kung gusto mong sumagot nang
+      manu-mano.
+    kb_suggestion: |-
+      Napansin ng Dashi na nagwasto ka ng impormasyon sa iyong huling sagot:
+      "%{suggestion}"
+
+      Gusto mo bang i-update ng Dashi ang iyong business knowledge base?
+      1 = Oo
+      2 = Hindi
+    kb_updated: 'Tapos na! Na-update ang iyong knowledge base na may: "%{fact}"'
+    kb_temp_suggestion: "Napansin ng Dashi ang isang pansamantalang sitwasyon sa iyong huling sagot:\n\"%{suggestion}\"\n\nIdagdag ba ito sa iyong pansamantalang tala?\n1 = Oo\n2 = Hindi"
+    kb_temp_updated: "Tapos na! Naidagdag ang pansamantalang tala: \"%{fact}\""
+    booking_confirmed: "Nakumpirma ang booking: %{customer} kasama si %{resource} sa %{date} oras %{time}."
+    booking_conflict: "Hindi makumpirma ang booking ni %{customer} sa %{time} — salungatan sa oras. Pakitingnan ang iyong dashboard."
+    resource_voided: "Inalis ang '%{name}' sa iyong knowledge base ngunit may %{count} paparating na booking. Pakihanap ng kapalit o kanselahin sa dashboard."
+  telegram:
+    btn_approve: Aprubahan at Ipadala
+    btn_reject: I-skip
+    btn_kb_yes: Oo
+    btn_kb_no: Hindi
+    kb_suggestion: |-
+      Napansin ng Dashi na nagwasto ka ng impormasyon sa iyong huling sagot:
+      "%{suggestion}"
+
+      Gusto mo bang i-update ng Dashi ang iyong business knowledge base?
+    kb_accepted: Tapos na! Na-update na ang iyong knowledge base.
+    kb_temp_suggestion: "Napansin ng Dashi ang isang pansamantalang sitwasyon sa iyong huling sagot:\n\"%{suggestion}\"\n\nIdagdag ba ito sa iyong pansamantalang tala?"
+    kb_temp_accepted: Tapos na! Naidagdag ang pansamantalang tala.
+    kb_rejected: Sige, walang binago.
+    linked_success: Naka-link na sa %{business_name}! Matatanggap mo ang mga draft
+      na sagot dito.
+    approved: Naipadala na!
+    rejected: Na-skip.
+    btn_retry: Subukan muli
+    btn_dismiss: Kanselahin
+    retrying: Sinusubukan muli...
+    dismissed: Kinansela.
+    revision_received: Natanggap, binabago ang draft...
+    instructions: Pindutin ang button sa ibaba, o mag-type ng feedback para baguhin.
+    notification_expired: "Ang abisong ito ay nag-expire na."
+    suggestion_expired: "Ang mungkahing ito ay nag-expire na."
+  navbar:
+    dashboard: Dashboard
+    businesses: Mga Negosyo
+    conversations: Mga Pag-uusap
+    posts_menu: Mga Post
+    cross_posts: Mga Cross Post
+    posts: Mga Na-generate na Post
+    media: Media
+    bookings: Mga Booking
+    business_settings: Mga Setting ng Negosyo
+    account_settings: Mga Setting ng Account
+    sign_out: Mag-sign out
+    admin: Admin
+    settings: Mga Setting
+    language: Wika
+  sessions:
+    new:
+      tagline: Ang iyong social media ambassador
+      email: Email
+      password: Hudyat
+      sign_in: Mag-sign in
+      or: O
+      sign_in_google: Mag-sign in gamit ang Google
+      no_account: Wala pang account?
+      sign_up: Mag-sign up
+      forgot_password: Nakalimutan ang password?
+  password_resets:
+    new:
+      title: Nakalimutan ang Password
+      instructions: Ilagay ang iyong email at padadalhan ka namin ng link para i-reset
+        ang iyong password.
+      submit: Ipadala ang Reset Link
+      back_to_login: Bumalik sa login
+    create:
+      check_email: Kung may account na gumagamit ng email na iyon, nagpadala kami
+        ng password reset link.
+      use_oauth: Ang account na ito ay gumagamit ng %{provider} sign-in. Subukang
+        mag-login gamit ang %{provider}.
+    edit:
+      title: I-reset ang Password
+      invalid_token: Ang reset link na ito ay hindi wasto o nag-expire na. Mangyaring
+        humingi ng bago.
+      submit: I-reset ang Password
+    update:
+      success: Matagumpay na na-reset ang password. Naka-sign in ka na.
+  registrations:
+    new:
+      tagline: Gumawa ng account para makapagsimula.
+      name: Pangalan
+      email: Email
+      password: Hudyat
+      confirm_password: Kumpirmahin ang Password
+      sign_up: Mag-sign up
+      have_account: May account ka na?
+      sign_in: Mag-sign in
+  account:
+    edit:
+      title: Mga Setting ng Account
+      change_password: Palitan ang Password
+      set_password: Magtakda ng Password
+      set_password_hint: Magdagdag ng password para makapag-sign in ka rin gamit ang
+        iyong email.
+      current_password: Kasalukuyang Password
+      current_password_incorrect: Hindi tama ang kasalukuyang password.
+      new_password: Bagong Password
+      confirm_password: Kumpirmahin ang Password
+      update_password: I-update ang Password
+      password_blank: Hindi pwedeng blangko ang bagong password.
+      password_too_short: Ang bagong password ay dapat hindi bababa sa 8 character.
+      password_mismatch: Hindi tugma ang kumpirmasyon ng password.
+      password_updated: Na-update ang password.
+      change_email: Palitan ang Email
+      current_email: Kasalukuyang email
+      new_email: Bagong Email
+      update_email: I-update ang Email
+      email_blank: Hindi pwedeng blangko ang email.
+      email_same: Iyan na ang kasalukuyan mong email.
+      email_taken: Ginagamit na ang email na iyan.
+      email_confirmation_sent: Naipadala ang confirmation email sa %{email}. Tingnan
+        ang iyong inbox.
+      email_pending: Naghihintay ng kumpirmasyon para sa %{email}. Tingnan ang iyong
+        inbox.
+      email_changed: Matagumpay na na-update ang email.
+      delete_account: I-delete ang Account
+      delete_warning: Permanenteng ide-delete nito ang iyong account, negosyo, at
+        lahat ng nauugnay na data. Hindi na ito maibabalik.
+      delete_confirm: Sigurado ka ba? Permanenteng ide-delete nito ang iyong account
+        at lahat ng data.
+      delete_password_incorrect: Hindi tama ang password.
+      account_deleted: Na-delete na ang iyong account.
+      admin_email_locked: Hindi mababago ang admin email.
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: Mga Negosyo
+      conversations:
+        one: "%{count} pag-uusap"
+        other: "%{count} mga pag-uusap"
+    show:
+      owner: 'May-ari:'
+      language: 'Wika:'
+      channel: 'Channel:'
+      notification_channel: 'Channel ng Notipikasyon:'
+      phone: 'Telepono:'
+      notification_number: 'Numero ng Notipikasyon:'
+      timezone: 'Timezone:'
+      daily_remaining: 'Araw-araw na Paggamit ng AI na Natitira:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: I-edit gamit ang AI
+      kb_empty: Walang laman ang iyong business knowledge base. Kailangan ito ng Dashi
+        para sumagot sa mga customer.
+      platform_connections: Mga Koneksyon sa Platform
+      instagram_dms: Instagram DMs
+      connected: Konektado
+      disconnect_instagram: I-disconnect ang Instagram?
+      instagram_connect_prompt: Ikonekta ang iyong Instagram Professional account
+        (Business o Creator).
+      connect_instagram: Ikonekta ang Instagram
+      google_business: Google Business Profile
+      disconnect_google: I-disconnect ang Google Business Profile?
+      connect_google: Ikonekta ang Google
+      messages: Mga Mensahe
+      google_reviews: Mga Google Review
+      no_messages: Wala pang mga mensahe.
+      no_reviews: Wala pang mga na-import na review. Awtomatikong kinukuha ang mga
+        review tuwing 15 minuto.
+      connect_google_reviews: Ikonekta ang Google Business Profile para makita ang
+        mga review.
+      reply_all_reviews:
+        one: Sagutin ang 1 hindi pa nasasagutang review
+        other: Sagutin ang %{count} hindi pa nasasagutang mga review
+      bulk_reply_confirm: Awtomatikong magdo-draft at magpo-post ng mga sagot sa lahat ng hindi pa nasasagutang review. Bawat sagot ay ipapadala nang hindi hinihingi ang iyong pag-apruba. Maaaring tumagal ng ilang minuto. Magpatuloy?
+      recent_activity: Kamakailang Aktibidad
+      platform_connections_subtitle: Ikonekta ang iyong mga social platform para matanggap
+        at masagot ng Dashi ang mga mensahe ng customer.
+      comments: Mga Komento
+      no_comments: Wala pang mga komento.
+    edit:
+      title: I-edit ang %{name}
+      business_info: Impormasyon ng Negosyo
+      notifications: Mga Notipikasyon
+      contact_details: Mga Detalye ng Kontak
+      channel_needs_sms: Hindi maipapadala ang mga notipikasyon — magdagdag ng SMS number sa Mga Detalye ng Kontak sa ibaba.
+      channel_needs_whatsapp: Hindi maipapadala ang mga notipikasyon — magdagdag ng WhatsApp number sa Mga Detalye ng Kontak sa ibaba.
+      channel_needs_telegram: Hindi maipapadala ang mga notipikasyon — i-link ang Telegram sa Mga Detalye ng Kontak sa ibaba.
+      notification_language: Wika ng Notipikasyon
+      notification_channel: Channel ng Notipikasyon
+      sms_number: Numero ng SMS
+      whatsapp_number: Numero ng WhatsApp
+      telegram_status: Telegram
+      telegram_linked: Naka-link
+      telegram_not_linked: Hindi naka-link
+      telegram_relink: I-link ang Telegram
+      telegram_unlink: I-unlink
+      telegram_unlink_confirm: I-unlink ang Telegram account na ito? Maaari kang mag-link
+        ng iba pagkatapos.
+      telegram_unlinked: Na-unlink ang Telegram account.
+      telegram_channel_warning: Hindi maipapadala ang mga notipikasyon hangga't hindi
+        naka-link ang Telegram!
+      telegram_unlink_disabled_tip: Palitan muna ang notification channel bago i-unlink
+      telegram_unlink_blocked: Hindi ma-unlink ang Telegram habang ito ang aktibong
+        notification channel mo.
+      sms_channel_warning: Hindi maipapadala ang mga notipikasyon nang walang SMS
+        number!
+      sms_us_only_warning: Ang mga SMS notification ay para lamang sa US phone numbers (+1). Gumamit ng WhatsApp o Telegram para sa mga international numbers.
+      whatsapp_channel_warning: Hindi maipapadala ang mga notipikasyon nang walang
+        WhatsApp number!
+      phone_format_hint: Maglagay ng wastong numero ng telepono na may country code
+        (hal. +1 555 123 4567)
+      notifications_enabled: Push Notifications
+      notifications_enabled_hint: Makatanggap ng SMS, WhatsApp, o Telegram na alerto kapag may draft na nangangailangan ng iyong pag-apruba.
+      notifications_off_warning: Naka-off ang mga notipikasyon. May mga aktibidad na nangangailangan ng iyong pag-apruba — regular na tingnan ang dashboard o i-on muli ang mga notipikasyon.
+      auto_reply: AI Auto-Reply
+      auto_reply_hint: Kapag naka-enable, awtomatikong ipapadala ng Dashi ang mga
+        sagot na ginawa ng AI nang hindi naghihintay ng iyong pag-apruba.
+      auto_reply_facebook: Auto-reply sa mga mensahe sa Facebook
+      auto_reply_instagram: Auto-reply sa mga mensahe sa Instagram
+      auto_reply_google: Auto-reply sa mga Google review
+      require_booking_approval: Mangailangan ng pag-apruba para sa mga booking
+      require_booking_approval_hint: Kapag naka-enable, palaging hihingi ng pag-apruba ang Dashi bago kumpirmahin ang isang booking — kahit naka-on ang auto-reply.
+      temporary_notes: Pansamantalang Tala
+      temporary_notes_hint: Mga sitwasyong may takdang oras (wala sa stock, fully booked, pansamantalang sarado). Ang mga talang ito ay nangingibabaw sa iyong Knowledge Base kapag sumasagot ang AI sa mga customer. Alisin kapag hindi na applicable.
+      temporary_notes_placeholder: "- King crab wala sa stock hanggang Marso 31\n- Fully booked Marso 23\n- Sarado para sa renovation Marso 25-28"
+      clear_temporary_notes: I-clear lahat
+      clear_temporary_notes_confirm: Alisin lahat ng pansamantalang tala?
+      social_pages: Mga Social Media Page
+      social_pages_hint: Idagdag ang iyong mga Facebook page at Instagram account
+        para sa cross-posting. Ang mga page na idinagdag sa pamamagitan ng OAuth ay
+        maaaring mag-post nang direkta.
+      facebook_pages: Mga Facebook Page
+      instagram_accounts: Mga Instagram Account
+      select_timezone: "-- Pumili ng timezone --"
+      message_consent: Sa pag-save ng iyong phone number, pumapayag ka na makatanggap
+        ng SMS o WhatsApp na mensahe mula sa Dashi, kabilang ang mga notification
+        ng AI-drafted na sagot. Maaaring may mga singil sa mensahe at data. Maaari
+        kang mag-opt out anumang oras sa pamamagitan ng pag-alis ng iyong numero.
+      auto_reply_off: Naka-off
+      auto_reply_off_hint: Palaging ipadala ang mga draft sa iyo para sa pag-apruba
+        bago sumagot.
+      auto_reply_confident: Kapag kumpiyansa
+      auto_reply_confident_hint: Auto-reply kapag kumpiyansa ang AI. Tanungin ka muna
+        kapag hindi sigurado o wala ang sagot sa knowledge base.
+      auto_reply_all: Palagi
+      auto_reply_all_hint: Auto-reply sa bawat mensahe nang hindi nagtatanong. Maaari
+        mo pa ring suriin ang mga naipadala na sagot sa dashboard.
+  conversations:
+    index:
+      title: Mga Pag-uusap
+      subtitle: Buong kasaysayan ng mga pag-uusap sa pagitan mo at ng iyong mga customer.
+      customer: Customer
+      business: Negosyo
+      platform: Plataporma
+      status: Katayuan
+      messages: Mga Mensahe
+      last_activity: Huling Aktibidad
+      no_conversations: Wala pang mga pag-uusap.
+      unknown: Hindi kilala
+    show:
+      owner_edit: In-edit ng May-ari
+  cross_posts:
+    index:
+      title: Mga Cross Post
+      subtitle: Mga na-import na post na pwedeng i-repost sa ibang social platform.
+      empty: Wala pang na-import na content.
+      empty_hint: Gamitin ang Dashi Content Bridge extension para i-import ang iyong
+        mga post.
+      extension_required: Hindi na-detect ang Dashi Content Bridge
+      extension_hint: I-install ang Chrome extension para paganahin ang "Post via
+        browser" na feature para sa iyong mga social media post.
+      install_extension: I-install ang Extension
+    show:
+      delete_confirm: I-delete ang content na ito at lahat ng adaptation nito?
+      status: 'Katayuan:'
+      type: 'Uri:'
+      platform: 'Plataporma:'
+      source: 'Pinagmulan:'
+      original_post: Orihinal na post
+      parsed_content: Na-parse na Content
+      author: 'May-akda:'
+      parsing: Pinoproseso ang content...
+      parse_failed: Nabigo ang pag-parse. Maaari mong subukan muli mula sa API.
+      media: Media
+      no_media: Walang nakalakip na media.
+      adaptations: Mga Adaptation
+      no_adaptations: Wala pang mga adaptation. Gamitin ang mga button sa itaas para
+        gumawa ng mga adaptation.
+    item_card:
+      importing: Ini-import
+      processing: Pinoproseso ang %{platform} content...
+      untitled: Walang pamagat
+      failed: Nabigo
+      parsed: Na-parse
+      no_adaptations: Walang mga adaptation
+    facebook_card:
+      active_page: 'Aktibong page:'
+      active_page_hint: Minomonitor at sinasagot ng Dashi ang mga mensaheng ipinadala
+        sa page na ito
+      disconnect_confirm: I-disconnect ang Facebook? Ida-disconnect din nito ang Instagram.
+      connect_facebook: Ikonekta ang Facebook
+      page_id: Page ID
+    adaptation_card:
+      tiktok_video_only: Mga video post lang ang sinusuportahan ng TikTok.
+      adapting: Ina-adapt para sa %{platform}...
+      reel_title: Pamagat ng Reel
+      your_edit: Iyong In-edit
+      not_connected: Walang nakakonektang %{platform} account.
+      adapt_to_english: I-adapt sa Ingles
+      post_to: I-post sa %{platform}
+      edit_text: I-edit ang na-adapt na teksto
+    publish:
+      not_ready: Hindi pa handa ang adaptation para i-publish.
+      started: Ipo-post sa %{platform}...
+  media_items:
+    index:
+      title: Silid-aklatan ng Media
+      subtitle: Mag-upload ng mga larawan dito para gamitin sa paggawa ng mga na-generate
+        na post.
+      upload_label: Mag-upload ng mga Larawan
+      upload_hint: Awtomatikong iniskip ang mga duplicate na larawan.
+      empty: Wala pang mga larawan.
+      empty_hint: Mag-upload ng mga larawan para buuin ang iyong media library.
+      clear_selection: I-clear
+      confirm_bulk_delete: I-delete ang mga larawang ito? Hindi na ito maibabalik.
+      previous: Nakaraan
+      next: Susunod
+    item_card:
+      analyzed: Nasuri
+      used:
+        one: Ginamit %{count} beses
+        other: Ginamit %{count} beses
+      posted:
+        one: Nai-post %{count} beses
+        other: Nai-post %{count} beses
+      delete_confirm: I-delete ang larawang ito mula sa iyong library?
+    flash:
+      uploaded:
+        one: "%{count} larawang na-upload."
+        other: "%{count} mga larawang na-upload."
+      duplicates_skipped:
+        one: "%{count} duplicate na na-skip."
+        other: "%{count} mga duplicate na na-skip."
+      deleted: Na-delete ang larawan.
+      bulk_deleted:
+        one: "%{count} larawang na-delete."
+        other: "%{count} mga larawang na-delete."
+      no_files: Mangyaring pumili ng kahit isang file.
+      no_selection: Walang napiling larawan.
+      upload_errors:
+        one: "%{count} file ang hindi pumasa sa validation."
+        other: "%{count} mga file ang hindi pumasa sa validation."
+  generated_posts:
+    index:
+      title: Mga Na-generate na Post
+      subtitle: Mga post na ginawa ng AI mula sa iyong mga larawan.
+      new_post: Bagong Post
+      create_title: Gumawa
+      quick_video: Mabilisang Video
+      quick_photo: Mabilisang Larawan
+      custom_post: Custom na Post
+      your_posts: Mga Post Mo
+      empty: Wala pang mga post.
+      empty_hint: Mag-upload ng mga larawan para gumawa ng content na pinapagana ng
+        AI.
+    new:
+      title: Bagong Post
+      title_label: Pamagat (opsyonal)
+      title_placeholder: Pangalanan ang iyong post...
+      content_type: Uri ng Content
+      content_types:
+        slideshow: Slideshow na Bidyo
+        photo_post: Post na Larawan
+        ai_video: AI Bidyo
+      platform: Target na Platform
+      select_photos: Mga Larawan
+      upload_auto_save: Ang mga upload ay nase-save sa iyong media library at awtomatikong
+        napipili.
+      uploaded_message: "(mga) larawang na-upload."
+      upload_limit_message: "Unang 8 larawan lang ang maaaring i-upload sa isang pagkakataon."
+      duplicates_skipped: "(mga) duplicate na nasa iyong library na — na-skip."
+      or_pick_existing: 'O pumili mula sa iyong library:'
+      photos_hint: Para sa slideshow video, 5-20 larawan ang pinakamaganda — pipiliin
+        ng AI ang pinakamahusay. Ang photo post ay pwedeng kahit ilang larawan.
+      load_more: Magpakita pa
+      no_media: Wala pang mga larawan sa iyong library. Mag-upload sa itaas.
+      prompt_label: Custom na Prompt (opsyonal)
+      prompt_placeholder: hal. Ituon sa aming mga bagong menu item, gumamit ng mainit
+        at komportableng dating...
+      prompt_hint: Kung may inilagay, gagamitin ito ng AI bilang gabay sa content.
+        Kung blangko, ang AI ang magdedesisyon ng lahat.
+      generate: I-generate ang Post
+    errors:
+      photos_required: Mangyaring pumili ng kahit isang larawan.
+      no_media: Wala pang mga larawan sa iyong media library. Mag-upload muna.
+      tiktok_no_photo_post: Hindi sinusuportahan ng TikTok ang mga photo post. Mangyaring
+        pumili ng slideshow sa halip.
+    show:
+      delete_confirm: I-delete ang post na ito at lahat ng na-generate na content?
+      analyzing: Sinusuri ang iyong mga larawan...
+      planning: Nagpaplano ng komposisyon...
+      rendering: Nire-render ang video...
+      generation_failed: Nabigo ang pag-generate. Subukang i-regenerate.
+      video_preview: Preview ng Video
+      share_save_video: I-share / i-save ang video
+      mobile_save_video_hint: Gamitin ang share sheet at piliin ang Save Video kung lumabas ito.
+      output_images: Mga Na-generate na Larawan
+      mobile_save_image_hint: Pindutin nang matagal ang larawan para i-save sa camera roll.
+      download: I-download ang MP4
+      download_image: I-download ang Larawan
+      photos: Mga Larawan
+      platform_label: 'Plataporma:'
+      content_type_label: 'Uri:'
+      aspect_ratio: 'Aspect Ratio:'
+      music: 'Musika:'
+      slides_label: 'Mga Slide:'
+      user_prompt: 'Iyong Prompt:'
+      caption_hashtags: Caption at Hashtags
+      title_placeholder: Pamagat (max 20 character)
+      hashtags_placeholder: "#hashtag1 #hashtag2 #hashtag3"
+      save_caption: I-save
+      photo_analysis: Pagsusuri ng Larawan
+      quality: Kalidad
+      composition: Naplanong Komposisyon
+      photo: Larawan
+      generate_other: I-generate para sa Ibang Platform
+      generate_other_hint: Gamitin ang parehong mga larawan para gumawa ng content
+        na naka-optimize para sa ibang platform.
+      generate_for: I-generate para sa %{platform}
+      post_share: I-post at I-share
+      copy_caption: Kopyahin ang Caption
+      copy_title: Kopyahin ang Title
+      copy_post_body: Kopyahin ang Post Body
+      copied: Nakopya!
+      select_account: 'I-post sa account:'
+      post_directly: Direktang I-post
+      publishing_btn: Nagpo-post...
+      publish_failed: 'Nabigo ang pag-post:'
+      post_hint: I-download ang content at i-paste ang caption para i-post sa iyong
+        platform.
+      revise_with_feedback: Baguhin gamit ang Feedback
+      feedback_placeholder: hal. Paikliin, pagpalitin ang larawan 2 at 3, gumamit
+        ng mas maraming zoom effect...
+      revise: Baguhin
+    item_card:
+      untitled: Walang Pamagat na Post
+      photos: mga larawan
+      slides: mga slide
+      analyzing: Sinusuri ang mga larawan...
+      planning: Nagpaplano ng komposisyon...
+      rendering: Nire-render ang video...
+  onboarding:
+    notification_setup:
+      title: Paano ka dapat kontakin ng Dashi?
+      subtitle: Kapag may nag-message sa iyong negosyo, gagawa ang Dashi ng draft
+        na sagot at ipapadala sa iyo para sa pag-apruba. Piliin kung paano mo gustong
+        makatanggap ng mga notipikasyon.
+      channel_label: Gustong channel
+      phone_label: Numero ng telepono
+      phone_placeholder: "+1 (555) 123-4567"
+      phone_hint: "Isama ang country code. Dito ipapadala ng Dashi ang mga draft na sagot para sa iyong pag-apruba. SMS sa US numbers (+1) lang ang sinusuportahan ng Dashi; gamitin ang WhatsApp para sa international numbers."
+      phone_required: Mangyaring ilagay ang iyong numero ng telepono.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: Magpatuloy
+      telegram_link: Buksan ang Telegram Bot
+      telegram_hint: Pindutin ang button para buksan ang Telegram bot ng Dashi, tapos
+        pindutin ang Start para mag-link.
+      telegram_linking: Hinihintay ang Telegram linking...
+      telegram_linked: Naka-link na ang Telegram!
+      skip: Laktawan muna
+  business_assistant:
+    show:
+      title: Business Assistant
+      subtitle: I-update ang iyong knowledge base, magdagdag ng pansamantalang mga tala, o magtanong kay Dashi ng kahit ano tungkol sa iyong negosyo.
+      done: Tapos na ako
+      back_to_dashboard: Dashboard
+      dashi: Dashi
+      drop_file_here: I-drop ang iyong file dito
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: Ginagawa habang nag-uusap...
+      kb_empty: Lalabas dito ang iyong knowledge base habang sumasagot ka sa mga tanong.
+      tn_empty: Wala pang pansamantalang mga tala.
+      reply_placeholder: Sumagot...
+  message_actions:
+    ai_draft_reply: AI Draft na Sagot
+    sent: Naipadala
+    direct_owner_reply: Nasagot
+    approve_send: Aprubahan at Ipadala
+    edit_with_ai: I-edit gamit ang AI
+    reject: Tanggihan
+    edit_draft: I-edit ang Draft
+    edit_reply: I-edit ang Sagot
+    ai_feedback_prompt: Sabihin sa AI kung paano pagbutihin ang sagot
+    ai_feedback_placeholder: hal. Paikliin, idagdag ang aming weekend hours...
+    redraft_with_ai: I-redraft gamit ang AI
+    generating_draft: Gumagawa ng draft...
+    draft_ai_response: Gumawa ng AI na Sagot
+    delete_reply: I-delete ang Sagot
+    delete_reply_confirm: I-delete ang sagot na ito mula sa Google?
+    save_update_google: I-save at I-update sa Google
+    retry_send: Subukang muli
+    bad_response: "Masamang sagot? Sabihin mo sa akin."
+    bad_response_detail: "Ano ang mali? (opsyonal)"
+    bad_response_placeholder: "hal. Masyadong pormal, maling impormasyon, hindi nasagot ang tanong..."
+    send_feedback: Magpadala ng feedback
+    feedback_sent: Naipadala ang feedback
+  google_location:
+    title: Pumili ng Lokasyon
+    subtitle: Maraming lokasyon ang iyong Google account. Piliin kung alin ang ikokonekta
+      sa %{name}.
+  admin:
+    dashboard:
+      title: Admin Dashboard
+      businesses: Mga Negosyo
+      name: Pangalan
+      owner: May-ari
+      daily_limit: Araw-araw na Limit
+      view: Tingnan
+    businesses:
+      daily_limit: Araw-araw na AI Limit
+      daily_limit_hint: Itakda sa 0 para walang limitasyon. Nililimitahan nito ang
+        mga AI call bawat araw para sa negosyong ito.
+      daily_remaining: Natitira Ngayon
+      recent_usage: Kamakailang Paggamit
+      time: Oras
+      caller: Tumawag
+      provider: Provider
+      tokens: Mga Token
+      cost: Gastos
+      latency: Latency
+      no_usage: Wala pang naitatalang paggamit.
+      limit_updated: Na-update ang araw-araw na limit.
+      limit_update_failed: Nabigong i-update ang limit.
+    common:
+      calls_today: Mga Tawag Ngayon
+      cost_today: Gastos Ngayon
+      calls_this_month: Mga Tawag Ngayong Buwan
+      cost_this_month: Gastos Ngayong Buwan
+  platform_connections:
+    invalid_platform: Hindi wastong platform.
+    blank_identifier: Mangyaring maglagay ng page ID, handle, o URL.
+    invalid_identifier: Hindi ma-parse ang %{platform} identifier na iyan. Subukang
+      i-paste ang buong URL.
+    connected: Nakakonekta na ang %{platform}!
+    already_connected: Nakakonekta na ang %{platform} page na iyan.
+    disconnected: Na-disconnect ang %{platform}.
+    updated: Na-update ang %{platform} connection.
+    manual_badge: Manu-mano
+    oauth_badge: OAuth
+    default_badge: Default
+    add_manually: Idagdag nang manu-mano
+    add: Idagdag
+    remove: Alisin
+    remove_confirm: Alisin ang koneksyon na ito?
+    remove_oauth_hint: Para alisin ang koneksyon na ito, i-disconnect ang iyong OAuth
+      mula sa business page.
+    change: Palitan
+    select_page: Pumili ng %{platform} Page
+    select_page_hint: Piliin kung aling page ang ipo-post para sa adaptation na ito.
+    add_facebook_title: Magdagdag ng Facebook Page
+    add_facebook_hint: I-paste ang URL ng iyong Facebook Page o numeric Page ID.
+    edit_facebook_title: I-edit ang Facebook Page
+    facebook_placeholder: https://facebook.com/81531376566572 or 81531376566572
+    add_instagram_title: Magdagdag ng Instagram Account
+    add_instagram_hint: I-paste ang URL ng iyong Instagram profile o handle.
+    edit_instagram_title: I-edit ang Instagram Account
+    instagram_placeholder: https://instagram.com/yourhandle or @yourhandle
+  flash:
+    not_found: Hindi nahanap ang pahina.
+    sign_in_required: Mangyaring mag-sign in para magpatuloy.
+    not_authorized: Hindi awtorisado.
+    access_denied: Walang access.
+    signed_in: Naka-sign in bilang %{email}
+    signed_out: Naka-sign out
+    oauth_provider_hint: Ang account na ito ay gumagamit ng %{provider} sign-in. Gamitin
+      ang "Mag-sign in gamit ang %{provider}" button sa ibaba, o magtakda ng password
+      sa Account Settings.
+    invalid_credentials: Hindi wastong email o password.
+    confirm_email_first: Mangyaring kumpirmahin muna ang iyong email. Nagpadala na
+      ng bagong confirmation email.
+    auth_failed: 'Nabigo ang authentication: %{message}'
+    qr_login_invalid: 'Ang login link na ito ay hindi wasto o expired na.'
+    invalid_confirmation_link: Hindi wasto o nag-expire na ang confirmation link.
+    email_confirmed: Nakumpirma ang email! Maligayang pagdating sa Dashi.
+    check_email_confirm: Tingnan ang iyong email para kumpirmahin ang iyong account.
+    business_updated: Na-update ang negosyo.
+    bulk_reviews_started: "Sinasagot ang mga hindi pa nasasagot na review sa background..."
+    bulk_reviews_done: "Tapos na! Sinagot ang %{replied} na review (%{skipped} na nilaktawan)."
+    default_page_set: Naitakda ang default posting page sa %{name}.
+    now_monitoring: 'Minomonitor na: %{name}.'
+    similar_post_exists: May katulad na post na nagawa kamakailan, kaya iyon ang binuksan namin.
+    marked_as_posted: Minarkahan bilang na-post.
+    message_not_pending: Hindi nakabinbin ang mensahe.
+    message_not_failed: Hindi nabigo ang mensahe.
+    retry_queued: Sinusubukan muli...
+    response_approved: Naaprubahan at naipadala ang sagot!
+    response_rejected: Tinanggihan ang sagot.
+    draft_requested: Hiniling ang AI draft. I-refresh pagkatapos ng ilang segundo.
+    reply_not_editable: Maaari lamang i-edit ang sagot pagkatapos maipadala.
+    reply_updated: Na-update ang sagot!
+    reply_deleted: Na-delete ang sagot mula sa Google.
+    draft_updated: Na-update ang draft.
+    draft_feedback_received: Salamat sa feedback!
+    ai_redrafting: Binabago ng AI...
+    adapting_for: Ina-adapt para sa %{platform}...
+    content_deleted: Na-delete ang content.
+    adaptation_updated: Na-update ang %{platform} adaptation.
+    business_ready: Handa na ang iyong business profile!
+    ai_temporarily_unavailable: Pansamantalang hindi available ang AI dahil sa mataas na demand. Pakisubukan muli maya-maya.
+    facebook_connect_failed: Nabigong ikonekta ang Facebook. Mangyaring subukan muli.
+    facebook_token_failed: Nabigong ikonekta ang Facebook. Nabigo ang pag-upgrade
+      ng token.
+    facebook_no_pages: Nabigong ikonekta ang Facebook. Walang nakitang mga Page.
+    facebook_connected: Nakakonekta na ang Facebook! %{count} (mga) page ang naka-link.
+    facebook_disconnected: Na-disconnect ang %{count} (mga) koneksyon sa Facebook.
+    instagram_connect_failed: Nabigong ikonekta ang Instagram. Mangyaring subukan
+      muli.
+    instagram_profile_failed: Nabigong ikonekta ang Instagram. Hindi makuha ang profile.
+    instagram_connected: Nakakonekta na ang Instagram! @%{username}
+    instagram_no_connection: Walang nakitang OAuth Instagram connection.
+    instagram_disconnected: Na-disconnect ang Instagram.
+    google_connect_failed: Nabigong ikonekta ang Google. Mangyaring subukan muli.
+    google_no_locations: Nabigong ikonekta ang Google. Walang nakitang mga lokasyon.
+    google_connected: Nakakonekta na ang Google Business Profile!
+    google_session_expired: Nag-expire ang session. Mangyaring ikonekta muli ang Google.
+    google_location_not_found: Hindi nahanap ang lokasyon. Mangyaring subukan muli.
+    google_disconnected: Na-disconnect ang %{count} (mga) koneksyon sa Google.
+    post_generating: Gine-generate ang iyong post! Makikita mo ang mga update dito.
+    post_deleted: Na-delete ang post.
+    post_regenerating: Nire-regenerate ang post...
+    post_not_ready: Hindi pa handa ang post para sa regeneration.
+    post_generating_for: Gine-generate ang post para sa %{platform}...
+    caption_updated: Na-update ang caption.
+    invalid_platform: Hindi wastong platform.
+    publish_in_progress: May kasalukuyang nagpo-publish. Mangyaring maghintay.
+    publish_unsupported: Ang direktang pag-publish ay para lamang sa Facebook at Instagram.
+    publish_no_oauth: Kailangan ng OAuth connection para sa direktang pag-publish.
+    post_publishing: Ipo-post sa %{platform}...
+  footer:
+    terms_of_service: Mga Tuntunin ng Serbisyo
+    privacy_policy: Patakaran sa Privacy
+    contact: Makipag-ugnayan
+  kb_suggestions:
+    title: Mga Iminungkahing Update sa Knowledge Base
+    hint: Nakakita ang AI ng mga pagwawasto sa iyong na-edit na mga sagot. Suriin
+      at ilapat ang mga ito upang mapanatiling tama ang iyong knowledge base.
+    accept: Ilapat
+    reject: I-dismiss
+    accepted: Na-apply ang update sa knowledge base.
+    rejected: Na-dismiss ang mungkahi.
+    accept_confirm: Ilapat ang update na ito sa iyong knowledge base?
+    expired_title: Mga nag-expire na mungkahi (%{count})
+    expired_hint: Nag-expire ang mga mungkahing ito dahil hindi naaprubahan sa oras.
+      Maaari mo pa ring ilapat ang mga ito.

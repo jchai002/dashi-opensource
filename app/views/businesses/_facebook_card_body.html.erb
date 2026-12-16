@@ -1,0 +1,31 @@
+<% if fb_conns.any? %>
+  <% if fb_conns.size > 1 %>
+    <%= form_with url: set_monitored_business_path(business), method: :patch,
+        data: { controller: "auto-submit" } do |f| %>
+      <label class="text-sm font-semibold"><%= t("cross_posts.facebook_card.active_page") %></label>
+      <p class="text-xs text-base-content/60"><%= t("cross_posts.facebook_card.active_page_hint") %></p>
+      <%= f.select :connection_id,
+        fb_conns.map { |c| [c.credentials["name"] || c.platform_asset_id, c.id] },
+        { selected: monitored_conn&.id },
+        class: "select select-sm select-bordered w-full mt-1",
+        data: { action: "change->auto-submit#submit" } %>
+    <% end %>
+    <div class="text-xs opacity-40 mt-1"><%= t("cross_posts.facebook_card.page_id") %>: <%= monitored_conn&.platform_asset_id %></div>
+  <% else %>
+    <% conn = fb_conns.first %>
+    <div class="mt-1">
+      <div class="text-sm font-medium"><%= conn.credentials["name"] || conn.platform_asset_id %></div>
+      <div class="text-xs opacity-40"><%= t("cross_posts.facebook_card.page_id") %>: <%= conn.platform_asset_id %></div>
+    </div>
+  <% end %>
+<% else %>
+  <p class="text-sm text-base-content/60"><%= t("common.not_connected") %></p>
+<% end %>
+<div class="card-actions justify-end mt-2">
+  <% if fb_conns.any? %>
+    <%= button_to t("common.disconnect"), oauth_meta_path, method: :delete, class: "btn btn-sm btn-error btn-outline",
+        data: { turbo_confirm: t("cross_posts.facebook_card.disconnect_confirm") } %>
+  <% else %>
+    <%= link_to t("cross_posts.facebook_card.connect_facebook"), oauth_meta_path, class: "btn btn-sm btn-primary" %>
+  <% end %>
+</div>

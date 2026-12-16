@@ -1,0 +1,803 @@
+---
+ja:
+  shared:
+    notification_banner: "通知が設定されていません — 顧客からのメッセージを受け取れません。"
+    notification_banner_link: "今すぐ設定"
+
+  common:
+    app_name: Dashi
+    you: あなた
+    websites_crawled:
+      one: 1件のウェブサイトをクロール済み
+      other: "%{count}件のウェブサイトをクロール済み"
+    documents_uploaded:
+      one: 1件のドキュメントをアップロード済み
+      other: "%{count}件のドキュメントをアップロード済み"
+    back: 戻る
+    cancel: キャンセル
+    save: 保存
+    edit: 編集
+    delete: 削除
+    details: 詳細
+    connect: 接続
+    disconnect: 切断
+    regenerate: 再生成
+    retry: 再試行
+    not_connected: 未接続
+    selected: 選択中
+    ai_draft: AI下書き
+    posting_to: 投稿先：
+    no_page_added: "%{platform}ページが追加されていません。"
+    no_oauth_hint: 直接投稿を有効にするには、%{platform}をOAuthで接続してください。代わりに「ブラウザから投稿」を使用してください。
+    publishing_to: "%{platform}に投稿中..."
+    view_post: 投稿を見る
+    posted_at: 投稿済み：
+    post_via_browser: ブラウザから投稿
+    mark_as_posted: 投稿済みにする
+    mark_as_posted_confirm: プラットフォームで正常に投稿できた後にのみ、投稿済みにしてください。
+    confirm: 確認
+    error: エラーが発生しました。もう一度お試しください。
+    facebook_page: Facebookページ
+    facebook_messenger: Facebook Messenger
+    sending: 送信中...
+    sent_to_extension: 拡張機能に送信しました！
+    crawling_website: ウェブサイトをクロール中...
+    processing_files: "ファイルを処理中..."
+    send_failed_retry: 送信に失敗しました。クリックして再試行してください。
+    files_skipped: "%{count}件のファイルがスキップされました — サポートされていない形式です。対応形式：PDF、Word、Excel、CSV、TXT、Markdown。"
+    more_files: "+%{count}件のファイル"
+    extension_not_configured: 拡張機能IDが設定されていません。
+    chrome_not_available: Chrome拡張機能が利用できません。
+    extension_not_responding: 拡張機能が応答していません。
+    knowledge_base: ビジネスナレッジベース
+    unlimited: 無制限
+    upload: アップロード
+    tos_agreement_html: "Dashi を利用することで、%{tos_link}に同意したものとみなされます。"
+  activerecord:
+    attributes:
+      business:
+        name: ビジネス名
+        owner_name: オーナー名
+        timezone: タイムゾーン
+        preferred_language: 通知言語
+        notification_channel: 通知チャンネル
+        notification_address: 通知先番号
+        knowledge_base: ビジネスナレッジベース
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: JPEG、PNG、WebP、またはGIF画像である必要があります
+              file_size: が大きすぎます（最大%{max}）
+  statuses:
+    pending: 保留中
+    pending_draft: 下書き保留中
+    pending_approval: 承認待ち
+    approved: 承認済み
+    rejected: 却下
+    expired: 期限切れ
+    sent: 送信済み
+    revising: 修正中
+    parsing: 解析中
+    parsed: 解析済み
+    failed: 失敗
+    adapting: 変換中
+    ready: 準備完了
+    posted: 投稿済み
+    publishing: 投稿中
+    active: 有効
+    archived: アーカイブ済み
+    analyzing: 分析中
+    planning: 構成中
+    draft_failed: "下書き失敗"
+    send_failed: "送信失敗"
+    no_response: "返信不要"
+    rendering: レンダリング中
+    unprocessed: 待機中
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: 英語
+    zh_CN: 中国語（簡体字）
+    zh_TW: 中国語（繁体字）
+    vi: ベトナム語
+    ko: 韓国語
+    es: スペイン語
+    ja: 日本語
+    ar: アラビア語
+    hi: ヒンディー語
+    gu: グジャラート語
+    pa: パンジャブ語
+    pt: ポルトガル語
+    fr: フランス語
+    ru: ロシア語
+    fa: ペルシア語
+    ur: ウルドゥー語
+    th: タイ語
+    tl: フィリピン語
+    sr: セルビア語
+  conversation_types:
+    dm: DM
+    comment: コメント
+    review: レビュー
+  post_types:
+    text: テキスト
+    image: 画像
+    video: 動画
+  dropzone:
+    drop_photos_here: ここに写真をドロップ
+    accepted_formats: JPG、PNG、WebP、GIF
+  notifications:
+    send_failed: "%{platform} の %{customer_name} への返信の送信に失敗しました。"
+    send_failed_instructions: 1で再試行、または2でキャンセルと返信してください。
+    new_message: |-
+      %{platform}アカウントに新しいお客様メッセージが届きました。
+
+      %{customer_name}さんより：
+      "%{customer_message}"
+    new_comment: |-
+      %{platform}の投稿に新しいコメントがあります。
+
+      %{customer_name}さんより：
+      "%{customer_message}"
+    draft_reply: |-
+      返信の提案：
+      "%{draft_reply}"
+    pending_messages:
+      one: 1件のメッセージ
+      other: "%{count}件のメッセージ"
+    pending_reviews:
+      one: 1件のレビュー
+      other: "%{count}件のレビュー"
+    pending_comments:
+      one: 1件のコメント
+      other: "%{count}件のコメント"
+    pending_waiting: "+%{items}件待機中"
+    instructions: 1で送信、2でスキップ、またはフィードバックを入力して修正してください。
+    auto_replied: "Dashiがあなたの%{platform}アカウントのメッセージに自動返信しました。\n\n%{customer_name} の発言：\n\"%{customer_message}\"\n\nDashiの返信：\n\"%{reply}\""
+
+  bookings:
+    upcoming: 今後の予約
+    no_bookings: 今後の予約はありません
+    time: 時間
+    resource: リソース
+    customer: 顧客
+    contact: 連絡先
+    notes: メモ
+    unassigned: 未割り当て
+    view_all: "すべて表示"
+    page_subtitle: "Dashiが管理するすべての予約"
+
+  sms:
+    rejected: スキップしました。手動で返信する場合はSNSを確認してください。
+    kb_suggestion: |-
+      Dashiは、前回の返信で事実を修正されたことに気づきました：
+      "%{suggestion}"
+
+      ビジネスナレッジベースを更新しますか？
+      1 = はい
+      2 = いいえ
+    kb_updated: 完了！ナレッジベースが更新されました："%{fact}"
+    kb_temp_suggestion: "Dashiが前回の返信で一時的な状況を検知しました：\n\"%{suggestion}\"\n\n一時メモに追加しますか？\n1 = はい\n2 = いいえ"
+    kb_temp_updated: "完了！一時メモを追加しました：\"%{fact}\""
+    booking_confirmed: "予約確認：%{customer}様 %{resource}、%{date} %{time}。"
+    booking_conflict: "%{customer}様の%{time}の予約を確認できませんでした——時間の競合です。ダッシュボードをご確認ください。"
+    resource_voided: "'%{name}'がナレッジベースから削除されましたが、%{count}件の今後の予約があります。ダッシュボードで再割り当てまたはキャンセルしてください。"
+  telegram:
+    btn_approve: 承認して送信
+    btn_reject: スキップ
+    btn_kb_yes: はい
+    btn_kb_no: いいえ
+    kb_suggestion: |-
+      Dashiは、前回の返信で事実を修正されたことに気づきました：
+      "%{suggestion}"
+
+      ビジネスナレッジベースを更新しますか？
+    kb_accepted: 完了！ナレッジベースが更新されました。
+    kb_temp_suggestion: "Dashiが前回の返信で一時的な状況を検知しました：\n\"%{suggestion}\"\n\n一時メモに追加しますか？"
+    kb_temp_accepted: 完了！一時メモを追加しました。
+    kb_rejected: 了解しました、変更はありません。
+    linked_success: "%{business_name}に接続しました！返信の下書き通知がここに届きます。"
+    approved: 送信しました！
+    rejected: スキップしました。
+    btn_retry: 再試行
+    btn_dismiss: キャンセル
+    retrying: 再試行中...
+    dismissed: キャンセルしました。
+    revision_received: 了解しました、下書きを修正中...
+    instructions: 下のボタンをタップするか、フィードバックを入力して修正してください。
+    notification_expired: "この通知は期限切れです。"
+    suggestion_expired: "この提案は期限切れです。"
+  navbar:
+    dashboard: ダッシュボード
+    businesses: ビジネス
+    conversations: 会話
+    posts_menu: 投稿
+    cross_posts: クロスポスト
+    posts: 生成された投稿
+    media: メディア
+    bookings: 予約
+    business_settings: ビジネス設定
+    account_settings: アカウント設定
+    sign_out: ログアウト
+    admin: 管理者
+    settings: 設定
+    language: 言語
+  sessions:
+    new:
+      tagline: あなたのSNSアンバサダー
+      email: メールアドレス
+      password: パスワード
+      sign_in: ログイン
+      or: または
+      sign_in_google: Googleでログイン
+      no_account: アカウントをお持ちでない方
+      sign_up: 新規登録
+      forgot_password: パスワードをお忘れですか？
+  password_resets:
+    new:
+      title: パスワードをお忘れの方
+      instructions: メールアドレスを入力してください。パスワード再設定用のリンクをお送りします。
+      submit: 再設定リンクを送信
+      back_to_login: ログインに戻る
+    create:
+      check_email: 該当するアカウントが存在する場合、パスワード再設定用のリンクをメールで送信しました。
+      use_oauth: このアカウントは%{provider}でログインしています。%{provider}でログインしてください。
+    edit:
+      title: パスワードの再設定
+      invalid_token: この再設定リンクは無効または期限切れです。新しいリンクをリクエストしてください。
+      submit: パスワードを再設定
+    update:
+      success: パスワードが正常に再設定されました。ログインしました。
+  registrations:
+    new:
+      tagline: アカウントを作成して始めましょう。
+      name: 名前
+      email: メールアドレス
+      password: パスワード
+      confirm_password: パスワードの確認
+      sign_up: 新規登録
+      have_account: すでにアカウントをお持ちですか？
+      sign_in: ログイン
+  account:
+    edit:
+      title: アカウント設定
+      change_password: パスワードの変更
+      set_password: パスワードの設定
+      set_password_hint: パスワードを追加すると、メールアドレスでもログインできるようになります。
+      current_password: 現在のパスワード
+      current_password_incorrect: 現在のパスワードが正しくありません。
+      new_password: 新しいパスワード
+      confirm_password: パスワードの確認
+      update_password: パスワードを更新
+      password_blank: 新しいパスワードは空欄にできません。
+      password_too_short: 新しいパスワードは8文字以上である必要があります。
+      password_mismatch: パスワードの確認が一致しません。
+      password_updated: パスワードを更新しました。
+      change_email: メールアドレスの変更
+      current_email: 現在のメールアドレス
+      new_email: 新しいメールアドレス
+      update_email: メールアドレスを更新
+      email_blank: メールアドレスは空欄にできません。
+      email_same: すでに現在のメールアドレスです。
+      email_taken: そのメールアドレスはすでに使用されています。
+      email_confirmation_sent: "%{email}に確認メールを送信しました。受信トレイをご確認ください。"
+      email_pending: "%{email}の確認が保留中です。受信トレイをご確認ください。"
+      email_changed: メールアドレスが正常に更新されました。
+      delete_account: アカウントの削除
+      delete_warning: アカウント、ビジネス、および関連するすべてのデータが完全に削除されます。この操作は取り消せません。
+      delete_confirm: 本当によろしいですか？アカウントとすべてのデータが完全に削除されます。
+      delete_password_incorrect: パスワードが正しくありません。
+      account_deleted: アカウントが削除されました。
+      admin_email_locked: 管理者のメールアドレスは変更できません。
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: ビジネス
+      conversations:
+        one: "%{count}件の会話"
+        other: "%{count}件の会話"
+    show:
+      owner: オーナー：
+      language: 言語：
+      channel: チャンネル：
+      notification_channel: 通知チャンネル：
+      phone: 電話：
+      notification_number: 通知番号：
+      timezone: タイムゾーン：
+      daily_remaining: 本日のAI使用残り：
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: AIで編集
+      kb_empty: ビジネスナレッジベースが空です。Dashiが顧客に対応するために必要です。
+      platform_connections: プラットフォーム接続
+      platform_connections_subtitle: ソーシャルプラットフォームを接続して、Dashiが顧客メッセージを受信・返信できるようにしましょう。
+      instagram_dms: Instagram DM
+      connected: 接続済み
+      disconnect_instagram: Instagramを切断しますか？
+      instagram_connect_prompt: Instagramプロフェッショナルアカウント（ビジネスまたはクリエイター）を接続してください。
+      connect_instagram: Instagramを接続
+      google_business: Googleビジネスプロフィール
+      disconnect_google: Googleビジネスプロフィールを切断しますか？
+      connect_google: Googleを接続
+      messages: メッセージ
+      google_reviews: Googleレビュー
+      comments: コメント
+      no_comments: まだコメントはありません。
+      no_messages: まだメッセージはありません。
+      no_reviews: まだレビューがインポートされていません。レビューは15分ごとに自動的に取得されます。
+      connect_google_reviews: Googleビジネスプロフィールを接続してレビューを確認しましょう。
+      reply_all_reviews:
+        one: 未回答のレビュー1件に返信
+        other: 未回答のレビュー%{count}件に返信
+      bulk_reply_confirm: すべての未回答レビューに対して自動的に返信を作成し投稿します。各返信はあなたの承認を求めずに送信されます。数分かかる場合があります。続行しますか？
+      recent_activity: 最近のアクティビティ
+    edit:
+      title: "%{name}を編集"
+      business_info: ビジネス情報
+      notifications: 通知
+      contact_details: 連絡先情報
+      channel_needs_sms: 通知は送信されません——下の連絡先情報にSMS番号を追加してください。
+      channel_needs_whatsapp: 通知は送信されません——下の連絡先情報にWhatsApp番号を追加してください。
+      channel_needs_telegram: 通知は送信されません——下の連絡先情報でTelegramをリンクしてください。
+      notification_language: 通知言語
+      notification_channel: 通知チャンネル
+      sms_number: SMS番号
+      whatsapp_number: WhatsApp番号
+      telegram_status: Telegramステータス
+      telegram_linked: 連携済み
+      telegram_not_linked: 未連携
+      telegram_relink: Telegramを連携
+      telegram_unlink: 連携解除
+      telegram_unlink_confirm: このTelegramアカウントの連携を解除しますか？その後、別のアカウントを連携できます。
+      telegram_unlinked: Telegramアカウントの連携を解除しました。
+      telegram_channel_warning: Telegramが連携されるまで通知は送信されません！
+      telegram_unlink_disabled_tip: 連携解除する前に通知チャンネルを変更してください
+      telegram_unlink_blocked: Telegramがアクティブな通知チャンネルの間は連携解除できません。
+      sms_channel_warning: SMS番号がないと通知は送信されません！
+      sms_us_only_warning: SMS通知はアメリカの電話番号（+1）でのみ利用可能です。国際番号にはWhatsAppまたはTelegramをご利用ください。
+      whatsapp_channel_warning: WhatsApp番号がないと通知は送信されません！
+      phone_format_hint: 国番号付きの有効な電話番号を入力してください（例：+1 555 123 4567）
+      notifications_enabled: プッシュ通知
+      notifications_enabled_hint: 下書きの承認が必要な時に、SMS、WhatsApp、またはTelegramでアラートを受け取ります。
+      notifications_off_warning: 通知がオフです。一部のアクティビティには承認が必要です — ダッシュボードを定期的に確認するか、通知を再度オンにしてください。
+      auto_reply: AI自動返信
+      auto_reply_hint: 有効にすると、Dashiはあなたの承認を待たずにAIが作成した返信を自動的に送信します。
+      auto_reply_facebook: Facebookメッセージに自動返信
+      auto_reply_instagram: Instagramメッセージに自動返信
+      auto_reply_google: Googleレビューに自動返信
+      require_booking_approval: 予約の承認を必須にする
+      require_booking_approval_hint: 有効にすると、Dashiは予約を確定する前に必ずあなたの承認を求めます — 自動返信がオンでも同様です。
+      temporary_notes: 一時メモ
+      temporary_notes_hint: 時間限定の状況（在庫切れ、予約満席、一時休業）。AIがお客様に返信する際、ナレッジベースよりもこちらが優先されます。該当しなくなったら削除してください。
+      temporary_notes_placeholder: "- タラバガニ3月31日まで品切れ\n- 3月23日予約満席\n- 3月25〜28日改装のため休業"
+      clear_temporary_notes: すべてクリア
+      clear_temporary_notes_confirm: すべての一時メモを削除しますか？
+      social_pages: ソーシャルメディアページ
+      social_pages_hint: クロスポスト用にFacebookページとInstagramアカウントを追加してください。OAuthで追加されたページは直接投稿できます。
+      facebook_pages: Facebookページ
+      instagram_accounts: Instagramアカウント
+      select_timezone: "-- タイムゾーンを選択 --"
+      message_consent: 電話番号を保存することで、AI下書き返信通知を含むDashiからのSMSまたはWhatsAppメッセージの受信に同意します。メッセージとデータの料金が発生する場合があります。番号を削除することでいつでもオプトアウトできます。
+      auto_reply_off: オフ
+      auto_reply_off_hint: 返信前に必ず下書きをあなたの承認のために送信します。
+      auto_reply_confident: 自信がある時
+      auto_reply_confident_hint: AIに自信がある場合は自動返信。不確かな場合やナレッジベースに回答がない場合は先にお伺いします。
+      auto_reply_all: 常に
+      auto_reply_all_hint: 確認なしですべてのメッセージに自動返信。ダッシュボードで送信済みの返信を確認できます。
+  conversations:
+    index:
+      title: 会話
+      subtitle: お客様とのすべての会話履歴です。
+      customer: 顧客
+      business: ビジネス
+      platform: プラットフォーム
+      status: ステータス
+      messages: メッセージ
+      last_activity: 最終アクティビティ
+      no_conversations: まだ会話はありません。
+      unknown: 不明
+    show:
+      owner_edit: オーナー編集
+  cross_posts:
+    index:
+      title: クロスポスト
+      subtitle: 他のソーシャルプラットフォームに再投稿できるインポート済みの投稿です。
+      empty: まだコンテンツがインポートされていません。
+      empty_hint: Dashi Content Bridge拡張機能を使って投稿をインポートしてください。
+      extension_required: Dashi Content Bridgeが検出されません
+      extension_hint: Chrome拡張機能をインストールして、ソーシャルメディア投稿の「ブラウザで投稿」機能を有効にしてください。
+      install_extension: 拡張機能をインストール
+    show:
+      delete_confirm: このコンテンツとすべての変換を削除しますか？
+      status: ステータス：
+      type: 種類：
+      platform: プラットフォーム：
+      source: ソース：
+      original_post: 元の投稿
+      parsed_content: 解析済みコンテンツ
+      author: 著者：
+      parsing: コンテンツを解析中...
+      parse_failed: 解析に失敗しました。APIから再試行できます。
+      media: メディア
+      no_media: メディアが添付されていません。
+      adaptations: 変換
+      no_adaptations: まだ変換がありません。上のボタンを使って変換を生成してください。
+    item_card:
+      importing: インポート中
+      processing: "%{platform}のコンテンツを処理中..."
+      untitled: 無題
+      failed: 失敗
+      parsed: 解析済み
+      no_adaptations: 変換なし
+    facebook_card:
+      active_page: 有効なページ：
+      active_page_hint: Dashiはこのページに送信されたメッセージを監視し、返信します
+      disconnect_confirm: Facebookを切断しますか？Instagramも切断されます。
+      connect_facebook: Facebookを接続
+      page_id: ページID
+    adaptation_card:
+      tiktok_video_only: TikTokは動画投稿のみ対応しています。
+      adapting: "%{platform}向けに変換中..."
+      reel_title: リールタイトル
+      your_edit: あなたの編集
+      not_connected: "%{platform}アカウントが接続されていません。"
+      adapt_to_english: 英語に変換
+      post_to: "%{platform}に投稿"
+      edit_text: 変換テキストを編集
+    publish:
+      not_ready: 変換がまだ投稿の準備ができていません。
+      started: "%{platform}に投稿中..."
+  media_items:
+    index:
+      title: メディアライブラリ
+      subtitle: 生成投稿の作成に使用する写真をここにアップロードしてください。
+      upload_label: 写真をアップロード
+      upload_hint: 重複する写真は自動的にスキップされます。
+      empty: まだ写真がありません。
+      empty_hint: 写真をアップロードしてメディアライブラリを作成しましょう。
+      clear_selection: クリア
+      confirm_bulk_delete: これらの写真を削除しますか？この操作は取り消せません。
+      previous: 前へ
+      next: 次へ
+    item_card:
+      analyzed: 分析済み
+      used:
+        one: "%{count}回使用"
+        other: "%{count}回使用"
+      posted:
+        one: "%{count}回投稿"
+        other: "%{count}回投稿"
+      delete_confirm: この写真をライブラリから削除しますか？
+    flash:
+      uploaded:
+        one: "%{count}枚の写真をアップロードしました。"
+        other: "%{count}枚の写真をアップロードしました。"
+      duplicates_skipped:
+        one: "%{count}件の重複をスキップしました。"
+        other: "%{count}件の重複をスキップしました。"
+      deleted: 写真を削除しました。
+      bulk_deleted:
+        one: "%{count}枚の写真を削除しました。"
+        other: "%{count}枚の写真を削除しました。"
+      no_files: ファイルを1つ以上選択してください。
+      no_selection: 写真が選択されていません。
+      upload_errors:
+        one: "%{count}件のファイルが検証に失敗しました。"
+        other: "%{count}件のファイルが検証に失敗しました。"
+  generated_posts:
+    index:
+      title: AI生成投稿
+      subtitle: 写真から作成されたAI生成投稿です。
+      new_post: 新規投稿
+      create_title: 作成
+      quick_video: クイック動画
+      quick_photo: クイック写真
+      custom_post: カスタム投稿
+      your_posts: あなたの投稿
+      empty: まだ投稿がありません。
+      empty_hint: 写真をアップロードしてAI生成コンテンツを作成しましょう。
+    new:
+      title: 新規投稿
+      title_label: タイトル（任意）
+      title_placeholder: 投稿に名前を付けてください...
+      content_type: コンテンツタイプ
+      content_types:
+        slideshow: スライドショー動画
+        photo_post: 写真投稿
+        ai_video: AI動画
+      platform: 対象プラットフォーム
+      select_photos: 写真
+      upload_auto_save: アップロードはメディアライブラリに保存され、自動的に選択されます。
+      uploaded_message: 枚の写真をアップロードしました。
+      upload_limit_message: "一度にアップロードできるのは最初の8枚の画像だけです。"
+      duplicates_skipped: 件の重複がライブラリに既に存在するためスキップしました。
+      or_pick_existing: またはライブラリから選択：
+      photos_hint: スライドショー動画には5〜20枚の写真が最適です。AIが最適なものを選びます。写真投稿は枚数自由です。
+      load_more: もっと読み込む
+      no_media: まだライブラリに写真がありません。上からアップロードしてください。
+      prompt_label: カスタムプロンプト（任意）
+      prompt_placeholder: 例：新メニューに焦点を当てて、温かく居心地の良い雰囲気で...
+      prompt_hint: 入力すると、AIがこれを参考にコンテンツを作成します。空欄の場合、AIが自動的に判断します。
+      generate: 投稿を生成
+    errors:
+      photos_required: 写真を1枚以上選択してください。
+      no_media: メディアライブラリにまだ写真がありません。先にアップロードしてください。
+      tiktok_no_photo_post: TikTokは写真投稿に対応していません。代わりにスライドショーを選択してください。
+    show:
+      delete_confirm: この投稿と生成されたすべてのコンテンツを削除しますか？
+      analyzing: 写真を分析中...
+      planning: 構成を計画中...
+      rendering: 動画をレンダリング中...
+      generation_failed: 生成に失敗しました。再生成をお試しください。
+      video_preview: 動画プレビュー
+      share_save_video: 動画を共有 / 保存
+      mobile_save_video_hint: 共有シートを開き、表示された場合は「ビデオを保存」を選んでください。
+      output_images: 生成された画像
+      mobile_save_image_hint: 画像を長押ししてカメラロールに保存できます。
+      download: MP4をダウンロード
+      download_image: 画像をダウンロード
+      photos: 写真
+      platform_label: プラットフォーム：
+      content_type_label: タイプ：
+      aspect_ratio: アスペクト比：
+      music: 音楽：
+      slides_label: スライド：
+      user_prompt: あなたのプロンプト：
+      caption_hashtags: キャプションとハッシュタグ
+      title_placeholder: タイトル（最大20文字）
+      hashtags_placeholder: "#ハッシュタグ1 #ハッシュタグ2 #ハッシュタグ3"
+      save_caption: 保存
+      photo_analysis: 写真分析
+      quality: 品質
+      composition: 構成計画
+      photo: 写真
+      generate_other: 他のプラットフォーム向けに生成
+      generate_other_hint: 同じ写真を使って他のプラットフォームに最適化されたコンテンツを作成します。
+      generate_for: "%{platform}向けに生成"
+      post_share: 投稿・共有
+      copy_caption: キャプションをコピー
+      copy_title: タイトルをコピー
+      copy_post_body: 本文をコピー
+      copied: コピーしました！
+      select_account: 投稿先アカウント：
+      post_directly: 直接投稿
+      publishing_btn: 投稿中...
+      publish_failed: 投稿に失敗しました：
+      post_hint: コンテンツをダウンロードし、キャプションを貼り付けてプラットフォームに投稿してください。
+      revise_with_feedback: フィードバックで修正
+      feedback_placeholder: 例：もっと短くして、写真2と3を入れ替えて、ズームエフェクトを増やして...
+      revise: 修正
+    item_card:
+      untitled: 無題の投稿
+      photos: 枚の写真
+      slides: スライド
+      analyzing: 写真を分析中...
+      planning: 構成を計画中...
+      rendering: 動画をレンダリング中...
+  onboarding:
+    notification_setup:
+      title: Dashiからの連絡方法を選んでください
+      subtitle: 顧客がビジネスにメッセージを送ると、Dashiが返信の下書きを作成し、承認のためにあなたに送信します。通知の受け取り方法を選んでください。
+      channel_label: 希望するチャンネル
+      phone_label: 電話番号
+      phone_placeholder: "+1 (555) 123-4567"
+      phone_hint: "国番号を含めてください。Dashiが返信の下書きを承認用に送信する宛先です。SMSは米国番号（+1）のみ対応しています。国際番号にはWhatsAppをご利用ください。"
+      phone_required: 電話番号を入力してください。
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: 続ける
+      telegram_link: Telegramを連携
+      telegram_hint: 下のボタンをタップしてTelegramを開き、アカウントを連携してください。
+      telegram_linking: ボットへのメッセージ送信を待っています...
+      telegram_linked: Telegram連携完了！
+      skip: 今はスキップ
+  business_assistant:
+    show:
+      title: ビジネスアシスタント
+      subtitle: ナレッジベースの更新、一時メモの追加、またはビジネスに関することをDashiに何でも聞けます。
+      done: 完了
+      back_to_dashboard: ダッシュボード
+      dashi: Dashi
+      drop_file_here: ファイルをここにドロップ
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: チャットしながら構築中...
+      kb_empty: 質問に答えるとナレッジベースがここに表示されます。
+      tn_empty: 一時メモはまだありません。
+      reply_placeholder: 返信...
+  message_actions:
+    ai_draft_reply: AI返信下書き
+    sent: 送信済み
+    direct_owner_reply: 返信済み
+    approve_send: 承認して送信
+    edit_with_ai: AIで編集
+    reject: 却下
+    edit_draft: 下書きを編集
+    edit_reply: 返信を編集
+    ai_feedback_prompt: AIに返信の改善方法を伝えてください
+    ai_feedback_placeholder: 例：もっと短くして、週末の営業時間を追加して...
+    redraft_with_ai: AIで再作成
+    generating_draft: 下書きを作成中...
+    draft_ai_response: AI返信の下書き
+    delete_reply: 返信を削除
+    delete_reply_confirm: Googleからこの返信を削除しますか？
+    save_update_google: 保存してGoogleを更新
+    retry_send: 再送信
+    bad_response: 回答に問題がありますか？教えてください。
+    bad_response_detail: 何が問題でしたか？（任意）
+    bad_response_placeholder: 例：堅すぎる、情報が間違っている、質問に答えていない...
+    send_feedback: フィードバックを送信
+    feedback_sent: フィードバック送信済み
+  google_location:
+    title: 場所を選択
+    subtitle: Googleアカウントに複数の場所があります。%{name}に接続する場所を選んでください。
+  admin:
+    dashboard:
+      title: 管理者ダッシュボード
+      businesses: ビジネス
+      name: 名前
+      owner: オーナー
+      daily_limit: 日次制限
+      view: 表示
+    businesses:
+      daily_limit: AI日次制限
+      daily_limit_hint: 0で無制限。このビジネスの1日あたりのAI呼び出し数を制限します。
+      daily_remaining: 本日の残り
+      recent_usage: 最近の使用状況
+      time: 時間
+      caller: 呼び出し元
+      provider: プロバイダー
+      tokens: トークン
+      cost: コスト
+      latency: レイテンシ
+      no_usage: まだ使用記録がありません。
+      limit_updated: 日次制限を更新しました。
+      limit_update_failed: 制限の更新に失敗しました。
+    common:
+      calls_today: 本日の呼び出し数
+      cost_today: 本日のコスト
+      calls_this_month: 今月の呼び出し数
+      cost_this_month: 今月のコスト
+  platform_connections:
+    invalid_platform: 無効なプラットフォームです。
+    blank_identifier: ページID、ハンドル、またはURLを入力してください。
+    invalid_identifier: その%{platform}の識別子を解析できませんでした。完全なURLを貼り付けてみてください。
+    connected: "%{platform}が接続されました！"
+    already_connected: その%{platform}ページは既に接続されています。
+    disconnected: "%{platform}が切断されました。"
+    updated: "%{platform}の接続が更新されました。"
+    manual_badge: 手動
+    oauth_badge: OAuth
+    default_badge: デフォルト
+    add_manually: 手動で追加
+    add: 追加
+    remove: 削除
+    remove_confirm: この接続を削除しますか？
+    remove_oauth_hint: この接続を削除するには、ビジネスページからOAuthを切断してください。
+    change: 変更
+    select_page: "%{platform}ページを選択"
+    select_page_hint: この変換で投稿するページを選択してください。
+    add_facebook_title: Facebookページを追加
+    add_facebook_hint: FacebookページのURLまたは数値のページIDを貼り付けてください。
+    edit_facebook_title: Facebookページを編集
+    facebook_placeholder: https://facebook.com/81531376566572 または 81531376566572
+    add_instagram_title: Instagramアカウントを追加
+    add_instagram_hint: InstagramプロフィールのURLまたはハンドルを貼り付けてください。
+    edit_instagram_title: Instagramアカウントを編集
+    instagram_placeholder: https://instagram.com/yourhandle または @yourhandle
+  flash:
+    not_found: ページが見つかりません。
+    sign_in_required: 続行するにはログインしてください。
+    not_authorized: 権限がありません。
+    access_denied: アクセスが拒否されました。
+    signed_in: "%{email}でログインしました"
+    signed_out: ログアウトしました
+    oauth_provider_hint: このアカウントは%{provider}でログインしています。下の「%{provider}でログイン」ボタンを使用するか、アカウント設定でパスワードを設定してください。
+    invalid_credentials: メールアドレスまたはパスワードが無効です。
+    confirm_email_first: まずメールアドレスを確認してください。新しい確認メールが送信されました。
+    auth_failed: 認証に失敗しました：%{message}
+    qr_login_invalid: このログインリンクは無効または期限切れです。
+    invalid_confirmation_link: 無効または期限切れの確認リンクです。
+    email_confirmed: メールアドレスが確認されました！Dashiへようこそ。
+    check_email_confirm: メールを確認してアカウントを認証してください。
+    business_updated: ビジネスが更新されました。
+    bulk_reviews_started: "未回答のレビューにバックグラウンドで返信中..."
+    bulk_reviews_done: "完了！%{replied}件のレビューに返信しました（%{skipped}件スキップ）。"
+    default_page_set: デフォルトの投稿ページを%{name}に設定しました。
+    now_monitoring: 監視中：%{name}
+    similar_post_exists: 最近、似た投稿が生成されているため、そちらを開きました。
+    marked_as_posted: 投稿済みにしました。
+    message_not_pending: メッセージは承認待ちではありません。
+    message_not_failed: メッセージは失敗していません。
+    retry_queued: 再送信中...
+    response_approved: 返信が承認され、送信されました！
+    response_rejected: 返信が却下されました。
+    draft_requested: AI下書きをリクエストしました。数秒後にリフレッシュしてください。
+    reply_not_editable: 返信は送信後にのみ編集できます。
+    reply_updated: 返信が更新されました！
+    reply_deleted: Googleから返信が削除されました。
+    draft_updated: 下書きが更新されました。
+    draft_feedback_received: フィードバックありがとうございます！
+    ai_redrafting: AIが再作成中...
+    adapting_for: "%{platform}向けに変換中..."
+    content_deleted: コンテンツが削除されました。
+    adaptation_updated: "%{platform}の変換が更新されました。"
+    business_ready: ビジネスプロフィールの準備ができました！
+    ai_temporarily_unavailable: 需要が高いため、AIが一時的に利用できません。しばらくしてからもう一度お試しください。
+    facebook_connect_failed: Facebookの接続に失敗しました。もう一度お試しください。
+    facebook_token_failed: Facebookの接続に失敗しました。トークンのアップグレードに失敗しました。
+    facebook_no_pages: Facebookの接続に失敗しました。ページが見つかりません。
+    facebook_connected: Facebookが接続されました！%{count}ページが連携されました。
+    facebook_disconnected: "%{count}件のFacebook接続が切断されました。"
+    instagram_connect_failed: Instagramの接続に失敗しました。もう一度お試しください。
+    instagram_profile_failed: Instagramの接続に失敗しました。プロフィールを取得できませんでした。
+    instagram_connected: Instagramが接続されました！@%{username}
+    instagram_no_connection: OAuth Instagram接続が見つかりません。
+    instagram_disconnected: Instagramが切断されました。
+    google_connect_failed: Googleの接続に失敗しました。もう一度お試しください。
+    google_no_locations: Googleの接続に失敗しました。場所が見つかりません。
+    google_connected: Googleビジネスプロフィールが接続されました！
+    google_session_expired: セッションが期限切れです。Googleを再接続してください。
+    google_location_not_found: 場所が見つかりません。もう一度お試しください。
+    google_disconnected: "%{count}件のGoogle接続が切断されました。"
+    post_generating: 投稿を生成中！進捗がここに表示されます。
+    post_deleted: 投稿が削除されました。
+    post_regenerating: 投稿を再生成中...
+    post_not_ready: 投稿は再生成の準備ができていません。
+    post_generating_for: "%{platform}向けに投稿を生成中..."
+    caption_updated: キャプションが更新されました。
+    invalid_platform: 無効なプラットフォームです。
+    publish_in_progress: 投稿処理が進行中です。お待ちください。
+    publish_unsupported: 直接投稿はFacebookとInstagramのみ対応しています。
+    publish_no_oauth: 直接投稿にはOAuth接続が必要です。
+    post_publishing: "%{platform}に投稿中..."
+  footer:
+    terms_of_service: 利用規約
+    privacy_policy: プライバシーポリシー
+    contact: お問い合わせ
+  kb_suggestions:
+    title: ナレッジベースの更新候補
+    hint: AIが編集された返信で修正を検出しました。ナレッジベースを正確に保つため、確認して適用してください。
+    accept: 適用
+    reject: 却下
+    accepted: ナレッジベースの更新が適用されました。
+    rejected: 提案が却下されました。
+    accept_confirm: この更新をナレッジベースに適用しますか？
+    expired_title: 期限切れの提案（%{count}）
+    expired_hint: これらの提案は期限内に承認されなかったため期限切れになりました。まだ適用することができます。

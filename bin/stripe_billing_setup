@@ -1,0 +1,239 @@
+#!/usr/bin/env bash
+# Creates or verifies the Stripe resources Dashi needs for Pro subscriptions.
+set -euo pipefail
+
+ENV_FILE=".env"
+MODE="test"
+APP_URL=""
+AMOUNT_CENTS="2900"
+CURRENCY="usd"
+LOOKUP_KEY=""
+PRODUCT_NAME="Dashi Pro"
+PRODUCT_DESCRIPTION="Pro subscription for Dashi"
+PORTAL_NAME="Dashi Billing Portal"
+TAX_CODE="txcd_10103001"
+
+usage() {
+  cat <<USAGE
+Usage: bin/stripe_billing_setup [options]
+
+Creates/reuses:
+  - Dashi Pro product
+  - monthly recurring Pro price
+  - webhook endpoint for Checkout/subscription events
+  - Billing Portal configuration with cancellation enabled
+
+Options:
+  --env-file PATH        Env file to read STRIPE_SECRET_KEY from (default: .env)
+  --mode test|live       Stripe mode (default: test)
+  --app-url URL          Required public HTTPS origin for your installation
+  --amount-cents CENTS   Monthly Pro price in cents (default: 2900)
+  --currency CODE        Currency code (default: usd)
+  --lookup-key KEY       Price lookup key (default: dashi_pro_monthly_<mode>)
+  --product-name NAME    Product name (default: Dashi Pro)
+  --portal-name NAME     Billing Portal config name (default: Dashi Billing Portal)
+  --tax-code CODE        Stripe tax code (default: txcd_10103001)
+  -h, --help             Show this help
+
+Examples:
+  bin/stripe_billing_setup --env-file .env --mode test
+  bin/stripe_billing_setup --env-file prod.env --mode live --app-url https://app.example.com
+USAGE
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --env-file)
+      ENV_FILE="$2"
+      shift 2
+      ;;
+    --mode)
+      MODE="$2"
+      shift 2
+      ;;
+    --app-url)
+      APP_URL="$2"
+      shift 2
+      ;;
+    --amount-cents)
+      AMOUNT_CENTS="$2"
+      shift 2
+      ;;
+    --currency)
+      CURRENCY="$2"
+      shift 2
+      ;;
+    --lookup-key)
+      LOOKUP_KEY="$2"
+      shift 2
+      ;;
+    --product-name)
+      PRODUCT_NAME="$2"
+      shift 2
+      ;;
+    --portal-name)
+      PORTAL_NAME="$2"
+      shift 2
+      ;;
+    --tax-code)
+      TAX_CODE="$2"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [[ "$MODE" != "test" && "$MODE" != "live" ]]; then
+  echo "ERROR: --mode must be test or live" >&2
+  exit 1
+fi
+
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "ERROR: env file not found: $ENV_FILE" >&2
+  exit 1
+fi
+
+if ! command -v stripe >/dev/null 2>&1; then
+  echo "ERROR: Stripe CLI is not installed. Install with: brew install stripe/stripe-cli/stripe" >&2
+  exit 1
+fi
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo "ERROR: jq is required." >&2
+  exit 1
+fi
+
+set -a
+# shellcheck disable=SC1090
+source "$ENV_FILE"
+set +a
+
+SECRET_KEY="${STRIPE_SECRET_KEY:-}"
+if [[ -z "$SECRET_KEY" || "$SECRET_KEY" == *dummy* ]]; then
+  echo "ERROR: STRIPE_SECRET_KEY in $ENV_FILE is missing or still a dummy value." >&2
+  exit 1
+fi
+
+if [[ "$MODE" == "live" && "$SECRET_KEY" != sk_live_* ]]; then
+  echo "ERROR: --mode live requires a live secret key (sk_live_...)." >&2
+  exit 1
+fi
+
+if [[ "$MODE" == "test" && "$SECRET_KEY" != sk_test_* ]]; then
+  echo "ERROR: --mode test requires a test secret key (sk_test_...)." >&2
+  exit 1
+fi
+
+if [[ -z "$APP_URL" ]]; then
+  echo "ERROR: --app-url is required; use a public HTTPS origin you control." >&2
+  exit 1
+fi
+
+LOOKUP_KEY="${LOOKUP_KEY:-dashi_pro_monthly_${MODE}}"
+APP_URL="${APP_URL%/}"
+WEBHOOK_URL="${APP_URL}/webhooks/stripe"
+RETURN_URL="${APP_URL}/billing"
+stripe_api() {
+  STRIPE_API_KEY="$SECRET_KEY" stripe "$@"
+}
+
+echo "==> Using Stripe ${MODE} mode"
+echo "==> App URL: ${APP_URL}"
+echo "==> Price lookup key: ${LOOKUP_KEY}"
+
+price_list="$(stripe_api prices list --lookup-keys "$LOOKUP_KEY" --limit 1 --expand data.product)"
+PRICE_ID="$(jq -r '.data[0].id // empty' <<<"$price_list")"
+PRODUCT_ID="$(jq -r '.data[0].product.id // .data[0].product // empty' <<<"$price_list")"
+
+if [[ -n "$PRICE_ID" ]]; then
+  echo "==> Reusing price: ${PRICE_ID}"
+  echo "==> Reusing product: ${PRODUCT_ID}"
+else
+  echo "==> Creating product: ${PRODUCT_NAME}"
+  product_json="$(stripe_api products create \
+    --name "$PRODUCT_NAME" \
+    --description "$PRODUCT_DESCRIPTION" \
+    --tax-code "$TAX_CODE" \
+    -d "metadata[dashi_plan]=pro" \
+    -d "metadata[environment]=$MODE" \
+    --confirm)"
+  PRODUCT_ID="$(jq -r '.id' <<<"$product_json")"
+
+  echo "==> Creating monthly price: ${AMOUNT_CENTS} ${CURRENCY}"
+  price_json="$(stripe_api prices create \
+    --currency "$CURRENCY" \
+    --unit-amount "$AMOUNT_CENTS" \
+    --recurring.interval month \
+    --product "$PRODUCT_ID" \
+    --lookup-key "$LOOKUP_KEY" \
+    -d "metadata[dashi_plan]=pro" \
+    -d "metadata[environment]=$MODE" \
+    --confirm)"
+  PRICE_ID="$(jq -r '.id' <<<"$price_json")"
+fi
+
+webhook_list="$(stripe_api webhook_endpoints list --limit 100)"
+WEBHOOK_ID="$(jq -r --arg url "$WEBHOOK_URL" '.data[] | select(.url == $url) | .id' <<<"$webhook_list" | head -1)"
+WEBHOOK_SECRET=""
+
+if [[ -n "$WEBHOOK_ID" ]]; then
+  echo "==> Reusing webhook endpoint: ${WEBHOOK_ID}"
+else
+  echo "==> Creating webhook endpoint: ${WEBHOOK_URL}"
+  webhook_json="$(stripe_api webhook_endpoints create \
+    --url "$WEBHOOK_URL" \
+    --description "Dashi billing webhooks (${MODE})" \
+    --enabled-events checkout.session.completed \
+    --enabled-events customer.subscription.created \
+    --enabled-events customer.subscription.updated \
+    --enabled-events customer.subscription.deleted \
+    --confirm)"
+  WEBHOOK_ID="$(jq -r '.id' <<<"$webhook_json")"
+  WEBHOOK_SECRET="$(jq -r '.secret // empty' <<<"$webhook_json")"
+fi
+
+portal_list="$(stripe_api billing_portal configurations list --limit 100)"
+PORTAL_ID="$(jq -r --arg name "$PORTAL_NAME" '.data[] | select(.name == $name) | .id' <<<"$portal_list" | head -1)"
+
+if [[ -n "$PORTAL_ID" ]]; then
+  echo "==> Reusing Billing Portal config: ${PORTAL_ID}"
+else
+  echo "==> Creating Billing Portal config"
+  portal_json="$(stripe_api billing_portal configurations create \
+    --name "$PORTAL_NAME" \
+    --default-return-url "$RETURN_URL" \
+    --features.invoice-history.enabled=true \
+    --features.payment-method-update.enabled=true \
+    --features.customer-update.enabled=true \
+    --features.customer-update.allowed-updates email \
+    --features.customer-update.allowed-updates tax_id \
+    --features.subscription-cancel.enabled=true \
+    --features.subscription-cancel.mode=at_period_end \
+    --features.subscription-cancel.proration-behavior=none \
+    --confirm)"
+  PORTAL_ID="$(jq -r '.id' <<<"$portal_json")"
+fi
+
+echo ""
+echo "==> Stripe billing setup ready"
+echo "Product ID: ${PRODUCT_ID}"
+echo "Price ID: ${PRICE_ID}"
+echo "Webhook endpoint ID: ${WEBHOOK_ID}"
+echo "Billing Portal config ID: ${PORTAL_ID}"
+echo ""
+echo "Copy these into ${ENV_FILE} / production env as appropriate:"
+echo "STRIPE_PRO_PRICE_ID=${PRICE_ID}"
+echo "STRIPE_PORTAL_CONFIGURATION_ID=${PORTAL_ID}"
+if [[ -n "$WEBHOOK_SECRET" ]]; then
+  echo "STRIPE_WEBHOOK_SECRET=${WEBHOOK_SECRET}"
+else
+  echo "STRIPE_WEBHOOK_SECRET=<copy the signing secret for ${WEBHOOK_ID} from Stripe>"
+fi

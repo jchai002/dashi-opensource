@@ -1,0 +1,114 @@
+<%= turbo_stream_from @business, :settings %>
+<div class="mb-6">
+  <h1 class="text-2xl font-bold"><%= t("businesses.edit.title", name: @business.name) %></h1>
+</div>
+
+<div class="max-w-2xl space-y-8">
+
+  <%# ── Business Info ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= t("businesses.edit.business_info") %></h2>
+      <%= render "businesses/business_info_form", business: @business %>
+      <%= render "businesses/timezone_form", business: @business %>
+    </div>
+  </div>
+
+  <%# ── Notification Channel ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <%= render "businesses/notifications_card", business: @business %>
+    </div>
+  </div>
+
+  <%# ── Contact Details ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= t("businesses.edit.contact_details") %></h2>
+      <%= render "businesses/contact_details_form", business: @business %>
+    </div>
+  </div>
+
+  <%# ── Platform Connections ── %>
+  <% fb_conns = @business.platform_connections.active.where(platform: "facebook").order(:id).to_a %>
+  <% ig_conns = @business.platform_connections.active.where(platform: "instagram").order(:id).to_a %>
+  <div id="edit_platform_connections" class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <%= render "businesses/platform_connections_card", business: @business, fb_conns: fb_conns, ig_conns: ig_conns %>
+    </div>
+  </div>
+
+  <%# ── AI Auto-Reply ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <%= render "businesses/auto_reply_card", business: @business %>
+    </div>
+  </div>
+
+  <%# ── KB Suggestions ── %>
+  <% if @kb_suggestions.any? || @expired_kb_suggestions.any? %>
+    <div class="card bg-base-100 shadow-sm border-s-4 border-warning">
+      <div class="card-body">
+        <h2 class="card-title text-lg"><%= t("kb_suggestions.title") %></h2>
+        <p class="text-sm text-base-content/60"><%= t("kb_suggestions.hint") %></p>
+
+        <% if @kb_suggestions.any? %>
+          <div class="space-y-3 mt-2">
+            <% @kb_suggestions.each do |suggestion| %>
+              <div class="bg-base-200 p-3 rounded-lg">
+                <p class="text-sm font-mono whitespace-pre-wrap"><%= suggestion.suggested_update %></p>
+                <div class="flex gap-2 mt-2">
+                  <%= button_to t("kb_suggestions.accept"), accept_kb_suggestion_path(suggestion),
+                      method: :post, class: "btn btn-sm btn-success",
+                      data: { turbo_confirm: t("kb_suggestions.accept_confirm") } %>
+                  <%= button_to t("kb_suggestions.reject"), reject_kb_suggestion_path(suggestion),
+                      method: :post, class: "btn btn-sm btn-outline" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if @expired_kb_suggestions.any? %>
+          <details class="mt-3">
+            <summary class="text-sm cursor-pointer opacity-60 hover:opacity-100">
+              <%= t("kb_suggestions.expired_title", count: @expired_kb_suggestions.size) %>
+            </summary>
+            <p class="text-xs text-base-content/50 mt-1"><%= t("kb_suggestions.expired_hint") %></p>
+            <div class="space-y-3 mt-2">
+              <% @expired_kb_suggestions.each do |suggestion| %>
+                <div class="bg-base-200 p-3 rounded-lg opacity-70">
+                  <p class="text-sm font-mono whitespace-pre-wrap"><%= suggestion.suggested_update %></p>
+                  <div class="flex gap-2 mt-2">
+                    <%= button_to t("kb_suggestions.accept"), accept_kb_suggestion_path(suggestion),
+                        method: :post, class: "btn btn-sm btn-success",
+                        data: { turbo_confirm: t("kb_suggestions.accept_confirm") } %>
+                    <%= button_to t("kb_suggestions.reject"), reject_kb_suggestion_path(suggestion),
+                        method: :post, class: "btn btn-sm btn-outline" %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </details>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <%# ── Knowledge Base ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= t("common.knowledge_base") %></h2>
+      <%= render "businesses/knowledge_base_form", business: @business %>
+    </div>
+  </div>
+
+  <%# ── Temporary Notes ── %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-lg"><%= t("businesses.edit.temporary_notes") %></h2>
+      <p class="text-sm opacity-60"><%= t("businesses.edit.temporary_notes_hint") %></p>
+      <%= render "businesses/temporary_notes_form", business: @business %>
+    </div>
+  </div>
+</div>

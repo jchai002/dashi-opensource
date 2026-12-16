@@ -1,0 +1,807 @@
+---
+ko:
+  shared:
+    notification_banner: "알림이 설정되지 않았습니다 — 고객이 메시지를 보내도 알림을 받을 수 없습니다."
+    notification_banner_link: "지금 설정"
+
+  common:
+    app_name: Dashi
+    you: 나
+    websites_crawled:
+      one: 1개 웹사이트 크롤링됨
+      other: "%{count}개 웹사이트 크롤링됨"
+    documents_uploaded:
+      one: 1개 문서 업로드됨
+      other: "%{count}개 문서 업로드됨"
+    back: 뒤로
+    cancel: 취소
+    save: 저장
+    edit: 편집
+    delete: 삭제
+    details: 상세 정보
+    connect: 연결
+    disconnect: 연결 해제
+    regenerate: 재생성
+    retry: 재시도
+    not_connected: 연결되지 않음
+    selected: 선택됨
+    ai_draft: AI 초안
+    posting_to: '게시 중:'
+    no_page_added: "%{platform} 페이지가 추가되지 않았습니다."
+    no_oauth_hint: 직접 게시를 활성화하려면 %{platform}을 OAuth로 연결하세요. 대신 "브라우저로 게시"를 사용하세요.
+    publishing_to: "%{platform}에 게시 중..."
+    view_post: 게시물 보기
+    posted_at: '게시됨:'
+    post_via_browser: 브라우저로 게시
+    mark_as_posted: 게시됨으로 표시
+    mark_as_posted_confirm: 플랫폼에 성공적으로 게시한 뒤에만 게시됨으로 표시하세요.
+    confirm: 확인
+    error: 문제가 발생했습니다. 다시 시도해 주세요.
+    facebook_page: Facebook 페이지
+    facebook_messenger: Facebook Messenger
+    sending: 전송 중...
+    sent_to_extension: 확장 프로그램으로 전송됨!
+    crawling_website: 웹사이트 크롤링 중...
+    processing_files: "파일 처리 중..."
+    send_failed_retry: 전송에 실패했습니다. 클릭하여 재시도하세요.
+    files_skipped: "%{count}개 파일 건너뜀 — 지원되지 않는 형식입니다. 허용 형식: PDF, Word, Excel, CSV,
+      TXT, Markdown."
+    more_files: "+%{count}개 파일"
+    extension_not_configured: 확장 프로그램 ID가 설정되지 않았습니다.
+    chrome_not_available: Chrome 확장 프로그램을 사용할 수 없습니다.
+    extension_not_responding: 확장 프로그램이 응답하지 않습니다.
+    knowledge_base: 비즈니스 지식 베이스
+    unlimited: 무제한
+    upload: 업로드
+    tos_agreement_html: "Dashi를 사용함으로써 %{tos_link}에 동의하게 됩니다."
+  activerecord:
+    attributes:
+      business:
+        name: 사업체 이름
+        owner_name: 대표자 이름
+        timezone: 시간대
+        preferred_language: 알림 언어
+        notification_channel: 알림 채널
+        notification_address: 알림 번호
+        knowledge_base: 비즈니스 지식 베이스
+    errors:
+      models:
+        media_item:
+          attributes:
+            file:
+              content_type: JPEG, PNG, WebP 또는 GIF 이미지여야 합니다
+              file_size: 파일이 너무 큽니다 (최대 %{max})
+  statuses:
+    pending: 대기 중
+    pending_draft: 초안 대기
+    pending_approval: 승인 대기
+    approved: 승인됨
+    rejected: 거부됨
+    expired: 만료됨
+    sent: 전송됨
+    revising: 수정 중
+    parsing: 분석 중
+    parsed: 분석 완료
+    failed: 실패
+    adapting: 변환 중
+    ready: 준비 완료
+    posted: 게시됨
+    publishing: 게시 중
+    active: 활성
+    archived: 보관됨
+    analyzing: 분석 중
+    planning: 구성 중
+    draft_failed: "초안 실패"
+    send_failed: "전송 실패"
+    no_response: "응답 불필요"
+    rendering: 렌더링 중
+    unprocessed: 대기 중
+  platforms:
+    facebook: Facebook
+    instagram: Instagram
+    tiktok: TikTok
+    google: Google
+    xiaohongshu: Xiaohongshu
+    douyin: Douyin
+  notification_channels:
+    sms: SMS
+    whatsapp: WhatsApp
+    telegram: Telegram
+  languages:
+    en: 영어
+    zh_CN: 중국어 (간체)
+    zh_TW: 중국어 (번체)
+    vi: 베트남어
+    ko: 한국어
+    es: 스페인어
+    ja: 일본어
+    ar: 아랍어
+    hi: 힌디어
+    gu: 구자라트어
+    pa: 펀자브어
+    pt: 포르투갈어
+    fr: 프랑스어
+    ru: 러시아어
+    fa: 페르시아어
+    ur: 우르두어
+    th: 태국어
+    tl: 필리핀어
+    sr: 세르비아어
+  conversation_types:
+    dm: DM
+    comment: 댓글
+    review: 리뷰
+  post_types:
+    text: 텍스트
+    image: 이미지
+    video: 동영상
+  dropzone:
+    drop_photos_here: 여기에 사진을 놓으세요
+    accepted_formats: JPG, PNG, WebP, GIF
+  notifications:
+    send_failed: "%{platform}에서 %{customer_name}님에게 답변을 보내지 못했습니다."
+    send_failed_instructions: 1을 입력하면 재시도, 2를 입력하면 취소합니다.
+    new_message: |-
+      %{platform} 계정에 새 고객 메시지가 도착했습니다.
+
+      %{customer_name}님으로부터:
+      "%{customer_message}"
+    new_comment: |-
+      %{platform} 게시물에 새 댓글이 달렸습니다.
+
+      %{customer_name}님으로부터:
+      "%{customer_message}"
+    draft_reply: |-
+      추천 답변:
+      "%{draft_reply}"
+    pending_messages:
+      one: 메시지 1개
+      other: 메시지 %{count}개
+    pending_reviews:
+      one: 리뷰 1개
+      other: 리뷰 %{count}개
+    pending_comments:
+      one: 댓글 1개
+      other: 댓글 %{count}개
+    pending_waiting: "+%{items} 대기 중"
+    instructions: 1을 입력하면 전송, 2를 입력하면 건너뛰기, 피드백을 입력하면 수정합니다.
+    auto_replied: "Dashi가 %{platform} 계정의 메시지에 자동 답장했습니다.\n\n%{customer_name} 님의 메시지:\n\"%{customer_message}\"\n\nDashi의 답장:\n\"%{reply}\""
+
+  bookings:
+    upcoming: 다가오는 예약
+    no_bookings: 다가오는 예약이 없습니다
+    time: 시간
+    resource: 리소스
+    customer: 고객
+    contact: 연락처
+    notes: 메모
+    unassigned: 미배정
+    view_all: "모두 보기"
+    page_subtitle: "Dashi가 관리하는 모든 예약"
+
+  sms:
+    rejected: 건너뛰었습니다. 직접 답변하려면 소셜 미디어를 확인하세요.
+    kb_suggestion: |-
+      Dashi가 마지막 답변에서 사실을 수정한 것을 발견했습니다:
+      "%{suggestion}"
+
+      비즈니스 지식 베이스를 업데이트할까요?
+      1 = 예
+      2 = 아니오
+    kb_updated: '완료! 지식 베이스가 다음 내용으로 업데이트되었습니다: "%{fact}"'
+    kb_temp_suggestion: "Dashi가 마지막 답변에서 임시 상황을 발견했습니다:\n\"%{suggestion}\"\n\n임시 메모에 추가할까요?\n1 = 예\n2 = 아니오"
+    kb_temp_updated: "완료! 임시 메모가 추가되었습니다: \"%{fact}\""
+    booking_confirmed: "예약 확인: %{customer}님 %{resource}, %{date} %{time}."
+    booking_conflict: "%{customer}님의 %{time} 예약을 확인할 수 없습니다 — 시간 충돌. 대시보드를 확인해 주세요."
+    resource_voided: "'%{name}'이(가) 지식 베이스에서 제거되었지만 %{count}건의 예정된 예약이 있습니다. 대시보드에서 재배정하거나 취소해 주세요."
+  telegram:
+    btn_approve: 승인 및 전송
+    btn_reject: 건너뛰기
+    btn_kb_yes: 예
+    btn_kb_no: 아니오
+    kb_suggestion: |-
+      Dashi가 마지막 답변에서 사실을 수정한 것을 발견했습니다:
+      "%{suggestion}"
+
+      비즈니스 지식 베이스를 업데이트할까요?
+    kb_accepted: 완료! 지식 베이스가 업데이트되었습니다.
+    kb_temp_suggestion: "Dashi가 마지막 답변에서 임시 상황을 발견했습니다:\n\"%{suggestion}\"\n\n임시 메모에 추가할까요?"
+    kb_temp_accepted: 완료! 임시 메모가 추가되었습니다.
+    kb_rejected: 알겠습니다, 변경 사항 없습니다.
+    linked_success: "%{business_name}에 연결되었습니다! 여기서 답변 초안 알림을 받게 됩니다."
+    approved: 전송됨!
+    rejected: 건너뛰었습니다.
+    btn_retry: 재시도
+    btn_dismiss: 취소
+    retrying: 재시도 중...
+    dismissed: 취소되었습니다.
+    revision_received: 확인했습니다, 초안을 수정 중...
+    instructions: 아래 버튼을 누르거나, 피드백을 입력하여 수정하세요.
+    notification_expired: "이 알림은 만료되었습니다."
+    suggestion_expired: "이 제안은 만료되었습니다."
+  navbar:
+    dashboard: 대시보드
+    businesses: 사업체
+    conversations: 대화
+    posts_menu: 게시물
+    cross_posts: 교차 게시
+    posts: 생성된 게시물
+    media: 미디어
+    bookings: 예약
+    business_settings: 사업체 설정
+    account_settings: 계정 설정
+    sign_out: 로그아웃
+    admin: 관리자
+    settings: 설정
+    language: 언어
+  sessions:
+    new:
+      tagline: 소셜 미디어 대사
+      email: 이메일
+      password: 비밀번호
+      sign_in: 로그인
+      or: 또는
+      sign_in_google: Google로 로그인
+      no_account: 계정이 없으신가요?
+      sign_up: 회원가입
+      forgot_password: 비밀번호를 잊으셨나요?
+  password_resets:
+    new:
+      title: 비밀번호 찾기
+      instructions: 이메일을 입력하시면 비밀번호 재설정 링크를 보내드립니다.
+      submit: 재설정 링크 보내기
+      back_to_login: 로그인으로 돌아가기
+    create:
+      check_email: 해당 이메일로 등록된 계정이 있다면 비밀번호 재설정 링크를 보냈습니다.
+      use_oauth: 이 계정은 %{provider} 로그인을 사용합니다. %{provider}로 로그인해 주세요.
+    edit:
+      title: 비밀번호 재설정
+      invalid_token: 이 재설정 링크는 유효하지 않거나 만료되었습니다. 새 링크를 요청해 주세요.
+      submit: 비밀번호 재설정
+    update:
+      success: 비밀번호가 재설정되었습니다. 로그인되었습니다.
+  registrations:
+    new:
+      tagline: 계정을 만들어 시작하세요.
+      name: 이름
+      email: 이메일
+      password: 비밀번호
+      confirm_password: 비밀번호 확인
+      sign_up: 회원가입
+      have_account: 이미 계정이 있으신가요?
+      sign_in: 로그인
+  account:
+    edit:
+      title: 계정 설정
+      change_password: 비밀번호 변경
+      set_password: 비밀번호 설정
+      set_password_hint: 비밀번호를 설정하면 이메일로도 로그인할 수 있습니다.
+      current_password: 현재 비밀번호
+      current_password_incorrect: 현재 비밀번호가 올바르지 않습니다.
+      new_password: 새 비밀번호
+      confirm_password: 비밀번호 확인
+      update_password: 비밀번호 변경
+      password_blank: 새 비밀번호를 입력해 주세요.
+      password_too_short: 새 비밀번호는 8자 이상이어야 합니다.
+      password_mismatch: 비밀번호 확인이 일치하지 않습니다.
+      password_updated: 비밀번호가 변경되었습니다.
+      change_email: 이메일 변경
+      current_email: 현재 이메일
+      new_email: 새 이메일
+      update_email: 이메일 변경
+      email_blank: 이메일을 입력해 주세요.
+      email_same: 이미 사용 중인 이메일입니다.
+      email_taken: 해당 이메일은 이미 사용 중입니다.
+      email_confirmation_sent: "%{email}로 확인 이메일을 보냈습니다. 받은편지함을 확인하세요."
+      email_pending: "%{email} 확인 대기 중입니다. 받은편지함을 확인하세요."
+      email_changed: 이메일이 변경되었습니다.
+      delete_account: 계정 삭제
+      delete_warning: 계정, 사업체 및 모든 관련 데이터가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
+      delete_confirm: 정말로 삭제하시겠습니까? 계정과 모든 데이터가 영구 삭제됩니다.
+      delete_password_incorrect: 비밀번호가 올바르지 않습니다.
+      account_deleted: 계정이 삭제되었습니다.
+      admin_email_locked: 관리자 이메일은 변경할 수 없습니다.
+  billing:
+    title: Usage and billing
+    subtitle: Manage your plan and monthly AI usage.
+    manage_billing: Manage billing
+    account_summary: "Current plan: %{plan}"
+    current_plan: Current plan
+    subscription_status: "Status: %{status}"
+    billing_period: Billing period
+    monthly_usage: Monthly usage
+    inbox_responses: AI inbox responses
+    content_actions: AI content actions
+    pro_title: Upgrade to Pro
+    pro_description: Get unlimited AI inbox replies, 100 AI content actions per month, and full publishing tools.
+    upgrade_to_pro: Upgrade to Pro
+    already_pro: You are already on Pro.
+    portal_title: Manage subscription
+    portal_description: Update your payment method, view invoices, or cancel your subscription in Stripe.
+    checkout_success: Stripe checkout completed. Your plan will update shortly.
+    errors:
+      business_required: Create a business profile before managing billing.
+      stripe_not_configured: Stripe is not configured yet. Add your Stripe keys and price ID first.
+      checkout_failed: Could not start Stripe checkout. Please try again.
+      portal_not_available: Stripe billing is not available for this account yet.
+      portal_failed: Could not open Stripe billing management. Please try again.
+    limit_exceeded:
+      default: Your monthly AI usage limit has been reached.
+      inbox_response: Your monthly AI inbox response limit has been reached. Upgrade to Pro or ask support to adjust your limit.
+      content_action: Your monthly AI content action limit has been reached. Upgrade or ask support for more content actions.
+  businesses:
+    index:
+      title: 사업체
+      conversations:
+        one: 대화 %{count}개
+        other: 대화 %{count}개
+    show:
+      owner: '대표자:'
+      language: '언어:'
+      channel: '채널:'
+      notification_channel: '알림 채널:'
+      phone: '전화번호:'
+      notification_number: '알림 번호:'
+      timezone: '시간대:'
+      daily_remaining: '일일 AI 사용 잔여:'
+      inbox_usage: 'AI Inbox Responses:'
+      content_usage: 'AI Content Actions:'
+      edit_with_ai: AI로 편집
+      kb_empty: 비즈니스 지식 베이스가 비어 있습니다. Dashi가 고객에게 응답하려면 비즈니스 지식 베이스가 필요합니다.
+      platform_connections: 플랫폼 연결
+      platform_connections_subtitle: 소셜 플랫폼을 연결하여 Dashi가 고객 메시지를 수신하고 응답할 수 있도록 하세요.
+      instagram_dms: Instagram DM
+      connected: 연결됨
+      disconnect_instagram: Instagram 연결을 해제하시겠습니까?
+      instagram_connect_prompt: Instagram 프로페셔널 계정(비즈니스 또는 크리에이터)을 연결하세요.
+      connect_instagram: Instagram 연결
+      google_business: Google 비즈니스 프로필
+      disconnect_google: Google 비즈니스 프로필 연결을 해제하시겠습니까?
+      connect_google: Google 연결
+      messages: 메시지
+      google_reviews: Google 리뷰
+      comments: 댓글
+      no_comments: 아직 댓글이 없습니다.
+      no_messages: 아직 메시지가 없습니다.
+      no_reviews: 아직 리뷰가 없습니다. 리뷰는 15분마다 자동으로 가져옵니다.
+      connect_google_reviews: 리뷰를 보려면 Google 비즈니스 프로필을 연결하세요.
+      reply_all_reviews:
+        one: 미답변 리뷰 1개에 답변하기
+        other: 미답변 리뷰 %{count}개에 답변하기
+      bulk_reply_confirm: 모든 미답변 리뷰에 대해 자동으로 답변을 작성하고 게시합니다. 각 답변은 승인 요청 없이 바로 전송됩니다. 몇 분 정도 소요될 수 있습니다. 계속하시겠습니까?
+      recent_activity: 최근 활동
+    edit:
+      title: "%{name} 편집"
+      business_info: 사업체 정보
+      notifications: 알림
+      contact_details: 연락처 정보
+      channel_needs_sms: 알림이 전송되지 않습니다 — 아래 연락처 정보에 SMS 번호를 추가하세요.
+      channel_needs_whatsapp: 알림이 전송되지 않습니다 — 아래 연락처 정보에 WhatsApp 번호를 추가하세요.
+      channel_needs_telegram: 알림이 전송되지 않습니다 — 아래 연락처 정보에서 Telegram을 연결하세요.
+      notification_language: 알림 언어
+      notification_channel: 알림 채널
+      sms_number: SMS 번호
+      whatsapp_number: WhatsApp 번호
+      telegram_status: Telegram 상태
+      telegram_linked: 연결됨
+      telegram_not_linked: 연결되지 않음
+      telegram_relink: Telegram 연결
+      telegram_unlink: 연결 해제
+      telegram_unlink_confirm: 이 Telegram 계정을 연결 해제하시겠습니까? 이후 다른 계정을 연결할 수 있습니다.
+      telegram_unlinked: Telegram 계정 연결이 해제되었습니다.
+      telegram_channel_warning: Telegram이 연결되어야 알림이 전송됩니다!
+      telegram_unlink_disabled_tip: 연결 해제 전에 알림 채널을 변경하세요
+      telegram_unlink_blocked: 활성 알림 채널로 사용 중인 Telegram은 연결 해제할 수 없습니다.
+      sms_channel_warning: SMS 번호 없이는 알림이 전송되지 않습니다!
+      sms_us_only_warning: SMS 알림은 미국 전화번호(+1)에서만 사용할 수 있습니다. 국제 번호는 WhatsApp 또는 Telegram을 사용해 주세요.
+      whatsapp_channel_warning: WhatsApp 번호 없이는 알림이 전송되지 않습니다!
+      phone_format_hint: '국가 코드를 포함한 유효한 전화번호를 입력하세요 (예: +82 10 1234 5678)'
+      notifications_enabled: 푸시 알림
+      notifications_enabled_hint: 초안에 승인이 필요할 때 SMS, WhatsApp 또는 Telegram 알림을 받습니다.
+      notifications_off_warning: 알림이 꺼져 있습니다. 일부 활동에는 승인이 필요합니다 — 대시보드를 정기적으로 확인하거나 알림을 다시 켜세요.
+      auto_reply: AI 자동 답변
+      auto_reply_hint: 활성화하면 Dashi가 승인을 기다리지 않고 AI가 작성한 답변을 자동으로 보냅니다.
+      auto_reply_facebook: Facebook 메시지에 자동 답변
+      auto_reply_instagram: Instagram 메시지에 자동 답변
+      auto_reply_google: Google 리뷰에 자동 답변
+      require_booking_approval: 예약 승인 필수
+      require_booking_approval_hint: 활성화하면 Dashi는 예약을 확정하기 전에 항상 승인을 요청합니다 — 자동 답변이 켜져 있어도 마찬가지입니다.
+      temporary_notes: 임시 메모
+      temporary_notes_hint: 시간에 민감한 상황 (품절, 예약 만석, 임시 휴업). AI가 고객에게 답변할 때 지식 베이스보다 우선 적용됩니다. 더 이상 해당하지 않으면 삭제하세요.
+      temporary_notes_placeholder: "- 킹크랩 3월 31일까지 품절\n- 3월 23일 예약 만석\n- 3월 25-28일 리모델링으로 휴업"
+      clear_temporary_notes: 모두 지우기
+      clear_temporary_notes_confirm: 모든 임시 메모를 삭제하시겠습니까?
+      social_pages: 소셜 미디어 페이지
+      social_pages_hint: 교차 게시를 위해 Facebook 페이지와 Instagram 계정을 추가하세요. OAuth로 추가된 페이지는
+        직접 게시할 수 있습니다.
+      facebook_pages: Facebook 페이지
+      instagram_accounts: Instagram 계정
+      select_timezone: "-- 시간대 선택 --"
+      message_consent: 전화번호를 저장하면 AI 초안 답변 알림을 포함한 Dashi의 SMS 또는 WhatsApp 메시지 수신에
+        동의하는 것입니다. 메시지 및 데이터 요금이 부과될 수 있습니다. 언제든지 번호를 삭제하여 수신을 거부할 수 있습니다.
+      auto_reply_off: 끄기
+      auto_reply_off_hint: 답변 전 항상 초안을 승인을 위해 보냅니다.
+      auto_reply_confident: 확신할 때
+      auto_reply_confident_hint: AI가 확신할 때 자동 답변. 확실하지 않거나 지식 베이스에 답이 없을 때 먼저 물어봅니다.
+      auto_reply_all: 항상
+      auto_reply_all_hint: 묻지 않고 모든 메시지에 자동 답변. 대시보드에서 보낸 답변을 검토할 수 있습니다.
+  conversations:
+    index:
+      title: 대화
+      subtitle: 고객과의 전체 대화 기록입니다.
+      customer: 고객
+      business: 사업체
+      platform: 플랫폼
+      status: 상태
+      messages: 메시지
+      last_activity: 마지막 활동
+      no_conversations: 아직 대화가 없습니다.
+      unknown: 알 수 없음
+    show:
+      owner_edit: 대표자 수정
+  cross_posts:
+    index:
+      title: 교차 게시
+      subtitle: 다른 소셜 플랫폼에 다시 게시할 수 있는 가져온 게시물입니다.
+      empty: 아직 가져온 콘텐츠가 없습니다.
+      empty_hint: Dashi Content Bridge 확장 프로그램으로 게시물을 가져오세요.
+      extension_required: Dashi Content Bridge가 감지되지 않았습니다
+      extension_hint: Chrome 확장 프로그램을 설치하여 소셜 미디어 게시물의 "브라우저로 게시" 기능을 활성화하세요.
+      install_extension: 확장 프로그램 설치
+    show:
+      delete_confirm: 이 콘텐츠와 모든 변환본을 삭제하시겠습니까?
+      status: '상태:'
+      type: '유형:'
+      platform: '플랫폼:'
+      source: '출처:'
+      original_post: 원본 게시물
+      parsed_content: 분석된 콘텐츠
+      author: '작성자:'
+      parsing: 콘텐츠 분석 중...
+      parse_failed: 분석에 실패했습니다. API에서 다시 시도할 수 있습니다.
+      media: 미디어
+      no_media: 첨부된 미디어가 없습니다.
+      adaptations: 변환본
+      no_adaptations: 아직 변환본이 없습니다. 위의 버튼을 사용하여 변환본을 생성하세요.
+    item_card:
+      importing: 가져오는 중
+      processing: "%{platform} 콘텐츠 처리 중..."
+      untitled: 제목 없음
+      failed: 실패
+      parsed: 분석 완료
+      no_adaptations: 변환본 없음
+    facebook_card:
+      active_page: '활성 페이지:'
+      active_page_hint: Dashi가 이 페이지로 전송된 메시지를 모니터링하고 응답합니다
+      disconnect_confirm: Facebook 연결을 해제하시겠습니까? Instagram도 함께 해제됩니다.
+      connect_facebook: Facebook 연결
+      page_id: 페이지 ID
+    adaptation_card:
+      tiktok_video_only: TikTok은 동영상 게시물만 지원합니다.
+      adapting: "%{platform}용으로 변환 중..."
+      reel_title: 릴 제목
+      your_edit: 내 수정
+      not_connected: "%{platform} 계정이 연결되지 않았습니다."
+      adapt_to_english: 영어로 변환
+      post_to: "%{platform}에 게시"
+      edit_text: 변환된 텍스트 편집
+    publish:
+      not_ready: 변환본이 게시할 준비가 되지 않았습니다.
+      started: "%{platform}에 게시 중..."
+  media_items:
+    index:
+      title: 미디어 라이브러리
+      subtitle: 생성 게시물을 만들 때 사용할 사진을 여기에 업로드하세요.
+      upload_label: 사진 업로드
+      upload_hint: 중복 사진은 자동으로 건너뜁니다.
+      empty: 아직 사진이 없습니다.
+      empty_hint: 사진을 업로드하여 미디어 라이브러리를 만드세요.
+      clear_selection: 선택 해제
+      confirm_bulk_delete: 이 사진들을 삭제하시겠습니까? 되돌릴 수 없습니다.
+      previous: 이전
+      next: 다음
+    item_card:
+      analyzed: 분석 완료
+      used:
+        one: "%{count}회 사용됨"
+        other: "%{count}회 사용됨"
+      posted:
+        one: "%{count}회 게시됨"
+        other: "%{count}회 게시됨"
+      delete_confirm: 이 사진을 라이브러리에서 삭제하시겠습니까?
+    flash:
+      uploaded:
+        one: 사진 %{count}장이 업로드되었습니다.
+        other: 사진 %{count}장이 업로드되었습니다.
+      duplicates_skipped:
+        one: 중복 %{count}개를 건너뛰었습니다.
+        other: 중복 %{count}개를 건너뛰었습니다.
+      deleted: 사진이 삭제되었습니다.
+      bulk_deleted:
+        one: 사진 %{count}장이 삭제되었습니다.
+        other: 사진 %{count}장이 삭제되었습니다.
+      no_files: 파일을 하나 이상 선택해 주세요.
+      no_selection: 사진이 선택되지 않았습니다.
+      upload_errors:
+        one: 파일 %{count}개가 검증에 실패했습니다.
+        other: 파일 %{count}개가 검증에 실패했습니다.
+  generated_posts:
+    index:
+      title: AI 생성 게시물
+      subtitle: 사진으로 만든 AI 생성 게시물입니다.
+      new_post: 새 게시물
+      create_title: 만들기
+      quick_video: 빠른 동영상
+      quick_photo: 빠른 사진
+      custom_post: 맞춤 게시물
+      your_posts: 내 게시물
+      empty: 아직 게시물이 없습니다.
+      empty_hint: 사진을 업로드하여 AI 기반 콘텐츠를 생성하세요.
+    new:
+      title: 새 게시물
+      title_label: 제목 (선택사항)
+      title_placeholder: 게시물에 이름을 지정하세요...
+      content_type: 콘텐츠 유형
+      content_types:
+        slideshow: 슬라이드쇼 동영상
+        photo_post: 사진 게시물
+        ai_video: AI 동영상
+      platform: 대상 플랫폼
+      select_photos: 사진
+      upload_auto_save: 업로드된 사진은 미디어 라이브러리에 저장되고 자동 선택됩니다.
+      uploaded_message: 사진이 업로드되었습니다.
+      upload_limit_message: "한 번에 처음 8장의 이미지만 업로드할 수 있습니다."
+      duplicates_skipped: 이미 라이브러리에 있는 중복 사진은 건너뛰었습니다.
+      or_pick_existing: '또는 라이브러리에서 선택:'
+      photos_hint: 슬라이드쇼 동영상은 5~20장이 적합합니다 — AI가 최적의 사진을 선택합니다. 사진 게시물은 개수 제한이 없습니다.
+      load_more: 더 보기
+      no_media: 아직 라이브러리에 사진이 없습니다. 위에서 업로드하세요.
+      prompt_label: 사용자 프롬프트 (선택사항)
+      prompt_placeholder: '예: 새 메뉴 아이템에 집중, 따뜻하고 아늑한 분위기로...'
+      prompt_hint: 입력하면 AI가 이 내용을 기반으로 콘텐츠를 생성합니다. 비워두면 AI가 자체적으로 결정합니다.
+      generate: 게시물 생성
+    errors:
+      photos_required: 사진을 하나 이상 선택해 주세요.
+      no_media: 미디어 라이브러리에 아직 사진이 없습니다. 먼저 업로드하세요.
+      tiktok_no_photo_post: TikTok은 사진 게시물을 지원하지 않습니다. 슬라이드쇼를 선택해 주세요.
+    show:
+      delete_confirm: 이 게시물과 모든 생성된 콘텐츠를 삭제하시겠습니까?
+      analyzing: 사진 분석 중...
+      planning: 구성 계획 중...
+      rendering: 동영상 렌더링 중...
+      generation_failed: 생성에 실패했습니다. 다시 생성해 보세요.
+      video_preview: 동영상 미리보기
+      share_save_video: 동영상 공유 / 저장
+      mobile_save_video_hint: 공유 시트를 사용하고 Save Video가 보이면 선택하세요.
+      output_images: 생성된 이미지
+      mobile_save_image_hint: 이미지를 길게 눌러 카메라 롤에 저장하세요.
+      download: MP4 다운로드
+      download_image: 이미지 다운로드
+      photos: 사진
+      platform_label: '플랫폼:'
+      content_type_label: '유형:'
+      aspect_ratio: '화면 비율:'
+      music: '음악:'
+      slides_label: '슬라이드:'
+      user_prompt: '내 프롬프트:'
+      caption_hashtags: 캡션 및 해시태그
+      title_placeholder: 제목 (최대 20자)
+      hashtags_placeholder: "#해시태그1 #해시태그2 #해시태그3"
+      save_caption: 저장
+      photo_analysis: 사진 분석
+      quality: 품질
+      composition: 계획된 구성
+      photo: 사진
+      generate_other: 다른 플랫폼용으로 생성
+      generate_other_hint: 같은 사진으로 다른 플랫폼에 최적화된 콘텐츠를 만드세요.
+      generate_for: "%{platform}용 생성"
+      post_share: 게시 및 공유
+      copy_caption: 캡션 복사
+      copy_title: 제목 복사
+      copy_post_body: 본문 복사
+      copied: 복사됨!
+      select_account: '게시할 계정:'
+      post_directly: 직접 게시
+      publishing_btn: 게시 중...
+      publish_failed: '게시 실패:'
+      post_hint: 콘텐츠를 다운로드하고 캡션을 붙여넣어 플랫폼에 게시하세요.
+      revise_with_feedback: 피드백으로 수정
+      feedback_placeholder: '예: 더 짧게, 사진 2와 3 교체, 줌 효과 더 사용...'
+      revise: 수정
+    item_card:
+      untitled: 제목 없는 게시물
+      photos: 사진
+      slides: 슬라이드
+      analyzing: 사진 분석 중...
+      planning: 구성 계획 중...
+      rendering: 동영상 렌더링 중...
+  onboarding:
+    notification_setup:
+      title: Dashi가 어떻게 연락하면 좋겠습니까?
+      subtitle: 고객이 사업체에 메시지를 보내면 Dashi가 답변 초안을 작성하여 승인을 위해 보내드립니다. 알림 수신 방법을 선택하세요.
+      channel_label: 선호 채널
+      phone_label: 전화번호
+      phone_placeholder: "+82 10 1234 5678"
+      phone_hint: "국가 코드를 포함하세요. Dashi가 승인을 위한 답변 초안을 보내는 번호입니다. SMS는 미국 번호(+1)만 지원합니다. 국제 번호는 WhatsApp을 사용하세요."
+      phone_required: 전화번호를 입력해 주세요.
+      sms_consent: "I agree to receive SMS and WhatsApp messages from Dashi, including AI-drafted reply notifications. Approximate frequency: 1-20 messages per day depending on customer activity. Message and data rates may apply. Reply STOP to opt out at any time."
+      continue: 계속
+      telegram_link: Telegram 연결하기
+      telegram_hint: 아래 버튼을 눌러 Telegram을 열고 계정을 연결하세요.
+      telegram_linking: 봇에 메시지를 보내기를 기다리는 중...
+      telegram_linked: Telegram 연결됨!
+      skip: 나중에 하기
+  business_assistant:
+    show:
+      title: 비즈니스 어시스턴트
+      subtitle: 지식 베이스를 업데이트하고, 임시 메모를 추가하거나, 비즈니스에 대해 Dashi에게 무엇이든 물어보세요.
+      done: 완료
+      back_to_dashboard: 대시보드
+      dashi: Dashi
+      drop_file_here: 파일을 여기에 놓으세요
+      accepted_formats: "PDF, Word, Excel, CSV, TXT, Markdown"
+      kb_building: 대화하면서 작성 중...
+      kb_empty: 질문에 답변하시면 지식 베이스가 여기에 표시됩니다.
+      tn_empty: 임시 메모가 아직 없습니다.
+      reply_placeholder: 답변...
+  message_actions:
+    ai_draft_reply: AI 답변 초안
+    sent: 전송됨
+    direct_owner_reply: 답변됨
+    approve_send: 승인 및 전송
+    edit_with_ai: AI로 편집
+    reject: 거부
+    edit_draft: 초안 편집
+    edit_reply: 답변 편집
+    ai_feedback_prompt: AI에게 답변 개선 방법을 알려주세요
+    ai_feedback_placeholder: '예: 더 짧게, 주말 영업 시간 추가...'
+    redraft_with_ai: AI로 다시 작성
+    generating_draft: 초안 생성 중...
+    draft_ai_response: AI 응답 초안 작성
+    delete_reply: 답변 삭제
+    delete_reply_confirm: Google에서 이 답변을 삭제하시겠습니까?
+    save_update_google: 저장 및 Google 업데이트
+    retry_send: 재전송
+    bad_response: "응답이 마음에 안 드시나요? 알려주세요."
+    bad_response_detail: "무엇이 잘못되었나요? (선택사항)"
+    bad_response_placeholder: "예: 너무 격식체, 잘못된 정보, 질문에 답하지 않음..."
+    send_feedback: 피드백 보내기
+    feedback_sent: 피드백 전송됨
+  google_location:
+    title: 위치 선택
+    subtitle: Google 계정에 여러 위치가 있습니다. %{name}에 연결할 위치를 선택하세요.
+  admin:
+    dashboard:
+      title: 관리자 대시보드
+      businesses: 사업체
+      name: 이름
+      owner: 대표자
+      daily_limit: 일일 한도
+      view: 보기
+    businesses:
+      daily_limit: 일일 AI 한도
+      daily_limit_hint: 무제한으로 설정하려면 0을 입력하세요. 이 사업체의 일일 AI 호출 수를 제한합니다.
+      daily_remaining: 오늘 남은 횟수
+      recent_usage: 최근 사용량
+      time: 시간
+      caller: 호출자
+      provider: 제공자
+      tokens: 토큰
+      cost: 비용
+      latency: 지연 시간
+      no_usage: 아직 사용 기록이 없습니다.
+      limit_updated: 일일 한도가 변경되었습니다.
+      limit_update_failed: 한도 변경에 실패했습니다.
+    common:
+      calls_today: 오늘 호출 수
+      cost_today: 오늘 비용
+      calls_this_month: 이번 달 호출 수
+      cost_this_month: 이번 달 비용
+  platform_connections:
+    invalid_platform: 잘못된 플랫폼입니다.
+    blank_identifier: 페이지 ID, 핸들 또는 URL을 입력해 주세요.
+    invalid_identifier: 해당 %{platform} 식별자를 분석할 수 없습니다. 전체 URL을 붙여넣어 보세요.
+    connected: "%{platform} 연결됨!"
+    already_connected: 해당 %{platform} 페이지는 이미 연결되어 있습니다.
+    disconnected: "%{platform} 연결 해제됨."
+    updated: "%{platform} 연결이 업데이트되었습니다."
+    manual_badge: 수동
+    oauth_badge: OAuth
+    default_badge: 기본
+    add_manually: 수동으로 추가
+    add: 추가
+    remove: 삭제
+    remove_confirm: 이 연결을 삭제하시겠습니까?
+    remove_oauth_hint: 이 연결을 삭제하려면 사업체 페이지에서 OAuth 연결을 해제하세요.
+    change: 변경
+    select_page: "%{platform} 페이지 선택"
+    select_page_hint: 이 변환본에 게시할 페이지를 선택하세요.
+    add_facebook_title: Facebook 페이지 추가
+    add_facebook_hint: Facebook 페이지 URL 또는 숫자 페이지 ID를 붙여넣으세요.
+    edit_facebook_title: Facebook 페이지 편집
+    facebook_placeholder: https://facebook.com/81531376566572 또는 81531376566572
+    add_instagram_title: Instagram 계정 추가
+    add_instagram_hint: Instagram 프로필 URL 또는 핸들을 붙여넣으세요.
+    edit_instagram_title: Instagram 계정 편집
+    instagram_placeholder: https://instagram.com/yourhandle 또는 @yourhandle
+  flash:
+    not_found: 페이지를 찾을 수 없습니다.
+    sign_in_required: 계속하려면 로그인해 주세요.
+    not_authorized: 권한이 없습니다.
+    access_denied: 접근이 거부되었습니다.
+    signed_in: "%{email}(으)로 로그인됨"
+    signed_out: 로그아웃됨
+    oauth_provider_hint: 이 계정은 %{provider} 로그인을 사용합니다. 아래 "%{provider}(으)로 로그인" 버튼을
+      사용하거나, 계정 설정에서 비밀번호를 설정하세요.
+    invalid_credentials: 이메일 또는 비밀번호가 올바르지 않습니다.
+    confirm_email_first: 먼저 이메일을 확인해 주세요. 새 확인 이메일이 전송되었습니다.
+    auth_failed: '인증 실패: %{message}'
+    qr_login_invalid: '이 로그인 링크가 유효하지 않거나 만료되었습니다.'
+    invalid_confirmation_link: 유효하지 않거나 만료된 확인 링크입니다.
+    email_confirmed: 이메일이 확인되었습니다! Dashi에 오신 것을 환영합니다.
+    check_email_confirm: 이메일을 확인하여 계정을 인증해 주세요.
+    business_updated: 사업체가 업데이트되었습니다.
+    bulk_reviews_started: "답변하지 않은 리뷰에 백그라운드에서 답변 중..."
+    bulk_reviews_done: "완료! %{replied}개 리뷰에 답변했습니다 (%{skipped}개 건너뜀)."
+    default_page_set: 기본 게시 페이지가 %{name}(으)로 설정되었습니다.
+    now_monitoring: '모니터링 시작: %{name}.'
+    similar_post_exists: 최근에 비슷한 게시물이 생성되어 해당 게시물을 열었습니다.
+    marked_as_posted: 게시됨으로 표시했습니다.
+    message_not_pending: 메시지가 승인 대기 상태가 아닙니다.
+    message_not_failed: 메시지가 실패하지 않았습니다.
+    retry_queued: 재전송 중...
+    response_approved: 응답이 승인되어 전송되었습니다!
+    response_rejected: 응답이 거부되었습니다.
+    draft_requested: AI 초안이 요청되었습니다. 몇 초 후 새로고침하세요.
+    reply_not_editable: 답변은 전송 후에만 편집할 수 있습니다.
+    reply_updated: 답변이 업데이트되었습니다!
+    reply_deleted: Google에서 답변이 삭제되었습니다.
+    draft_updated: 초안이 업데이트되었습니다.
+    draft_feedback_received: 피드백 감사합니다!
+    ai_redrafting: AI가 다시 작성 중...
+    adapting_for: "%{platform}용으로 변환 중..."
+    content_deleted: 콘텐츠가 삭제되었습니다.
+    adaptation_updated: "%{platform} 변환본이 업데이트되었습니다."
+    business_ready: 사업체 프로필이 준비되었습니다!
+    ai_temporarily_unavailable: 높은 수요로 인해 AI를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.
+    facebook_connect_failed: Facebook 연결에 실패했습니다. 다시 시도해 주세요.
+    facebook_token_failed: Facebook 연결에 실패했습니다. 토큰 업그레이드에 실패했습니다.
+    facebook_no_pages: Facebook 연결에 실패했습니다. 페이지를 찾을 수 없습니다.
+    facebook_connected: Facebook 연결됨! 페이지 %{count}개가 연결되었습니다.
+    facebook_disconnected: Facebook 연결 %{count}개가 해제되었습니다.
+    instagram_connect_failed: Instagram 연결에 실패했습니다. 다시 시도해 주세요.
+    instagram_profile_failed: Instagram 연결에 실패했습니다. 프로필을 가져올 수 없습니다.
+    instagram_connected: Instagram 연결됨! @%{username}
+    instagram_no_connection: OAuth Instagram 연결을 찾을 수 없습니다.
+    instagram_disconnected: Instagram 연결이 해제되었습니다.
+    google_connect_failed: Google 연결에 실패했습니다. 다시 시도해 주세요.
+    google_no_locations: Google 연결에 실패했습니다. 위치를 찾을 수 없습니다.
+    google_connected: Google 비즈니스 프로필이 연결되었습니다!
+    google_session_expired: 세션이 만료되었습니다. Google을 다시 연결해 주세요.
+    google_location_not_found: 위치를 찾을 수 없습니다. 다시 시도해 주세요.
+    google_disconnected: Google 연결 %{count}개가 해제되었습니다.
+    post_generating: 게시물을 생성 중입니다! 여기서 진행 상황을 확인할 수 있습니다.
+    post_deleted: 게시물이 삭제되었습니다.
+    post_regenerating: 게시물을 다시 생성 중...
+    post_not_ready: 게시물이 재생성할 준비가 되지 않았습니다.
+    post_generating_for: "%{platform}용 게시물 생성 중..."
+    caption_updated: 캡션이 업데이트되었습니다.
+    invalid_platform: 잘못된 플랫폼입니다.
+    publish_in_progress: 이미 게시 중입니다. 잠시 기다려 주세요.
+    publish_unsupported: 직접 게시는 Facebook과 Instagram에서만 가능합니다.
+    publish_no_oauth: 직접 게시를 위해 OAuth 연결이 필요합니다.
+    post_publishing: "%{platform}에 게시 중..."
+  footer:
+    terms_of_service: 이용약관
+    privacy_policy: 개인정보 처리방침
+    contact: 문의
+  kb_suggestions:
+    title: 제안된 지식 베이스 업데이트
+    hint: AI가 수정된 답변에서 교정 사항을 감지했습니다. 지식 베이스를 정확하게 유지하려면 검토하고 적용하세요.
+    accept: 적용
+    reject: 무시
+    accepted: 지식 베이스 업데이트가 적용되었습니다.
+    rejected: 제안이 무시되었습니다.
+    accept_confirm: 이 업데이트를 지식 베이스에 적용하시겠습니까?
+    expired_title: 만료된 제안 (%{count})
+    expired_hint: 이 제안은 시간 내에 승인되지 않아 만료되었습니다. 여전히 적용할 수 있습니다.

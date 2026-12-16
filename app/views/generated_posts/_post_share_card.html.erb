@@ -1,0 +1,195 @@
+<%# Post & Share card — platform target selector, API posting, browser extension posting.
+    Rendered inside a turbo_frame so the account dropdown can swap just this card. %>
+<%
+  platform = item.platform
+  all_conns = item.business.platform_connections.active.where(platform: platform).to_a
+  platform_conn = item.business.cross_post_connection(platform)
+  has_api_access = platform_conn&.oauth?
+  supports_api = %w[facebook instagram].include?(platform)
+  platform_url = case platform
+    when "facebook"
+      platform_conn ? "https://www.facebook.com/profile.php?id=#{platform_conn.platform_asset_id}" : "https://www.facebook.com/"
+    when "instagram"
+      username = platform_conn&.credentials&.dig("username") || platform_conn&.platform_asset_id
+      platform_conn ? "https://www.instagram.com/#{username}/" : "https://www.instagram.com/"
+    when "xiaohongshu"
+      target = item.video.attached? ? "video" : "image"
+      "https://creator.xiaohongshu.com/publish/publish?source=official&from=tab_switch&target=#{target}"
+    when "tiktok"
+      "https://www.tiktok.com/upload"
+    else nil
+    end
+  platform_label = case platform
+    when "facebook"
+      platform_conn&.credentials&.dig("name") || platform_conn&.platform_asset_id || t("common.facebook_page")
+    when "instagram"
+      username = platform_conn&.credentials&.dig("username") || platform_conn&.platform_asset_id
+      platform_conn ? "@#{username}" : nil
+    else nil
+    end
+%>
+<div class="card bg-base-100 shadow-sm border border-base-300">
+  <div class="card-body p-4 gap-3">
+    <h2 class="card-title text-sm"><%= t("generated_posts.show.post_share") %></h2>
+
+    <%# Platform target info %>
+    <div class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="opacity-60"><%= t("common.posting_to") %></span>
+      <span class="badge badge-outline"><%= t("platforms.#{platform}") %></span>
+      <% if platform_conn && platform_label %>
+        <% if platform_url %>
+          <%= link_to platform_label, platform_url, target: "_blank", class: "link link-primary text-sm" %>
+        <% else %>
+          <span class="font-medium"><%= platform_label %></span>
+        <% end %>
+        <% if has_api_access %>
+          <span class="badge badge-success badge-xs"><%= t("platform_connections.oauth_badge") %></span>
+        <% end %>
+      <% end %>
+    </div>
+
+    <%# Multiple connections: let user pick which page/account.
+        The form targets the post_share_card turbo_frame — on redirect back
+        to the show page, Turbo extracts just this frame from the response. %>
+    <% if all_conns.size > 1 %>
+      <%= form_with url: set_default_posting_target_business_path(item.business), method: :patch,
+          data: { controller: "auto-submit", turbo_frame: "post_share_card" }, class: "mt-1" do |f| %>
+        <%= f.hidden_field :return_to, value: generated_post_path(item) %>
+        <label class="label label-text text-xs"><%= t("generated_posts.show.select_account") %></label>
+        <%= f.select :connection_id,
+          all_conns.map { |c|
+            label = if c.platform == "instagram"
+              c.credentials["username"] || c.platform_asset_id
+            else
+              c.credentials["name"] || c.platform_asset_id
+            end
+            label = "@#{label}" if platform == "instagram" && !label.start_with?("@")
+            [label, c.id]
+          },
+          { selected: platform_conn.id },
+          class: "select select-sm select-bordered w-full",
+          data: { action: "change->auto-submit#submit" } %>
+      <% end %>
+    <% end %>
+
+    <%# No connection warning %>
+    <% if all_conns.empty? && platform == "facebook" %>
+      <p class="text-xs text-warning">
+        <%= t("common.no_page_added", platform: t("platforms.#{platform}")) %>
+        <%= link_to t("platform_connections.add"), edit_business_path(item.business), class: "link link-primary", data: { turbo_frame: "_top" } %>
+      </p>
+    <% end %>
+
+    <%# Publishing in progress indicator %>
+    <% if item.publishing? %>
+      <%= render "shared/loading_spinner", text: t("common.publishing_to", platform: t("platforms.#{platform}")) %>
+    <% end %>
+
+    <%# Publish error %>
+    <% if item.publish_error.present? && !item.posted? %>
+      <div class="text-xs text-error"><%= t("generated_posts.show.publish_failed") %> <%= item.publish_error %></div>
+    <% end %>
+
+    <%# Post buttons — hidden while publishing or after posted %>
+    <% unless item.publishing? || item.posted? %>
+      <div class="flex flex-col sm:flex-row flex-wrap gap-2 mt-1">
+        <%# Post Directly (API — FB/IG with OAuth only) %>
+        <% if supports_api && platform_conn %>
+          <% if has_api_access %>
+            <%= button_to t("generated_posts.show.post_directly"),
+                publish_generated_post_path(item),
+                method: :post,
+                class: "btn btn-sm btn-primary w-full sm:w-auto",
+                form: { data: { turbo_frame: "_top" } } %>
+          <% else %>
+            <div class="tooltip" data-tip="<%= t("common.no_oauth_hint", platform: t("platforms.#{platform}")) %>">
+              <button type="button" class="btn btn-sm btn-primary w-full sm:w-auto" disabled>
+                <%= t("generated_posts.show.post_directly") %>
+              </button>
+            </div>
+          <% end %>
+        <% end %>
+
+        <%
+          mobile_copy_title = item.title.presence || t("generated_posts.item_card.untitled")
+          mobile_copy_hashtags = Array(item.hashtags).map { |tag| "##{tag.delete('#')}" }.join(" ")
+          mobile_copy_body = [item.post_body, mobile_copy_hashtags].filter_map(&:presence).join("\n\n")
+        %>
+        <div class="grid grid-cols-2 gap-3 w-full sm:hidden">
+          <button type="button"
+                  class="btn btn-sm btn-secondary h-auto min-h-10 whitespace-normal leading-tight px-2 py-2"
+                  data-controller="clipboard"
+                  data-clipboard-text-value="<%= mobile_copy_title %>"
+                  data-clipboard-copied-label-value="<%= t("generated_posts.show.copied") %>"
+                  data-action="click->clipboard#copy">
+            <%= t("generated_posts.show.copy_title") %>
+          </button>
+          <% if mobile_copy_body.present? %>
+            <button type="button"
+                    class="btn btn-sm btn-secondary h-auto min-h-10 whitespace-normal leading-tight px-2 py-2"
+                    data-controller="clipboard"
+                    data-clipboard-text-value="<%= mobile_copy_body %>"
+                    data-clipboard-copied-label-value="<%= t("generated_posts.show.copied") %>"
+                    data-action="click->clipboard#copy">
+              <%= t("generated_posts.show.copy_post_body") %>
+            </button>
+          <% else %>
+            <button type="button"
+                    class="btn btn-sm btn-secondary h-auto min-h-10 whitespace-normal leading-tight px-2 py-2"
+                    disabled>
+              <%= t("generated_posts.show.copy_post_body") %>
+            </button>
+          <% end %>
+        </div>
+
+        <%# Post via Browser (extension flow — all platforms except FB without a page) %>
+        <% if platform == "facebook" && all_conns.empty? %>
+          <div class="tooltip hidden sm:block" data-tip="<%= t("common.no_page_added", platform: t("platforms.facebook")) %>">
+            <button type="button" class="btn btn-sm btn-secondary w-full sm:w-auto" disabled>
+              <%= t("common.post_via_browser") %>
+            </button>
+          </div>
+        <% else %>
+          <div class="hidden sm:block sm:w-auto" data-controller="cross-post"
+               data-cross-post-platform-value="<%= platform %>"
+               data-cross-post-text-value="<%= item.final_text %>"
+               data-cross-post-hashtags-value="<%= Array(item.hashtags).to_json %>"
+               data-cross-post-media-urls-value="<%= generated_post_media_urls(item).to_json %>"
+               data-cross-post-record-type-value="generated_post"
+               data-cross-post-generated-post-id-value="<%= item.id %>"
+               data-cross-post-item-id-value="<%= item.id %>"
+               data-cross-post-platform-url-value="<%= platform_url || "" %>"
+               data-cross-post-reel-title-value="<%= item.title || "" %>"
+               data-cross-post-msg-no-extension-value="<%= t("common.extension_not_configured") %>"
+               data-cross-post-msg-no-chrome-value="<%= t("common.chrome_not_available") %>"
+               data-cross-post-msg-sending-value="<%= t("common.sending") %>"
+               data-cross-post-msg-sent-value="<%= t("common.sent_to_extension") %>"
+               data-cross-post-msg-not-responding-value="<%= t("common.extension_not_responding") %>">
+            <button type="button" class="btn btn-sm btn-secondary w-full sm:w-auto"
+                    data-action="cross-post#post">
+              <%= t("common.post_via_browser") %>
+            </button>
+          </div>
+        <% end %>
+
+        <%= button_to t("common.mark_as_posted"),
+            mark_posted_generated_post_path(item),
+            method: :post,
+            class: "btn btn-sm btn-outline w-full sm:w-auto",
+            data: {
+              turbo_confirm: t("common.mark_as_posted_confirm"),
+              turbo_frame: "_top"
+            } %>
+      </div>
+    <% end %>
+
+    <% if item.posted_at.present? %>
+      <p class="text-xs opacity-50">
+        <%= t("common.posted_at") %> <%= l(item.posted_at, format: :long) %>
+        <% if item.post_url.present? %>
+          &middot; <%= link_to t("common.view_post"), item.post_url, target: "_blank", class: "link link-primary" %>
+        <% end %>
+      </p>
+    <% end %>
+  </div>
+</div>

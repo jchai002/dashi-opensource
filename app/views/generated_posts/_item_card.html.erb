@@ -1,0 +1,47 @@
+<%# Grid card for a single GeneratedPost. Thumbnail on top, content below. %>
+<%= tag.div id: dom_id(item), class: "card bg-base-100 shadow-sm border border-base-300 overflow-hidden" do %>
+  <% first_photo = item.media_items.first&.file || (item.photos.attached? ? item.photos.first : nil) %>
+  <% if first_photo %>
+    <%= link_to generated_post_path(item) do %>
+      <figure class="aspect-square">
+        <%= image_tag url_for(first_photo),
+                      class: "w-full h-full object-cover",
+                      loading: "lazy",
+                      alt: item.title || t("generated_posts.item_card.untitled") %>
+      </figure>
+    <% end %>
+  <% end %>
+  <div class="p-3 space-y-1.5">
+    <div>
+      <%= link_to generated_post_path(item), class: "text-sm font-semibold link link-hover line-clamp-2" do %>
+        <%= item.title.presence || t("generated_posts.item_card.untitled") %>
+      <% end %>
+    </div>
+    <div class="flex flex-wrap items-center gap-1">
+      <%= render "shared/components/content_type_badge", content_type: item.content_type %>
+      <% if item.publishing? %>
+        <span class="badge badge-sm badge-warning"><%= t("statuses.publishing") %></span>
+      <% else %>
+        <span class="badge badge-sm <%= status_badge_class(item.status) %>">
+          <%= t("statuses.#{item.status}") %>
+        </span>
+      <% end %>
+    </div>
+    <div class="flex flex-wrap items-center gap-1 text-xs">
+      <%= render "shared/components/platform_badge", platform: item.platform %>
+      <span class="opacity-60">&middot;</span>
+      <% photo_count = item.media_items.any? ? item.media_items.count : item.photos.count %>
+      <span class="opacity-60"><%= photo_count %> <%= t("generated_posts.item_card.photos") %></span>
+      <% if item.ready? && item.slide_count > 0 %>
+        <span class="opacity-60">&middot;</span>
+        <span class="opacity-60"><%= item.slide_count %> <%= t("generated_posts.item_card.slides") %></span>
+      <% end %>
+    </div>
+    <% if item.analyzing? || item.planning? || item.rendering? || item.publishing? %>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="loading loading-spinner loading-xs"></span>
+        <span><%= item.publishing? ? t("statuses.publishing") : t("generated_posts.item_card.#{item.status}") %></span>
+      </div>
+    <% end %>
+  </div>
+<% end %>

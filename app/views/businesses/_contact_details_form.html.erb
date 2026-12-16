@@ -1,0 +1,34 @@
+<div id="contact_details_form">
+  <%= form_with(model: business, url: business_path(business), class: "space-y-4",
+        data: { controller: "notification-settings" }) do |f| %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="form-control">
+        <%= f.label :sms_number, t("businesses.edit.sms_number"), class: "label" %>
+        <%= render "shared/components/phone_input",
+            name: "business[sms_number]", value: business.sms_number,
+            locked: true,
+            data: { notification_settings_target: "smsNumber" } %>
+        <p class="text-xs opacity-60 mt-1"><%= t("businesses.edit.sms_us_only_warning") %></p>
+      </div>
+      <div class="form-control">
+        <%= f.label :whatsapp_number, t("businesses.edit.whatsapp_number"), class: "label" %>
+        <%= render "shared/components/phone_input",
+            name: "business[whatsapp_number]", value: business.whatsapp_number,
+            data: { notification_settings_target: "whatsappNumber" } %>
+      </div>
+    </div>
+
+    <label class="flex items-start gap-3 cursor-pointer min-w-0 mt-2">
+      <input type="checkbox" class="checkbox checkbox-sm checkbox-primary mt-0.5 shrink-0" />
+      <span class="text-sm leading-snug break-words whitespace-normal"><%= t("onboarding.notification_setup.sms_consent") %></span>
+    </label>
+
+    <%# Telegram linking — uses link_to with turbo_method to avoid nested form %>
+    <%= render "businesses/telegram_status", business: business %>
+
+    <div class="flex gap-2">
+      <%= f.submit t("common.save"), class: "btn btn-primary btn-sm",
+          data: { notification_settings_target: "submitBtn" } %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,26 @@
+<%# Success response — append toast, conditionally replace sections that need visual updates %>
+
+<%= turbo_stream.append "async_flash" do %>
+  <%= render "businesses/toast", message: t("flash.business_updated") %>
+<% end %>
+
+<%# Re-render notifications card + sitewide banner when notification-relevant fields change %>
+<% if @business.saved_change_to_notifications_enabled? || @business.saved_change_to_notification_channel? ||
+      @business.saved_change_to_sms_number? || @business.saved_change_to_whatsapp_number? %>
+  <%= turbo_stream.replace "notifications_card" do %>
+    <%= render "businesses/notifications_card", business: @business %>
+  <% end %>
+  <%= turbo_stream.replace "notification_banner" do %>
+    <%= render "shared/notification_banner_content", business: @business %>
+  <% end %>
+  <%= turbo_stream.replace "contact_details_form" do %>
+    <%= render "businesses/contact_details_form", business: @business %>
+  <% end %>
+<% end %>
+
+<%# Re-render telegram status when channel changes (enables/disables unlink button) %>
+<% if @business.saved_change_to_notification_channel? %>
+  <%= turbo_stream.replace "telegram_status" do %>
+    <%= render "businesses/telegram_status", business: @business %>
+  <% end %>
+<% end %>

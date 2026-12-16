@@ -1,0 +1,211 @@
+<div id="flash"></div>
+
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-bold"><%= @business.name %></h1>
+  <% if controller.is_a?(DemoController) %>
+    <%= button_to "Reset Demo", demo_reset_path, method: :delete, class: "btn btn-outline btn-error btn-sm",
+        data: { turbo_confirm: "Reset all demo data? This clears KB, notes, bookings, and chat history." } %>
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <%# Business Info %>
+  <div class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-sm uppercase opacity-50"><%= t("common.details") %></h2>
+      <dl class="space-y-2 text-sm">
+        <div><dt class="font-semibold inline"><%= t("businesses.show.owner") %></dt> <dd class="inline"><%= @business.owner_name %></dd></div>
+        <div><dt class="font-semibold inline"><%= t("businesses.show.language") %></dt> <dd class="inline"><%= @business.preferred_language %></dd></div>
+        <div><dt class="font-semibold inline"><%= t("businesses.show.notification_channel") %></dt> <dd class="inline"><%= @business.notification_channel %></dd></div>
+        <div><dt class="font-semibold inline"><%= t("businesses.show.notification_number") %></dt> <dd class="inline"><%= @business.notification_number %></dd></div>
+        <div><dt class="font-semibold inline"><%= t("businesses.show.timezone") %></dt> <dd class="inline"><%= @business.timezone %></dd></div>
+        <div>
+          <dt class="font-semibold inline"><%= t("businesses.show.inbox_usage") %></dt>
+          <dd class="inline"><%= @inbox_usage_count %> / <%= billing_limit_label(@inbox_usage_limit) %></dd>
+        </div>
+        <div>
+          <dt class="font-semibold inline"><%= t("businesses.show.content_usage") %></dt>
+          <dd class="inline"><%= @content_usage_count %> / <%= billing_limit_label(@content_usage_limit) %></dd>
+        </div>
+      </dl>
+      <%= link_to t("billing.title"), billing_path, class: "btn btn-sm btn-outline mt-4" %>
+    </div>
+  </div>
+
+  <%# Knowledge Base + Temporary Notes %>
+  <div class="card bg-base-100 shadow-sm lg:col-span-2">
+    <div class="card-body">
+      <div class="flex items-center justify-between">
+        <h2 class="card-title text-sm uppercase opacity-50"><%= t("common.knowledge_base") %></h2>
+        <div class="flex gap-2">
+          <%= link_to t("businesses.show.edit_with_ai"), business_assistant_path, class: "btn btn-sm btn-primary" %>
+        </div>
+      </div>
+      <% if @business.temporary_notes.present? %>
+        <%# Tabbed view when TN exists %>
+        <div role="tablist" class="tabs tabs-bordered mt-2">
+          <input type="radio" name="kb_tabs" role="tab" class="tab" aria-label="<%= t("common.knowledge_base") %>" checked="checked" />
+          <div role="tabpanel" class="tab-content pt-4">
+            <% if @business.knowledge_base.present? %>
+              <div class="prose prose-sm max-w-none bg-base-200 p-4 rounded-lg overflow-auto max-h-96">
+                <%= render_markdown(@business.knowledge_base) %>
+              </div>
+            <% else %>
+              <div class="alert"><span><%= t("businesses.show.kb_empty") %></span></div>
+            <% end %>
+          </div>
+
+          <input type="radio" name="kb_tabs" role="tab" class="tab" aria-label="<%= t("businesses.edit.temporary_notes") %>" />
+          <div role="tabpanel" class="tab-content pt-4">
+            <div class="prose prose-sm max-w-none bg-warning/10 p-4 rounded-lg overflow-auto max-h-96">
+              <%= render_markdown(@business.temporary_notes) %>
+            </div>
+          </div>
+        </div>
+      <% else %>
+        <%# Simple view when no TN %>
+        <% if @business.knowledge_base.present? %>
+          <div class="prose prose-sm max-w-none bg-base-200 p-4 rounded-lg overflow-auto max-h-96">
+            <%= render_markdown(@business.knowledge_base) %>
+          </div>
+        <% else %>
+          <div class="alert mt-2">
+            <span><%= t("businesses.show.kb_empty") %></span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<% if @upcoming_bookings.present? || @business.bookable_resources.active.exists? %>
+  <div class="mt-6">
+    <%= render "businesses/bookings_card", business: @business, upcoming_bookings: @upcoming_bookings %>
+  </div>
+<% end %>
+
+<%# Platform Connections %>
+<div class="mt-8">
+  <h2 class="text-xl font-bold"><%= t("businesses.show.platform_connections") %></h2>
+  <p class="text-sm opacity-60 mt-1 mb-4"><%= t("businesses.show.platform_connections_subtitle") %></p>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <%# Facebook Messenger %>
+    <% fb_conns = @business.platform_connections.active.oauth.where(platform: "facebook").to_a %>
+    <% monitored_conn = fb_conns.find(&:monitored?) %>
+    <%= render "businesses/facebook_card", business: @business, fb_conns: fb_conns, monitored_conn: monitored_conn %>
+
+    <%# Instagram DMs %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body py-4">
+        <h3 class="card-title text-base"><%= t("businesses.show.instagram_dms") %></h3>
+        <% ig_conn = @business.instagram_connection %>
+        <% if ig_conn %>
+          <div class="mt-1">
+            <div class="text-sm font-medium"><%= ig_conn.credentials["name"] || ig_conn.platform_asset_id %></div>
+            <div class="text-xs opacity-40"><%= ig_conn.credentials["username"] ? "@#{ig_conn.credentials["username"]}" : "ID: #{ig_conn.platform_asset_id}" %></div>
+          </div>
+          <div class="card-actions justify-between items-center mt-2">
+            <span class="badge badge-success"><%= t("businesses.show.connected") %></span>
+            <%= button_to t("common.disconnect"), oauth_instagram_path, method: :delete, class: "btn btn-sm btn-error btn-outline",
+                data: { turbo_confirm: t("businesses.show.disconnect_instagram") } %>
+          </div>
+        <% else %>
+          <p class="text-sm text-base-content/60">
+            <%= t("businesses.show.instagram_connect_prompt") %>
+          </p>
+          <div class="card-actions justify-end mt-2">
+            <%= link_to t("businesses.show.connect_instagram"), oauth_instagram_path, class: "btn btn-sm btn-outline" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Google Business Profile %>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body py-4">
+        <h3 class="card-title text-base"><%= t("businesses.show.google_business") %></h3>
+        <% google_conn = @business.google_connection %>
+        <% if google_conn %>
+          <p class="text-sm text-success"><%= t("businesses.show.connected") %> (<%= google_conn.credentials["title"] || google_conn.platform_asset_id %>)</p>
+        <% else %>
+          <p class="text-sm text-base-content/60"><%= t("common.not_connected") %></p>
+        <% end %>
+        <div class="card-actions justify-end mt-2">
+          <% if google_conn %>
+            <%= button_to t("common.disconnect"), oauth_google_path, method: :delete, class: "btn btn-sm btn-error btn-outline",
+                data: { turbo_confirm: t("businesses.show.disconnect_google") } %>
+          <% else %>
+            <%= link_to t("businesses.show.connect_google"), oauth_google_path, class: "btn btn-sm btn-outline" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%# Tabbed section: Messages + Google Reviews %>
+<div class="mt-8" id="activity">
+  <h2 class="text-xl font-bold mb-4"><%= t("businesses.show.recent_activity") %></h2>
+  <div class="tabs tabs-border" data-controller="tab-activator">
+    <input type="radio" name="content_tabs" class="tab" aria-label="<%= t('businesses.show.messages') %> (<%= @messages_count %>)" <%= "checked" if params[:comments_page].blank? && params[:reviews_page].blank? %> data-tab-activator-target="tab" data-list="messages_list" />
+    <div class="tab-content p-3 sm:p-6">
+      <%= turbo_stream_from @business, :messages %>
+      <div id="messages_list" data-tab-activator-target="list">
+        <% @recent_messages.each do |message| %>
+          <%= render "businesses/conversation_card", message: message, conversation: message.conversation, card_type: :dm %>
+        <% end %>
+      </div>
+      <% unless @recent_messages.any? %>
+        <p class="text-sm opacity-50" id="no_messages_placeholder"><%= t("businesses.show.no_messages") %></p>
+      <% end %>
+      <%= render "shared/pagination", current_page: @messages_page, total_pages: @messages_total_pages, param_name: "messages_page", path: business_path(@business) %>
+    </div>
+
+    <input type="radio" name="content_tabs" class="tab" aria-label="<%= t('businesses.show.comments') %> (<%= @comments_count %>)" <%= "checked" if params[:comments_page].present? %> data-tab-activator-target="tab" data-list="comments_list" />
+    <div class="tab-content p-3 sm:p-6">
+      <%= turbo_stream_from @business, :comments %>
+      <div id="comments_list" data-tab-activator-target="list">
+        <% @comments.each do |message| %>
+          <%= render "businesses/conversation_card", message: message, conversation: message.conversation, card_type: :comment %>
+        <% end %>
+      </div>
+      <% unless @comments.any? %>
+        <p class="text-sm opacity-50"><%= t("businesses.show.no_comments") %></p>
+      <% end %>
+      <%= render "shared/pagination", current_page: @comments_page, total_pages: @comments_total_pages, param_name: "comments_page", path: business_path(@business) %>
+    </div>
+
+    <input type="radio" name="content_tabs" class="tab" aria-label="<%= t('businesses.show.google_reviews') %> (<%= @reviews_count %>)" <%= "checked" if params[:reviews_page].present? %> data-tab-activator-target="tab" data-list="google_reviews_list" />
+    <div class="tab-content p-3 sm:p-6">
+      <%= turbo_stream_from @business, :google_reviews %>
+      <% unanswered = @business.conversations.where(platform: "google").joins(:messages).where(messages: { status: :unprocessed }).distinct.count %>
+      <div class="flex justify-end gap-2 mb-3">
+        <% if controller_name == "demo" %>
+          <%= button_to "Sync Reviews", demo_sync_reviews_path, class: "btn btn-sm btn-outline btn-primary" %>
+        <% end %>
+        <% if unanswered > 0 %>
+          <%= button_to t("businesses.show.reply_all_reviews", count: unanswered),
+              bulk_reply_reviews_business_path(@business),
+              class: "btn btn-sm btn-primary",
+              data: { turbo_confirm: t("businesses.show.bulk_reply_confirm") } %>
+        <% end %>
+      </div>
+      <div id="google_reviews_list" data-tab-activator-target="list">
+        <% @google_reviews.each do |conversation| %>
+          <% message = conversation.messages.first %>
+          <% next unless message %>
+          <%= render "businesses/conversation_card", message: message, conversation: conversation, card_type: :review %>
+        <% end %>
+      </div>
+      <% unless @google_reviews.any? %>
+        <% if @business.google_connected? %>
+          <p class="text-sm opacity-50"><%= t("businesses.show.no_reviews") %></p>
+        <% else %>
+          <p class="text-sm opacity-50"><%= t("businesses.show.connect_google_reviews") %></p>
+        <% end %>
+      <% end %>
+      <%= render "shared/pagination", current_page: @reviews_page, total_pages: @reviews_total_pages, param_name: "reviews_page", path: business_path(@business) %>
+    </div>
+  </div>
+</div>

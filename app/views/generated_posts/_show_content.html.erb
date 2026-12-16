@@ -1,0 +1,255 @@
+<%# Inner content of the show page, rendered inside a turbo_frame so it can be
+    broadcast-replaced when status changes (generating → ready, publishing, etc.). %>
+<% poll_for_updates = item.analyzing? || item.planning? || item.rendering? || item.publishing? %>
+<%= turbo_frame_tag dom_id(item, :show_content),
+                    target: "_top",
+                    data: {
+                      controller: ("generated-post-refresh" if poll_for_updates),
+                      generated_post_refresh_url_value: show_content_generated_post_path(item),
+                      generated_post_refresh_version_value: item.updated_at.to_f.to_s,
+                      generated_post_refresh_interval_value: 3000
+                    }.compact do %>
+<div class="mb-6 space-y-2">
+  <div class="flex items-center justify-between">
+    <%= link_to t("common.back"), generated_posts_path, class: "btn btn-outline btn-sm" %>
+    <div class="flex gap-2">
+      <% if item.ready? || item.failed? %>
+        <%= button_to t(item.failed? ? "common.retry" : "common.regenerate"), regenerate_generated_post_path(item),
+                      method: :post, class: "btn btn-outline btn-sm" %>
+      <% end %>
+      <%= button_to t("common.delete"), generated_post_path(item),
+                    method: :delete, class: "btn btn-error btn-outline btn-sm",
+                    data: { turbo_confirm: t("generated_posts.show.delete_confirm") } %>
+    </div>
+  </div>
+  <div data-controller="exclusive-details" class="space-y-2">
+    <div class="space-y-2" data-exclusive-details-target="view">
+      <div class="flex items-start gap-2">
+        <h1 class="text-xl sm:text-2xl font-bold min-w-0"><%= item.title.presence || t("generated_posts.item_card.untitled") %></h1>
+        <% if item.ready? || item.posted? %>
+          <button type="button"
+                  class="btn btn-outline btn-primary btn-xs shrink-0 ms-2 hidden sm:inline-flex"
+                  title="<%= t("common.edit") %>"
+                  aria-label="<%= t("common.edit") %>"
+                  data-action="exclusive-details#showEdit">
+            <%= t("common.edit") %>
+          </button>
+        <% end %>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="badge <%= status_badge_class(item.status) %>"><%= t("statuses.#{item.status}") %></span>
+        <% if item.ready? || item.posted? %>
+          <button type="button"
+                  class="btn btn-outline btn-primary btn-xs shrink-0 sm:hidden"
+                  title="<%= t("common.edit") %>"
+                  aria-label="<%= t("common.edit") %>"
+                  data-action="exclusive-details#showEdit">
+            <%= t("common.edit") %>
+          </button>
+        <% end %>
+      </div>
+    </div>
+    <div class="hidden max-w-xl" data-exclusive-details-target="editForm">
+      <%= form_tag update_caption_generated_post_path(item), method: :patch, class: "flex flex-col sm:flex-row gap-2" do %>
+        <input type="text" name="title" value="<%= item.title %>"
+               class="input input-bordered input-sm flex-1"
+               placeholder="<%= t("generated_posts.show.title_placeholder") %>">
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-sm btn-primary"><%= t("common.save") %></button>
+          <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<%# Progress indicator for in-progress posts %>
+<% if item.analyzing? || item.planning? || item.rendering? %>
+  <div class="alert alert-info mb-6">
+    <span class="loading loading-spinner loading-sm"></span>
+    <span><%= t("generated_posts.show.#{item.status}") %></span>
+  </div>
+<% end %>
+
+<% if item.failed? %>
+  <div class="alert alert-error mb-6">
+    <span><%= t("generated_posts.show.generation_failed") %></span>
+  </div>
+<% end %>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <%# Left column: Output + Post & Share %>
+  <div class="space-y-4">
+    <%# Video preview card (slideshow/ai_video) with download %>
+    <% if item.video.attached? %>
+      <div class="card bg-base-100 shadow-sm border border-base-300">
+        <div class="card-body p-4">
+          <h2 class="card-title text-sm"><%= t("generated_posts.show.video_preview") %></h2>
+          <video controls playsinline class="w-full rounded-lg max-h-[70vh]">
+            <source src="<%= rails_blob_path(item.video) %>" type="video/mp4">
+          </video>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <%= link_to t("generated_posts.show.download"),
+                        rails_blob_path(item.video, disposition: :attachment),
+                        class: "btn btn-sm btn-outline hidden sm:inline-flex" %>
+            <button type="button"
+                    class="btn btn-sm btn-outline w-full sm:hidden"
+                    data-controller="share-file"
+                    data-share-file-url-value="<%= rails_storage_proxy_path(item.video) %>"
+                    data-share-file-filename-value="<%= item.video.filename.to_s %>"
+                    data-share-file-title-value="<%= item.title.presence || t("generated_posts.item_card.untitled") %>"
+                    data-action="share-file#share">
+              <%= t("generated_posts.show.share_save_video") %>
+            </button>
+          </div>
+          <p class="text-xs opacity-60 sm:hidden"><%= t("generated_posts.show.mobile_save_video_hint") %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Output images card (photo_post) with download %>
+    <% if item.output_images.attached? %>
+      <div class="card bg-base-100 shadow-sm border border-base-300">
+        <div class="card-body p-4">
+          <h2 class="card-title text-sm"><%= t("generated_posts.show.output_images") %></h2>
+          <p class="text-xs opacity-60 sm:hidden"><%= t("generated_posts.show.mobile_save_image_hint") %></p>
+          <div class="grid grid-cols-3 gap-2">
+            <% item.output_images.each_with_index do |img, i| %>
+              <div class="relative">
+                <%= image_tag url_for(img),
+                              class: "w-full rounded-lg",
+                              loading: "lazy",
+                              alt: "Output #{i + 1}" %>
+              </div>
+            <% end %>
+          </div>
+          <div class="hidden sm:flex flex-wrap gap-2 mt-2">
+            <% item.output_images.each_with_index do |img, i| %>
+              <%= link_to "#{t('generated_posts.show.download_image')} #{i + 1}",
+                          rails_blob_path(img, disposition: :attachment),
+                          class: "btn btn-sm btn-outline" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Post & Share card — platform target + post buttons.
+        Wrapped in a turbo_frame so the account selector can update just this
+        card without reloading the entire page (and the video). %>
+    <% if item.ready? %>
+      <%= turbo_frame_tag "post_share_card" do %>
+        <%= render "generated_posts/post_share_card", item: item %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%# Right column: Caption editor + Details + Revise %>
+  <div class="space-y-4">
+    <%# Post Body + Hashtags editor %>
+    <% if item.post_body.present? || item.ready? %>
+      <div class="card bg-base-100 shadow-sm border border-base-300" data-controller="exclusive-details">
+        <div class="card-body p-4 gap-2">
+          <div class="space-y-2" data-exclusive-details-target="view">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="card-title text-sm"><%= t("generated_posts.show.caption_hashtags") %></h2>
+              <% if item.ready? || item.posted? %>
+                <button type="button"
+                        class="btn btn-outline btn-primary btn-xs"
+                        title="<%= t("common.edit") %>"
+                        aria-label="<%= t("common.edit") %>"
+                        data-action="exclusive-details#showEdit">
+                  <%= t("common.edit") %>
+                </button>
+              <% end %>
+            </div>
+
+            <% if item.post_body.present? %>
+              <p class="text-sm whitespace-pre-wrap"><%= item.post_body %></p>
+            <% end %>
+            <% if item.hashtags.present? %>
+              <div class="flex flex-wrap gap-1">
+                <% item.hashtags.each do |tag| %>
+                  <span class="badge badge-sm badge-outline">#<%= tag.delete("#") %></span>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="hidden" data-exclusive-details-target="editForm">
+            <h2 class="card-title text-sm mb-2"><%= t("generated_posts.show.caption_hashtags") %></h2>
+            <%= form_tag update_caption_generated_post_path(item), method: :patch, class: "space-y-3" do %>
+              <textarea name="post_body" rows="4" class="textarea textarea-bordered w-full text-sm"><%= item.post_body %></textarea>
+              <input type="text" name="hashtags" value="<%= item.hashtags&.map { |h| "##{h}" }&.join(' ') %>"
+                     class="input input-bordered w-full text-sm"
+                     placeholder="<%= t("generated_posts.show.hashtags_placeholder") %>">
+              <div class="flex justify-end gap-2">
+                <button type="submit" class="btn btn-sm btn-primary"><%= t("generated_posts.show.save_caption") %></button>
+                <button type="button" class="btn btn-sm btn-outline" data-action="exclusive-details#hideAll"><%= t("common.cancel") %></button>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Details card %>
+    <div class="card bg-base-100 shadow-sm border border-base-300">
+      <div class="card-body p-4 gap-2">
+        <h2 class="card-title text-sm"><%= t("common.details") %></h2>
+        <div class="text-sm space-y-1">
+          <p><strong><%= t("generated_posts.show.platform_label") %></strong> <%= t("platforms.#{item.platform}") %></p>
+          <p><strong><%= t("generated_posts.show.content_type_label") %></strong> <%= t("generated_posts.new.content_types.#{item.content_type}") %></p>
+          <% if item.slide_count > 0 %>
+            <p><strong><%= t("generated_posts.show.slides_label") %></strong> <%= item.slide_count %> (<%= item.estimated_duration_sec %>s)</p>
+          <% end %>
+          <% if item.user_prompt.present? %>
+            <p><strong><%= t("generated_posts.show.user_prompt") %></strong> <%= truncate(item.user_prompt, length: 100) %></p>
+          <% end %>
+          <% if item.posted_at.present? %>
+            <p>
+              <strong><%= t("common.posted_at") %></strong> <%= l(item.posted_at, format: :long) %>
+              <% if item.post_url.present? %>
+                &middot; <%= link_to t("common.view_post"), item.post_url, target: "_blank", class: "link link-primary" %>
+              <% end %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <%# Feedback-based regeneration %>
+    <% if item.ready? %>
+      <div class="card bg-base-100 shadow-sm border border-base-300">
+        <div class="card-body p-4 gap-2">
+          <h2 class="card-title text-sm"><%= t("generated_posts.show.revise_with_feedback") %></h2>
+          <%= form_tag regenerate_generated_post_path(item), method: :post, class: "space-y-2" do %>
+            <textarea name="feedback" rows="2" class="textarea textarea-bordered w-full text-sm"
+                      placeholder="<%= t("generated_posts.show.feedback_placeholder") %>"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="btn btn-sm btn-primary"><%= t("generated_posts.show.revise") %></button>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Multi-platform generation %>
+    <% if item.ready? %>
+      <div class="card bg-base-100 shadow-sm border border-base-300">
+        <div class="card-body p-4 gap-2">
+          <h2 class="card-title text-sm"><%= t("generated_posts.show.generate_other") %></h2>
+          <p class="text-xs opacity-60"><%= t("generated_posts.show.generate_other_hint") %></p>
+          <div class="grid grid-cols-1 gap-2 mt-2">
+            <% (GeneratedPost::PLATFORMS - [item.platform]).each do |p| %>
+              <%= button_to t("generated_posts.show.generate_for", platform: t("platforms.#{p}")),
+                            generate_for_platform_generated_post_path(item, platform: p),
+                            method: :post, class: "btn btn-sm btn-outline w-full" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+<% end %>

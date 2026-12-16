@@ -1,0 +1,10 @@
+<footer class="bg-base-200 mt-8 sm:mt-12">
+  <div class="container mx-auto px-4 sm:px-5 text-center py-6">
+    <ul class="flex justify-center gap-4 sm:gap-6 mb-3">
+      <li><%= link_to t("footer.terms_of_service"), "https://heydashi.com/terms-of-service/", target: "_blank", class: "link link-hover text-sm" %></li>
+      <li><%= link_to t("footer.privacy_policy"), "https://heydashi.com/privacy-policy/", target: "_blank", class: "link link-hover text-sm" %></li>
+      <li><%= link_to t("footer.contact"), "https://heydashi.com/contact/", target: "_blank", class: "link link-hover text-sm" %></li>
+    </ul>
+    <p class="text-sm opacity-60">&copy; <%= Date.current.year %> <%= t("common.app_name") %></p>
+  </div>
+</footer>
